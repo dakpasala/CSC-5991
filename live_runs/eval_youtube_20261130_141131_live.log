@@ -1,0 +1,69 @@
+[window   0 |     0-   10s] youtube_quic  1.00 ✓ |   1918 pkts, udp 0.87 | video 0:01, NOT playing, 1280x720
+      connections in window 0: udp/443 1.8MB youtube_quic 1.00
+[window   1 |    10-   20s] youtube_quic  0.98 ✓ |  14169 pkts, udp 0.62 | host rx 18.3 MB | video 0:11, playing, 1280x720 | running 1/1 playing windows correct
+      connections in window 1: tcp/443 3.5MB youtube_tcp 1.00 | udp/443 3.2MB youtube_quic 1.00 | tcp/443 3.2MB youtube_tcp 1.00 | udp/443 1.7MB youtube_quic 1.00 | udp/443 1.6MB youtube_quic 1.00 | udp/443 1.3MB youtube_quic 1.00 (+9 more)
+[window   2 |    20-   30s] youtube_quic  0.98 ✓ |  10679 pkts, udp 0.88 | host rx 15.8 MB | video 0:21, playing, 1280x720 | running 2/2 playing windows correct
+      connections in window 2: udp/443 3.1MB youtube_quic 1.00 | udp/443 2.3MB youtube_quic 1.00 | udp/443 2.0MB youtube_quic 1.00 | tcp/443 1.4MB youtube_tcp 0.99 | udp/443 1.3MB youtube_quic 1.00 | udp/443 1.0MB youtube_quic 1.00 (+4 more)
+[window   3 |    30-   40s] youtube_quic  1.00 ✓ |   7552 pkts, udp 1.00 | host rx 10.2 MB | video 0:31, playing, 1280x720 | running 3/3 playing windows correct
+      connections in window 3: udp/443 3.7MB youtube_quic 1.00 | udp/443 2.2MB youtube_quic 1.00 | udp/443 1.9MB youtube_quic 1.00 | udp/443 0.8MB youtube_quic 1.00
+[window   4 |    40-   50s] youtube_quic  1.00 ✓ |   4865 pkts, udp 1.00 | host rx 6.1 MB | video 0:41, playing, 1280x720 | running 4/4 playing windows correct
+    ▶ PRIORITY ON  [youtube_quic] udp flow 4f826665 (server port 443), 2.4 MB in window 4, confidence 1.00
+    ▶ PRIORITY ON  [youtube_quic] udp flow 99198ed7 (server port 443), 0.7 MB in window 5, confidence 1.00
+      connections in window 4: udp/443 2.4MB youtube_quic 1.00 | udp/443 1.7MB youtube_quic 1.00 | udp/443 1.4MB youtube_quic 1.00
+      connections in window 5: udp/443 2.7MB youtube_quic 1.00 | udp/443 0.7MB youtube_quic 1.00
+[window   5 |    50-   60s] youtube_quic  1.00 ✓ |   3124 pkts, udp 0.98 | host rx 1.2 MB | video 0:46, playing, 1280x720 | running 5/5 playing windows correct
+[window   6 |    60-   70s] youtube_quic  1.00 ✓ |   3523 pkts, udp 0.98 | host rx 5.1 MB | video 0:56, playing, 1280x720 | running 6/6 playing windows correct
+      connections in window 6: udp/443 2.0MB youtube_quic 1.00 | udp/443 1.8MB youtube_quic 1.00
+[window   7 |    70-   80s] youtube_quic  1.00 ✓ |   5075 pkts, udp 1.00 | host rx 4.6 MB | video 1:06, playing, 1280x720 | running 7/7 playing windows correct
+[window   8 |    80-   90s] youtube_quic  1.00 ✓ |  10766 pkts, udp 0.93 | host rx 7.2 MB | video 1:16, playing, 1280x720 | running 8/8 playing windows correct
+      connections in window 7: udp/443 3.9MB youtube_quic 1.00 | udp/443 1.9MB youtube_quic 1.00
+      connections in window 8: udp/443 3.5MB youtube_quic 1.00 | udp/443 3.3MB youtube_quic 1.00 | udp/443 1.9MB youtube_quic 1.00 | udp/443 1.3MB youtube_quic 1.00 | udp/443 0.6MB youtube_quic 1.00 | udp/443 0.2MB youtube_quic 1.00 (+1 more)
+[window   9 |    90-  100s] youtube_quic  1.00 ✓ |  11768 pkts, udp 0.96 | host rx 18.6 MB | video 1:26, playing, 1280x720 | running 9/9 playing windows correct
+      connections in window 9: udp/443 4.8MB youtube_quic 1.00 | udp/443 2.0MB youtube_quic 1.00 | udp/443 1.8MB youtube_quic 1.00 | udp/443 1.8MB youtube_quic 1.00 | udp/443 1.4MB youtube_quic 1.00 | udp/443 0.4MB youtube_quic 1.00 (+2 more)
+[window  10 |   100-  110s] youtube_quic  1.00 ✓ |   8192 pkts, udp 0.98 | host rx 7.5 MB | video 1:37, playing, 1280x720 | running 10/10 playing windows correct
+    ▶ PRIORITY ON  [youtube_quic] udp flow 0753b8b6 (server port 443), 2.2 MB in window 10, confidence 1.00
+      connections in window 10: udp/443 3.8MB youtube_quic 1.00 | udp/443 2.2MB youtube_quic 1.00 | udp/443 1.2MB youtube_quic 1.00 | udp/443 1.2MB youtube_quic 1.00 | udp/443 0.6MB youtube_quic 1.00 | udp/443 0.0MB youtube_quic 1.00
+[window  11 |   110-  120s] youtube_quic  1.00 ✓ |   3003 pkts, udp 0.99 | host rx 6.4 MB | video 1:47, playing, 1280x720 | running 11/11 playing windows correct
+      connections in window 11: udp/443 1.2MB youtube_quic 1.00 | udp/443 1.1MB youtube_quic 1.00 | udp/443 0.5MB youtube_quic 1.00 | udp/443 0.4MB youtube_quic 1.00
+[window  12 |   120-  130s] youtube_quic  1.00 ✓ |   4581 pkts, udp 1.00 | host rx 5.5 MB | video 1:57, playing, 1280x720 | running 12/12 playing windows correct
+[window  13 |   130-  140s] youtube_quic  1.00 ✓ |   5286 pkts, udp 0.98 | host rx 4.7 MB | video 2:07, playing, 1280x720 | running 13/13 playing windows correct
+      connections in window 12: udp/443 3.3MB youtube_quic 1.00 | udp/443 1.0MB youtube_quic 1.00 | udp/443 0.9MB youtube_quic 1.00
+      connections in window 13: udp/443 2.8MB youtube_quic 1.00 | udp/443 1.5MB youtube_quic 1.00 | udp/443 0.8MB youtube_quic 1.00 | udp/443 0.5MB youtube_quic 1.00 | udp/443 0.1MB youtube_quic 0.99
+[window  14 |   140-  150s] youtube_quic  1.00 ✓ |   6032 pkts, udp 0.99 | host rx 8.1 MB | video 2:17, playing, 1280x720 | running 14/14 playing windows correct
+      connections in window 14: udp/443 3.4MB youtube_quic 1.00 | udp/443 1.9MB youtube_quic 1.00 | udp/443 1.2MB youtube_quic 1.00 | udp/443 0.4MB youtube_quic 1.00
+[window  15 |   150-  160s] youtube_quic  1.00 ✓ |   6342 pkts, udp 0.99 | host rx 6.0 MB | video 2:27, playing, 1280x720 | running 15/15 playing windows correct
+      connections in window 15: udp/443 2.9MB youtube_quic 1.00 | udp/443 1.7MB youtube_quic 1.00 | udp/443 1.3MB youtube_quic 1.00 | udp/443 1.2MB youtube_quic 1.00
+[window  16 |   160-  170s] youtube_quic  1.00 ✓ |   3598 pkts, udp 0.99 | host rx 5.3 MB | video 2:37, playing, 1280x720 | running 16/16 playing windows correct
+    ▶ PRIORITY ON  [youtube_quic] udp flow ddaa12bb (server port 443), 0.7 MB in window 16, confidence 1.00
+      connections in window 16: udp/443 1.5MB youtube_quic 1.00 | udp/443 1.2MB youtube_quic 1.00 | udp/443 0.7MB youtube_quic 1.00 | udp/443 0.7MB youtube_quic 1.00
+[window  17 |   170-  180s] youtube_quic  1.00 ✓ |   4753 pkts, udp 0.99 | host rx 5.3 MB | video 2:47, playing, 1280x720 | running 17/17 playing windows correct
+      connections in window 17: udp/443 2.9MB youtube_quic 1.00 | udp/443 1.7MB youtube_quic 1.00 | udp/443 0.7MB youtube_quic 1.00
+[window  18 |   180-  190s] youtube_quic  1.00 ✓ |   4551 pkts, udp 0.99 | host rx 5.8 MB | video 2:57, playing, 1280x720 | running 18/18 playing windows correct
+      connections in window 18: udp/443 3.5MB youtube_quic 1.00 | udp/443 1.3MB youtube_quic 1.00 | udp/443 0.3MB youtube_quic 1.00
+[window  19 |   190-  200s] youtube_quic  1.00 ✓ |   3635 pkts, udp 0.98 | host rx 4.0 MB | video 3:08, playing, 1280x720 | running 19/19 playing windows correct
+      connections in window 19: udp/443 2.8MB youtube_quic 1.00 | udp/443 0.7MB youtube_quic 1.00 | udp/443 0.6MB youtube_quic 1.00
+[window  20 |   200-  210s] youtube_quic  1.00 ✓ |   6590 pkts, udp 0.99 | host rx 4.4 MB | video 3:18, playing, 1280x720 | running 20/20 playing windows correct
+      connections in window 20: udp/443 3.6MB youtube_quic 1.00 | udp/443 1.8MB youtube_quic 1.00 | udp/443 1.3MB youtube_quic 1.00 | udp/443 0.5MB youtube_quic 1.00
+[window  21 |   210-  220s] youtube_quic  1.00 ✓ |  10432 pkts, udp 1.00 | host rx 13.8 MB | video 3:28, playing, 1280x720 | running 21/21 playing windows correct
+    ▶ PRIORITY ON  [youtube_quic] udp flow 47303b98 (server port 443), 0.2 MB in window 21, confidence 1.00
+      connections in window 21: udp/443 4.7MB youtube_quic 1.00 | udp/443 3.6MB youtube_quic 1.00 | udp/443 1.6MB youtube_quic 1.00 | udp/443 0.7MB youtube_quic 1.00 | udp/443 0.5MB youtube_quic 1.00 | udp/443 0.2MB youtube_quic 1.00
+[window  22 |   220-  230s] youtube_quic  1.00 ✓ |   4301 pkts, udp 0.99 | host rx 7.2 MB | video 3:38, playing, 1280x720 | running 22/22 playing windows correct
+      connections in window 22: udp/443 1.9MB youtube_quic 1.00 | udp/443 1.2MB youtube_quic 1.00 | udp/443 0.9MB youtube_quic 1.00 | udp/443 0.8MB youtube_quic 1.00
+[window  23 |   230-  240s] youtube_quic  1.00 ✓ |   3557 pkts, udp 0.98 | host rx 4.2 MB | video 3:48, playing, 1280x720 | running 23/23 playing windows correct
+      connections in window 23: udp/443 1.3MB youtube_quic 1.00 | udp/443 1.1MB youtube_quic 1.00 | udp/443 0.9MB youtube_quic 1.00 | udp/443 0.6MB youtube_quic 1.00
+[window  24 |   240-  250s] youtube_quic  1.00 ✓ |   4202 pkts, udp 0.97 | host rx 2.5 MB | video 3:58, playing, 1280x720 | running 24/24 playing windows correct
+      connections in window 24: udp/443 2.1MB youtube_quic 1.00 | udp/443 1.8MB youtube_quic 1.00 | udp/443 0.7MB youtube_quic 1.00
+[window  25 |   250-  260s] youtube_quic  1.00 ✓ |   3479 pkts, udp 0.96 | host rx 3.2 MB | video 4:08, playing, 1280x720 | running 25/25 playing windows correct
+      connections in window 25: udp/443 1.3MB youtube_quic 1.00 | udp/443 1.3MB youtube_quic 1.00 | udp/443 1.1MB youtube_quic 1.00
+[window  26 |   260-  270s] youtube_quic  1.00 ✓ |   2633 pkts, udp 0.97 | host rx 4.3 MB | video 4:18, playing, 1280x720 | running 26/26 playing windows correct
+      connections in window 26: udp/443 1.3MB youtube_quic 1.00 | udp/443 1.0MB youtube_quic 1.00 | udp/443 0.7MB youtube_quic 1.00
+[window  27 |   270-  280s] youtube_quic  1.00 ✓ |   2329 pkts, udp 0.99 | host rx 2.6 MB | video 4:28, playing, 1280x720 | running 27/27 playing windows correct
+      connections in window 27: udp/443 1.7MB youtube_quic 1.00 | udp/443 0.8MB youtube_quic 1.00 | udp/443 0.2MB youtube_quic 1.00
+[window  28 |   280-  290s] youtube_quic  1.00 ✓ |  10426 pkts, udp 0.99 | host rx 9.0 MB | video 4:38, playing, 1280x720 | running 28/28 playing windows correct
+      connections in window 28: udp/443 3.6MB youtube_quic 1.00 | udp/443 2.4MB youtube_quic 1.00 | udp/443 1.6MB youtube_quic 1.00 | udp/443 1.4MB youtube_quic 1.00 | udp/443 1.3MB youtube_quic 1.00 | udp/443 0.6MB youtube_quic 1.00 (+1 more)
+[window  29 |   290-  300s] youtube_quic  1.00 ✓ |   3179 pkts, udp 1.00 | host rx 6.4 MB | video 4:49, playing, 1280x720 | running 29/29 playing windows correct
+      connections in window 29: udp/443 1.2MB youtube_quic 1.00 | udp/443 1.0MB youtube_quic 1.00 | udp/443 0.7MB youtube_quic 1.00 | udp/443 0.6MB youtube_quic 1.00
+[window  30 |   300-  310s] youtube_quic  1.00 ✓ |   3864 pkts, udp 1.00 | host rx 5.3 MB | video 4:59, playing, 1280x720 | running 30/30 playing windows correct
+[window  31 |   310-  320s] youtube_quic  1.00 ✓ |   1313 pkts, udp 0.92 | video not loaded | running 30/30 playing windows correct
+      connections in window 30: udp/443 1.4MB youtube_quic 1.00 | udp/443 1.3MB youtube_quic 1.00 | udp/443 0.9MB youtube_quic 1.00 | udp/443 0.8MB youtube_quic 1.00
+      connections in window 31: udp/443 0.8MB youtube_quic 1.00 | udp/443 0.5MB youtube_quic 1.00

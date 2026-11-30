@@ -1,0 +1,12 @@
+time_s,window_index,event,label,confidence,flow_id,protocol,server_port,window_bytes,reason
+60.0,5,on,youtube_quic,1.0000,0fccf769,udp,443,2563397,"connection's own label, 5 windows in a row"
+60.0,5,on,youtube_quic,1.0000,16d1031e,udp,443,863053,"connection's own label, 5 windows in a row"
+70.4,6,on,youtube_quic,1.0000,fff4f7a7,udp,443,2415607,"connection's own label, 5 windows in a row"
+70.4,6,on,youtube_quic,1.0000,00b08252,udp,443,1369827,"connection's own label, 5 windows in a row"
+130.0,12,on,youtube_quic,1.0000,9eff85fd,udp,443,1462614,"connection's own label, 5 windows in a row"
+140.2,13,on,youtube_quic,1.0000,62c27aeb,udp,443,2178431,"connection's own label, 5 windows in a row"
+160.1,15,on,youtube_quic,1.0000,29267bd7,udp,443,2497214,"connection's own label, 5 windows in a row"
+170.0,16,on,youtube_quic,1.0000,12b92881,udp,443,2497393,"connection's own label, 5 windows in a row"
+180.5,17,on,youtube_quic,1.0000,48d22791,udp,443,2653558,"connection's own label, 5 windows in a row"
+190.0,18,on,youtube_quic,0.9999,4f9a7fb5,udp,443,1746146,"connection's own label, 5 windows in a row"
+290.7,28,on,youtube_quic,1.0000,04a33cd3,udp,443,2920559,"connection's own label, 5 windows in a row"
