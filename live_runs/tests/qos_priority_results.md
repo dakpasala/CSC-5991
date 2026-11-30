@@ -11,7 +11,8 @@ Raw run files were deleted after this summary. They are in git history: the YouT
 (`live_runs/eval_twitch_20261119_*`), the 2026-11-21 QoS runs at `c7ac56a`
 (`live_runs/eval_{twitch,youtube}_20261121_*`), and the multi-stream runs at `7c9db80`
 (`live_runs/eval_youtube_20261121_{154340,155843,164600,175102}*`), and the false-positive baselines
-at `9e6d61d` (`live_runs/eval_idle_2026112{2,3}_*`).
+at `9e6d61d` (`live_runs/eval_idle_2026112{2,3}_*`), and the 2 Mbit light-traffic A/B pairs at `7981684`
+(`live_runs/eval_youtube_20261130_*`, plus `ab_repeats.log` and `nft_counters_2mbit.txt`).
 
 ## How priority is enforced
 
@@ -394,6 +395,47 @@ its browser) would make it exact (not built).
 
 The one false positive left is a download running at a video-like rate.
 
+## 2026-11-30: does priority give YouTube more bandwidth? (3 A/B pairs, light traffic)
+
+YouTube over QUIC plus `--light-traffic 16` from the start (`--competing-after 0`), on a link shaped to
+**2 Mbit** (`RATE=2Mbit`), 10 minutes per run. YouTube (~1.3 Mbit/s at 720p) plus the 16 loops
+(~1.6 Mbit/s) were expected to exceed the link, so priority would have to decide who waits. A = dry run,
+B = `--enforce`. Pairs 1–2 ran A then B; pair 3 ran B then A, so drift over the hour doesn't always
+favor one side. `light_requests_completed` (new in the summary) counts the background requests finished.
+
+| Pair | Side | Video tagged | False tags | Not playing | Mean resolution | Reached 480p | Light requests | Video Mbit/s while buffering | Everything on the link |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | A | 240 s | 0 | 77 s | 368p | 340 s | 1,489 | 1.06 | 1.83 Mbit/s |
+| 1 | **B** | 170 s | 0 | 41 s | 415p | 240 s | 1,384 | 1.17 | 1.77 |
+| 2 | A | 110 s | 0 | 5 s | 476p | 80 s | 1,440 | 1.12 | 1.81 |
+| 2 | **B** | 90 s | 0 | 41 s | 398p | 50 s | 1,454 | 0.89 | 1.79 |
+| 3 | A | 80 s | 0 | 5 s | 476p | 80 s | 1,461 | 1.10 | 1.80 |
+| 3 | **B** | 100 s | 0 | 5 s | 480p | 50 s | 1,494 | 1.16 | 1.80 |
+
+**Marking counters after each B:** 30.8 MB (24,586 packets), 38.7 MB (30,128), 44.9 MB (35,520). Only
+YouTube's QUIC connections were tagged, so all of it was video. In pair 1, the counter is about two
+thirds of the video's bytes after its first tag: the rest arrived on a replacement QUIC connection
+before that one finished its own 5-window streak.
+
+**B minus A:** light requests −7 %, +1 %, +2 %; time not playing −36 s, +36 s, 0 s; video while
+buffering higher, lower, higher. The stalls in both A and B were YouTube's player errors (the video got
+0 bytes while the light traffic still had room), not congestion. B reached 480p sooner in all three
+pairs, but in pairs 2 and 3 it did so at 50 s, before its video was tagged (90 s, 100 s), so not because
+of priority.
+
+### Findings
+
+1. **The mechanism is right every time:** the video tagged under its own label in all 6 runs, 0 false
+   tags, and only video in the Video tier.
+2. **No consistent benefit.** Pair 1's improvement (−7 % light requests, 36 s less stalling) didn't
+   repeat; across the three pairs, B and A are within run-to-run noise.
+3. **Why: the link was never actually full.** Everything together averaged ~1.8 of the 2 Mbit in every
+   run. The light loops fetch then pause, using ~1.0–1.1 Mbit/s either way, and YouTube adapted to 480p
+   (~0.7 Mbit/s once buffered). With no queue building, `cake` had nothing to reorder.
+4. **For the thesis:** light background traffic doesn't contend with an adaptive player hard enough for
+   priority to matter. Priority matters under sustained contention, i.e. bulk transfers, which is where
+   the classifier confuses downloads with video.
+
 ## Open questions (for the professor)
 
 - **False positives on bulk downloads:** (a) accept and state as a limitation, (b) add a heuristic such
@@ -402,7 +444,8 @@ The one false positive left is a download running at a video-like rate.
   it is tuned on run 3), or (c) future work: an "other/bulk" class (open-set classification).
 - **Reconnections:** let a new connection inherit priority faster (e.g., 1 confident window) when the
   device already has a tagged connection with the same label and transport.
-- **A visible benefit** needs a stream's fair share below its bitrate (e.g., YouTube 720p at ~1.3 Mbit/s
+- **No measured benefit yet, in any setup** (fast line with downloads; 2 Mbit with light traffic, 3
+  pairs). A visible benefit needs a stream's fair share below its bitrate (e.g., YouTube 720p at ~1.3 Mbit/s
   against 32 downloads at `RATE=8Mbit`, ~0.5 Mbit/s per flow). But there, downloads are slow enough to
   pass the rate cap and get tagged too. Is "priority wasn't needed on a fast line, and can't separate
   video from downloads on a slow one" an acceptable conclusion?

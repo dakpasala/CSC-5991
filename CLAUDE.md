@@ -251,6 +251,8 @@ Trains plain single XGBoost models in minutes. The test sessions are the same as
     can't describe the mix.
   - Without video: idle, light browsing and low-rate radio are never tagged; 16 downloads alone with
     the cap gave 1 false tag in 5 min (a download slowed to ~16 Mbit/s).
+  - Bandwidth effect: 3 A/B pairs (YouTube + light traffic, 2 Mbit) showed no consistent benefit; the
+    link never filled (~1.8 of 2 Mbit). The mechanism was right every time (0 false tags).
   - Under heavy load, downloads took 97 % of the Video tier's bytes; a 25 Mbit/s cap
     (`-priority-max-mbps`, default) blocks them on fast lines only. No measured video-quality benefit
     yet (the video was never short of bandwidth). CPU exceeds one core at full line rate. Next QoS steps

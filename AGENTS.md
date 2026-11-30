@@ -550,7 +550,11 @@ the counting moved to buffers.
     else tagged (0 of 146 light connections). YouTube TCP live: 1.00. Tagging took 50–250 s.
   - No-video baselines (`--service idle`, 2026-11-22/23): idle 0 tags; 16 downloads alone (full line,
     cap on) 1 tag, a download at 15.7 Mbit/s; SomaFM radio via `--competing-url` 0 tags, but no audio
-    connection reached 100 packets (only ~0.10 MB/window arrived — verify each stream connects). Side connections of the Twitch page
+    connection reached 100 packets (only ~0.10 MB/window arrived — verify each stream connects).
+  - 2 Mbit + 16 light loops, 3 A/B pairs (2026-11-30): 0 false tags, Video tier all video (31–45 MB per
+    B), but no consistent difference (light requests −7/+1/+2 %); the link averaged ~1.8 of 2 Mbit, never
+    full. The summary now has `light_requests_completed`. In a new tmux session, activate `.venv` first
+    (and `.venv` on the Linux box needed `pip install selenium`). Side connections of the Twitch page
     can be tagged (tiny packets reach 100; quiet windows don't reset the streak). Memory 58–61 MB under
     heavy connection churn (stats kept 2 min after idle).
   - 2026-11-21 (Twitch `hasanabi` and YouTube QUIC vs. multi-server downloads): **97 % of the bytes marked

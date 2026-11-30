@@ -944,6 +944,25 @@ connection is scored against the label for its transport.
 Every download's own label was `youtube_tcp`. With 16 sharing the line, some run at ~10–16 Mbit/s,
 under the cap. CPU reached 125 % at the full ~560 Mbit/s.
 
+### Does priority give the video more bandwidth? (2026-11-30)
+
+YouTube QUIC plus 16 light-traffic loops on a 2 Mbit link, 3 A/B pairs (10 min each; pair 3 in B-then-A
+order).
+
+| | Pair 1 | Pair 2 | Pair 3 |
+|---|---|---|---|
+| False tags (A / B) | 0 / 0 | 0 / 0 | 0 / 0 |
+| Light requests, B vs. A | −7 % | +1 % | +2 % |
+| Time not playing, A → B | 77 → 41 s | 5 → 41 s | 5 → 5 s |
+| Marking counter after B | 30.8 MB | 38.7 MB | 44.9 MB (all video) |
+
+- **The mechanism worked every time;** the effect didn't. The first pair's improvement didn't repeat,
+  and the stalls on both sides were YouTube's player errors.
+- **The link was never full:** ~1.8 of 2 Mbit in every run. Light requests fetch and pause, and YouTube
+  adapted to 480p, so `cake` had nothing to reorder.
+- Light traffic doesn't contend hard enough for priority to matter; sustained bulk transfers do, and
+  those are what the classifier confuses with video.
+
 ---
 
 ## Current status
@@ -962,6 +981,8 @@ under the cap. CPU reached 125 % at the full ~560 Mbit/s.
   video-quality benefit yet.
 - **Twitch:** tagged correctly unshaped and at a realistic 500 Mbit shaping rate. Heavy shaping (12 Mbit)
   flips its label to `youtube_tcp` by changing the client's ACK pattern.
+- **Bandwidth effect of priority:** none measured. Against light traffic on a 2 Mbit link (3 A/B pairs)
+  the link never filled, so priority had nothing to decide; on fast lines the video was never short.
 - **False positives without video:** idle, light browsing and low-rate audio are never tagged; 16 bulk
   downloads alone gave 1 tag in 5 min with the cap (a download at a video-like ~16 Mbit/s).
 - **Several streams at once:** two or three simultaneous streams (YouTube QUIC/TCP, Twitch), with or
