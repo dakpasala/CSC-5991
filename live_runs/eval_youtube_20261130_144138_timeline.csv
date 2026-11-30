@@ -1,0 +1,6 @@
+unix_time,seconds_since_router_start,video_time_s,paused,width,height,playing,host_rx_bytes,buffer_ahead_s,competing
+1796078505.581,7.2,2.2,False,854,480,False,3039600026,15.2,False
+1796078510.668,12.3,7.3,False,854,480,True,3041019247,26.1,False
+1796078515.687,17.4,12.4,False,854,480,True,3041044649,21.1,False
+1796078520.782,22.5,17.5,False,854,480,True,3042097880,27.8,False
+1796078525.802,27.5,22.5,False,854,480,True,3043035829,34.6,False

@@ -1,0 +1,3 @@
+[window   0 |     0-   10s] netflix       0.77 ✗ |     75 pkts, udp 0.27 | video 0:02, NOT playing, 854x480
+[window   1 |    10-   20s] youtube_quic  1.00 ✓ |   1901 pkts, udp 0.83 | host rx 1.4 MB | video 0:12, playing, 854x480 | running 1/1 playing windows correct
+      connections in window 1: udp/443 1.9MB youtube_quic 1.00 | tcp/22 0.0MB youtube_tcp 0.52
