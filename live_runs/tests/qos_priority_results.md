@@ -243,7 +243,7 @@ UDP share 21 %), but of two kinds:
    alone still leaves a confident streaming label, so priority still tags the video. Shaping plus
    heavy background traffic made the label unconfident, and nothing was tagged.
 2. **At a realistic rate, it doesn't.** A QoS router shapes at about 90–95 % of the line, so the queue
-   forms in the router instead of at the ISP. At 500 Mbit (on a ~570 Mbit line), the ACK ratio was
+   forms in the router instead of at the ISP. At 500 Mbit (on a line that reached ~570 Mbit/s in these runs and ~790 later), the ACK ratio was
    0.24 (vs. 0.19 unshaped), the label `twitch`, and window accuracy 0.93, the same as unshaped. The
    12 Mbit flip is an artifact of forcing congestion with a low rate. Single run, and fewer windows
    reached ≥0.93 (14 vs. 26).
@@ -312,7 +312,7 @@ was designed for; run 6 is its independent test, and it held (1 download, at 16 
 6. **The strict streak delays Twitch.** Its confidence in quiet conditions hovers around 0.77–0.99, so
    dips below 0.93 kept resetting the streak: tagged at 50–230 s across runs.
 7. **CPU scales with the packet rate:** ~3 % at 9 Mbit/s, 14 % at 25 Mbit, 35–42 % at ~95 Mbit/s,
-   70–73 % at ~410 Mbit/s, and **over one core (102 % mean, 131 % peak) at the full ~570 Mbit/s line**.
+   70–73 % at ~410 Mbit/s, and **over one core (102 % mean, 131 % peak) at ~560 Mbit/s**. (Later runs reached ~790 Mbit/s, with the capture dropping 8–12 % of packets: see `scaling_and_stress_results.md`.)
    At line rate, capture may drop packets, which would itself skew the features.
 
 ## 2026-11-21: several streams at once (per-connection classification)

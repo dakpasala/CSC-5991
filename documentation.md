@@ -913,7 +913,7 @@ servers (one server allowed only 2 parallel downloads).
 - **Shaping rate again:** Twitch's upload/download ratio was 0.16 unshaped, 0.21 at 540 Mbit, 0.52 at
   100 Mbit, where its label never reached 0.93.
 - **CPU scales with packet rate:** 14 % at 25 Mbit, ~70 % at ~410 Mbit/s, over one core at the full
-  ~570 Mbit/s line.
+  ~560 Mbit/s seen then (the line later carried ~790 Mbit/s).
 
 ### Several streams at once (2026-11-21)
 
@@ -963,6 +963,32 @@ order).
 - Light traffic doesn't contend hard enough for priority to matter; sustained bulk transfers do, and
   those are what the classifier confuses with video.
 
+### Scaling and stress (2026-11-30)
+
+Full write-up: `live_runs/tests/scaling_and_stress_results.md`.
+
+**More streams** (`--streams N`, 1 → 10 YouTube streams): every busy video connection got its own
+correct label at ≥0.93 and was tagged, with no false tags, at every step. `live-router` cost about
++0.4 % of one core and +0.5 MB per stream (10 streams: 4.3 %, 43 MB).
+
+**One stream against more and more background traffic:**
+
+| Background | Traffic | Video's own label | Downloads tagged | CPU | RAM | Capture drops |
+|---|---:|---|---:|---:|---:|---:|
+| nothing | ~2 Mbit/s | 29/29 | – | 0.7 % | 39 MB | 1.6 % (bursts) |
+| 2 / 4 downloads | ~275–310 Mbit/s | 25/25, 28/28 | 0 | 35–38 % | 39 MB | 0.9–1.3 % |
+| 8 / 16 downloads | ~760–790 Mbit/s | 26/26, 30/30 | 0 | 79–90 % | 39–41 MB | **8–12 %** |
+| 60 / 120 / 200 light loops | 4–14 Mbit/s, 215–660 conns/window | all correct | – | 5–15 % | 61 / 81 / 120 MB | 1.3–3.2 % |
+
+- **The classifier held at every load;** the cap kept every download (100+ Mbit/s each) untagged.
+- **New drop counter** (`capture_packets` / `capture_drops` per window): at ~800 Mbit/s the capture
+  loses 8–12 % of its packet copies; even at low load, gigabit bursts overflowed the default ~200 KB
+  socket buffer (1–3 %); window 0 lost thousands while the model loaded.
+- **Connection churn:** ~5.7 KB per tracked connection; 14,300 tracked at 200 loops = 120 MB. The router
+  still had ~840 MB available.
+- **Fixed afterwards (not yet measured):** the capture opens after the model loads, and its buffer is
+  8 MB (`-capture-buffer-mb`).
+
 ---
 
 ## Current status
@@ -981,6 +1007,9 @@ order).
   video-quality benefit yet.
 - **Twitch:** tagged correctly unshaped and at a realistic 500 Mbit shaping rate. Heavy shaping (12 Mbit)
   flips its label to `youtube_tcp` by changing the client's ACK pattern.
+- **Scaling and limits:** 10 simultaneous streams all classified and tagged correctly (4.3 % CPU,
+  43 MB). Under ~800 Mbit/s of downloads the video was still recognized and no download tagged, but the
+  capture dropped 8–12 % of packets; heavy connection churn raises memory (~5.7 KB per connection).
 - **Bandwidth effect of priority:** none measured. Against light traffic on a 2 Mbit link (3 A/B pairs)
   the link never filled, so priority had nothing to decide; on fast lines the video was never short.
 - **False positives without video:** idle, light browsing and low-rate audio are never tagged; 16 bulk

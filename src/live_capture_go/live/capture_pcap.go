@@ -14,8 +14,9 @@ type captureHandle interface {
 }
 
 // openCapture opens the interface through libpcap (cgo), in promiscuous
-// mode, truncating each packet to snaplen bytes.
-func openCapture(iface string, snaplen int) (captureHandle, error) {
+// mode, truncating each packet to snaplen bytes. bufferBytes is ignored:
+// libpcap sizes its own buffer (2 MB by default).
+func openCapture(iface string, snaplen int, bufferBytes int) (captureHandle, error) {
 	return pcap.OpenLive(iface, int32(snaplen), true, pcap.BlockForever)
 }
 

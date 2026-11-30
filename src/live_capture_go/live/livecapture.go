@@ -82,6 +82,7 @@ func main() {
 	prioStreak := flag.Int("priority-streak", 5, "-priority-by flow: windows in a row a connection's own label must be the same service at -priority-min-confidence before it is tagged (quiet windows don't break the streak)")
 	prioMinConf := flag.Float64("priority-min-confidence", 0.93, "-priority: confidence a window's label needs before it can start priority")
 	prioIdle := flag.Duration("priority-idle", 2*time.Minute, "-priority: drop a connection's priority after this long with no packets on it")
+	captureBufferMB := flag.Float64("capture-buffer-mb", 8, "capture socket receive buffer (Linux AF_PACKET build; 0 = kernel default ~200 KB, which drops packets in gigabit bursts)")
 	prioEnforce := flag.Bool("priority-enforce", false, "-priority: apply decisions, adding tagged connections to nftables set inet csc5991 video_flows (create it first with router/qos.sh up); without it -priority is a dry run")
 	prioBy := flag.String("priority-by", "flow", `-priority: "flow" tags connections by their own label (each connection scored on its own packets); "window" tags the heaviest connections of a window by the window's label`)
 	flowLog := flag.String("flow-log", "", "-priority-by flow: also write every scored connection's own label per window to this CSV (no IP addresses)")
@@ -96,13 +97,7 @@ func main() {
 
 	core.DirectionByServicePort = *portDirection
 	runStartedAt := time.Now().Format("20060102_150405")
-
-	handle, err := openCapture(*iface, snaplen)
-	if err != nil {
-		fmt.Fprintln(os.Stderr, "error opening interface (needs root/capture capabilities):", err)
-		os.Exit(1)
-	}
-	defer handle.Close()
+	var err error
 
 	var out sinks
 	if *output != "" || !inferenceFlags.Enabled() {
@@ -135,6 +130,17 @@ func main() {
 		out.predictionsPath = cfg.OutputPath
 		fmt.Fprintln(os.Stderr, "memory after model load:", memorySummary())
 	}
+	// Open the capture only now, after the model has loaded: the socket starts
+	// queueing packets the moment it opens, and with it opened first the few
+	// seconds of model parsing overflowed its buffer -- every 2026-11-30 run
+	// lost ~5,000-8,000 packets in window 0.
+	handle, err := openCapture(*iface, snaplen, int(*captureBufferMB*(1<<20)))
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "error opening interface (needs root/capture capabilities):", err)
+		os.Exit(1)
+	}
+	defer handle.Close()
+
 	if *perfOutput != "" {
 		out.perf, err = newPerfRecorder(*perfOutput)
 		if err != nil {

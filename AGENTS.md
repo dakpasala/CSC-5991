@@ -373,6 +373,12 @@ the counting moved to buffers.
 - `-max-duration <dur>`: stop as if on Ctrl+C. The router has no `timeout` command. An orphaned
   instance once ran for 5.8 h and peaked at **462 MB** RSS.
 - `-output <stats csv>` and `-predictions-output`.
+- `-capture-buffer-mb` (8): the capture socket's receive buffer, set with `SO_RCVBUFFORCE` (root) via the
+  `pcapgo.EthernetHandle`'s fd read by reflection (gopacket v1.1.19 field `fd`; `afpacket` needs cgo).
+  The default ~200 KB dropped packets in gigabit bursts. The capture opens after the model loads (it used
+  to open first and drop thousands in window 0). The perf file has `capture_packets` / `capture_drops`
+  per window (kernel `PACKET_STATISTICS` deltas); the eval summary has `capture_drops_total`,
+  `capture_drop_pct`, `capture_drop_pct_worst_window`, `windows_with_drops`.
 - `-exclude-own-traffic`: drop the router's own packets (its SSH sessions leave as GSO super-packets).
 - **Priority** (`live/priority.go`, `live/flows.go`):
   - `-priority`: decide which connections to prioritize, print `▶ PRIORITY ON` / `■ PRIORITY OFF`,
@@ -484,11 +490,13 @@ the counting moved to buffers.
   `--competing-downloads N` (bulk `curl` downloads, round-robin over `--competing-url`'s
   comma-separated list, default 6 speed-test servers: one server allowed only 2 parallel downloads;
   each download restarts if dropped or stalled 15 s; a `downloads: X of N connected` line every 30 s
-  via `ss`, and a per-server summary at the end; 16 downloads fill the ~570 Mbit line), `--light-traffic N`
+  via `ss`, and a per-server summary at the end; 16 downloads reach ~560–790 Mbit/s, the full line), `--light-traffic N`
   (N loops of small requests, 1–5 s apart), `--competing-after S` (seconds after playback start,
   default 60). The timeline adds `buffer_ahead_s` and `competing`; the summary adds `qoe_*` columns
   (not-playing seconds, buffer ahead mean/min, resolution) over the load period. Per-window
   `connections in window N` lines show each busy connection's own label, from `_flows.csv`.
+- **`--streams N`:** N copies of `--url`, each in its own browser (5 s apart), for scaling tests; the
+  summary adds `priority_tags`, `priority_tag_times_s`, `priority_tag_labels`, `extra_streams_*`.
 - **Several streams:** `--second-url` / `--third-url` (each in its own headless browser, started once
   the main video plays; `--second-disable-quic` / `--third-disable-quic` force TCP), logged to
   `_timeline2.csv` / `_timeline3.csv`. With `--priority` the summary adds per-connection scores
@@ -554,7 +562,13 @@ the counting moved to buffers.
   - 2 Mbit + 16 light loops, 3 A/B pairs (2026-11-30): 0 false tags, Video tier all video (31–45 MB per
     B), but no consistent difference (light requests −7/+1/+2 %); the link averaged ~1.8 of 2 Mbit, never
     full. The summary now has `light_requests_completed`. In a new tmux session, activate `.venv` first
-    (and `.venv` on the Linux box needed `pip install selenium`). Side connections of the Twitch page
+    (and `.venv` on the Linux box needed `pip install selenium`).
+  - Scaling and stress (2026-11-30, `live_runs/tests/scaling_and_stress_results.md`): 1 → 10 YouTube
+    streams all labeled and tagged correctly (+0.4 % CPU, +0.5 MB per stream). One stream against 0–16
+    downloads (up to ~790 Mbit/s) and 60–200 light loops: the video's own label correct in every busy
+    window, 0 downloads tagged; capture drops 8–12 % at ~800 Mbit/s and 1–3 % in bursts at low load
+    (default socket buffer) — fixed afterwards with the 8 MB buffer and late capture open, not yet
+    re-measured. ~5.7 KB per tracked connection (120 MB at 14,300). Side connections of the Twitch page
     can be tagged (tiny packets reach 100; quiet windows don't reset the streak). Memory 58–61 MB under
     heavy connection churn (stats kept 2 min after idle).
   - 2026-11-21 (Twitch `hasanabi` and YouTube QUIC vs. multi-server downloads): **97 % of the bytes marked
