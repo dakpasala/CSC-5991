@@ -780,6 +780,17 @@ def perf_summary(perf_path):
     if p.inference_us.notna().any():
         out["inference_us_mean"] = round(steady.inference_us.mean(), 1)
         out["inference_us_max"] = round(steady.inference_us.max(), 1)
+    if "capture_drops" in p and p.capture_drops.notna().any():
+        # Packets the kernel dropped from live-router's capture socket (it
+        # didn't read them in time): the statistics never saw them. 0 means
+        # the run's windows are complete; more means the load passed what
+        # live-router can capture.
+        offered = p.capture_packets.sum()
+        out["capture_drops_total"] = int(p.capture_drops.sum())
+        out["capture_drop_pct"] = round(100 * p.capture_drops.sum() / offered, 3) if offered else 0.0
+        per = 100 * p.capture_drops / p.capture_packets.where(p.capture_packets > 0)
+        out["capture_drop_pct_worst_window"] = round(per.max(), 3) if per.notna().any() else 0.0
+        out["windows_with_drops"] = int((p.capture_drops > 0).sum())
     return out
 
 

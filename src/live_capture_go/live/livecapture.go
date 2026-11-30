@@ -141,6 +141,7 @@ func main() {
 			fmt.Fprintln(os.Stderr, "error opening perf output:", err)
 			os.Exit(1)
 		}
+		out.perf.captured = func() (uint64, uint64, bool) { return captureStats(handle) }
 		defer out.perf.Close()
 	}
 

@@ -40,17 +40,24 @@ import (
 //	                       stored packets (all-features accumulator) or seen
 //	                       sequence numbers + unacked segments (selective;
 //	                       0 when the model uses no RTT/retransmission feature)
+//	capture_packets        packets the kernel offered the capture socket since
+//	                       the last window (includes the dropped ones)
+//	capture_drops          of those, how many the kernel dropped because
+//	                       live-router didn't read them in time: the
+//	                       statistics never saw them (blank if unavailable)
 type perfRecorder struct {
 	f        *os.File
 	w        *csv.Writer
 	handling time.Duration
 	lastWall time.Time
 	lastCPU  time.Duration
+	captured func() (packets, drops uint64, ok bool) // the capture socket's counters, or nil
 }
 
 var perfHeader = []string{
 	"window_index", "packets_in_window", "packet_handling_us", "window_close_ms", "inference_us",
 	"cpu_percent", "heap_alloc_mb", "heap_sys_mb", "rss_mb", "max_rss_mb", "flows_retained", "packets_retained",
+	"capture_packets", "capture_drops",
 }
 
 func newPerfRecorder(path string) (*perfRecorder, error) {
@@ -95,6 +102,12 @@ func (p *perfRecorder) windowClosed(row core.WindowRow, closeDur, inferDur time.
 	if v, ok := currentRSSBytes(); ok {
 		rss = mb(v)
 	}
+	capPackets, capDrops := "", ""
+	if p.captured != nil {
+		if n, d, ok := p.captured(); ok {
+			capPackets, capDrops = strconv.FormatUint(n, 10), strconv.FormatUint(d, 10)
+		}
+	}
 	p.w.Write([]string{
 		strconv.Itoa(row.WindowIndex),
 		strconv.Itoa(row.Total.PacketCount),
@@ -104,6 +117,7 @@ func (p *perfRecorder) windowClosed(row core.WindowRow, closeDur, inferDur time.
 		cpuPct,
 		mb(ms.HeapAlloc), mb(ms.HeapSys), rss, mb(peakRSSBytes()),
 		strconv.Itoa(flows), strconv.Itoa(stored),
+		capPackets, capDrops,
 	})
 	p.w.Flush()
 	p.handling = 0
