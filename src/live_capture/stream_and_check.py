@@ -613,9 +613,9 @@ class SecondPlayer(threading.Thread):
     progress (at most 3 times) and reopens the browser if it crashes (at most
     3 times)."""
 
-    def __init__(self, url, disable_quic, chromium, chromedriver, path, t0, name="second video"):
+    def __init__(self, url, disable_quic, chromium, chromedriver, path, t0, name="second video", start_delay=0):
         super().__init__(daemon=True)
-        self.name = name
+        self.name, self.start_delay = name, start_delay
         self.url, self.disable_quic, self.chromium, self.chromedriver = url, disable_quic, chromium, chromedriver
         self.path, self.t0 = path, t0
         self.stop, self.driver = threading.Event(), None
@@ -632,6 +632,8 @@ class SecondPlayer(threading.Thread):
             w = csv.writer(f, lineterminator="\n")
             w.writerow(["unix_time", "seconds_since_router_start", "video_time_s", "paused", "width", "height",
                         "playing", "buffer_ahead_s"])
+            if self.stop.wait(self.start_delay):
+                return
             try:
                 self._open()
                 print(f"  {self.name} playing{' (QUIC disabled)' if self.disable_quic else ''} at {time.time() - self.t0:.0f}s")
@@ -869,6 +871,9 @@ def main():
     parser.add_argument("--second-disable-quic", action="store_true",
                         help="the second video over TCP: with a QUIC main video, one stream per transport, so each "
                              "connection can be scored against its own expected label")
+    parser.add_argument("--streams", type=int, default=1, metavar="N",
+                        help="play N copies of --url at once, each in its own browser (same transport as the main "
+                             "one), started 5 s apart: for scaling tests (1, 2, 4, ... streams)")
     parser.add_argument("--third-url", help="a third simultaneous video, in its own browser (needs --second-url)")
     parser.add_argument("--third-disable-quic", action="store_true", help="the third video over TCP")
     parser.add_argument("--light-traffic", type=int, default=0, metavar="N",
@@ -950,15 +955,19 @@ def main():
                     raise
                 play_started = time.time()
                 print(f"playing at {state['w']}x{state['h']}, {play_started - router_started:.0f}s after live-router started")
-                for n, (url, tcp) in enumerate([(args.second_url, args.second_disable_quic),
-                                                (args.third_url, args.third_disable_quic)], start=2):
-                    if not url:
-                        continue
+                wanted = [(args.second_url, args.second_disable_quic, "second"),
+                          (args.third_url, args.third_disable_quic, "third")]
+                wanted = [w for w in wanted if w[0]]
+                wanted += [(args.url, args.disable_quic, None)] * max(0, args.streams - 1)
+                for n, (url, tcp, key) in enumerate(wanted, start=2):
                     print(f"opening video {n} {url}{' (QUIC disabled)' if tcp else ''} ...")
+                    # Staggered 5 s apart: N browsers starting at once would all
+                    # buffer at the same moment, and look like a burst to YouTube.
                     player = SecondPlayer(url, tcp, args.chromium, args.chromedriver,
-                                          timeline_path.replace("_timeline.csv", f"_timeline{n}.csv"), router_started, f"video {n}")
+                                          timeline_path.replace("_timeline.csv", f"_timeline{n}.csv"), router_started,
+                                          f"video {n}", start_delay=5 * (n - 2))
                     player.start()
-                    extras.append((n, url, tcp, player))
+                    extras.append((n, url, tcp, player, key or f"stream{n}"))
             end = time.time() + args.minutes * 60
             last_t, last_advance, stalls, reloads, diagnosed = None, time.time(), 0, 0, False
             restarts, last_poll, browser_errors = 0, 0.0, 0
@@ -1083,7 +1092,7 @@ def main():
                     h[3][k] = h[3].get(k, 0) + v
             for host, (n, starts, nbytes, codes) in sorted(by_host.items()):
                 print(f"    {host}: {n} downloads, {starts} starts, {nbytes / 1e6:.0f} MB in finished attempts, http codes {codes}")
-        for n, _, _, player in extras:
+        for n, _, _, player, _ in extras:
             player.close()
             print(f"video {n}: playing in {player.playing_polls}/{player.polls} polls, heights {player.heights}, "
                   f"{player.reloads} reloads, {player.crashes} browser restarts")
@@ -1124,7 +1133,7 @@ def main():
         # TCP streams (YouTube over TCP + Twitch), a TCP connection is right if
         # it is labeled either; which is which shows in its rate (_flows.csv).
         streams = [(args.service, args.url or "", args.disable_quic)] + \
-                  [("youtube" if "youtube" in u else "twitch" if "twitch" in u else "", u, tcp) for _, u, tcp, _ in extras]
+                  [("youtube" if "youtube" in u else "twitch" if "twitch" in u else "", u, tcp) for _, u, tcp, _, _ in extras]
         for service, _, tcp in streams:
             if service == "youtube":
                 proto, label = ("tcp", "youtube_tcp") if tcp else ("udp", "youtube_quic")
@@ -1134,6 +1143,16 @@ def main():
                 continue
             by_proto.setdefault(proto, set()).add(label)
         conn = connection_scores(remote_predictions.replace(".csv", "_flows.csv"), by_proto)
+        # How many connections priority tagged, and when (seconds after live-router
+        # started): with N streams of one video, N tags is the target.
+        try:
+            ons = pd.read_csv(remote_predictions.replace(".csv", "_priority.csv"))
+            ons = ons[ons.event == "on"]
+            conn["priority_tags"] = len(ons)
+            conn["priority_tag_times_s"] = "; ".join(f"{t:.0f}" for t in ons.time_s)
+            conn["priority_tag_labels"] = "; ".join(f"{k}={v}" for k, v in ons.label.value_counts().items())
+        except (OSError, pd.errors.EmptyDataError, AttributeError):
+            pass
     print_summary(summary)
     if qoe:
         print("\nvideo quality" + (" while the competing downloads ran" if args.competing_downloads else "") + ":")
@@ -1143,16 +1162,29 @@ def main():
         print("\neach busy connection's OWN label (connection-windows with >= 0.5 MB):")
         for k, v in conn.items():
             print(f"  {k}: {v}")
-    for n, url, tcp, player in extras:
-        key = {2: "second", 3: "third"}[n]
-        conn.update({f"{key}_url": url, f"{key}_disable_quic": tcp,
-                     f"{key}_playing_polls": f"{player.playing_polls}/{player.polls}",
-                     f"{key}_heights": "; ".join(f"{h}p={c}" for h, c in sorted(player.heights.items()))})
+    for n, url, tcp, player, key in extras:
+        if key in ("second", "third"):
+            conn.update({f"{key}_url": url, f"{key}_disable_quic": tcp,
+                         f"{key}_playing_polls": f"{player.playing_polls}/{player.polls}",
+                         f"{key}_heights": "; ".join(f"{h}p={c}" for h, c in sorted(player.heights.items()))})
+    if args.streams > 1:
+        # One row per scaling step: how the extra streams played, in aggregate.
+        copies = [p for _, _, _, p, key in extras if key.startswith("stream")]
+        fractions = [p.playing_polls / p.polls for p in copies if p.polls]
+        heights = {}
+        for p in copies:
+            for h, c in p.heights.items():
+                heights[h] = heights.get(h, 0) + c
+        conn.update({"extra_streams_started": sum(1 for p in copies if p.polls and p.playing_polls),
+                     "extra_streams_playing_min": round(min(fractions), 3) if fractions else "",
+                     "extra_streams_playing_mean": round(sum(fractions) / len(fractions), 3) if fractions else "",
+                     "extra_streams_reloads": sum(p.reloads for p in copies),
+                     "extra_streams_heights": "; ".join(f"{h}p={c}" for h, c in sorted(heights.items()))})
     print("\nrouter resource use (live-router process):")
     for k, v in perf.items():
         print(f"  {k}: {v}")
     summary = {**summary, **perf, **qoe, **conn, "enforce": args.enforce, "competing_downloads": args.competing_downloads,
-               "light_traffic": args.light_traffic,
+               "light_traffic": args.light_traffic, "streams": args.streams,
                # How much the background traffic got done: with priority on a full link it
                # should be lower (the video's packets go first).
                "light_requests_completed": light_count[0] if args.light_traffic else ""}
