@@ -1,0 +1,2 @@
+		ip daddr . meta l4proto . th dport . ip saddr . th sport @video_flows ip dscp set af41 counter packets 30128 bytes 38690078
+		ip daddr . meta l4proto . th dport . ip saddr . th sport @video_flows ip dscp set af41 counter packets 35520 bytes 44889456
