@@ -719,6 +719,29 @@ def connection_scores(flows_path, expected_by_protocol, min_bytes=500_000):
     return out
 
 
+# --behavior default: a viewer who pauses long enough for an idle release,
+# resumes, skips ahead, then switches to another video. Times are seconds
+# after the main video starts playing.
+DEFAULT_BEHAVIOR = "90:pause:150,330:seek:600,450:switch:https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+
+
+def parse_behavior(spec):
+    """'90:pause:150,330:seek:600,450:switch:<url>' -> [(90, 'pause', '150'), ...],
+    sorted by time. Actions: pause:<seconds> (then resume), seek:<+seconds>,
+    switch:<url>."""
+    if not spec:
+        return []
+    if spec == "default":
+        spec = DEFAULT_BEHAVIOR
+    steps = []
+    for part in spec.split(","):
+        at, action, arg = part.split(":", 2)
+        if action not in ("pause", "seek", "switch"):
+            raise SystemExit(f"--behavior: unknown action {action!r} (pause, seek, switch)")
+        steps.append((float(at), action, arg))
+    return sorted(steps)
+
+
 def light_traffic_loop(stop, counter):
     """One background 'user': fetch something small, pause 1-5 s, repeat."""
     while not stop.is_set():
@@ -887,6 +910,10 @@ def main():
                              "one), started 5 s apart: for scaling tests (1, 2, 4, ... streams)")
     parser.add_argument("--third-url", help="a third simultaneous video, in its own browser (needs --second-url)")
     parser.add_argument("--third-disable-quic", action="store_true", help="the third video over TCP")
+    parser.add_argument("--behavior", metavar="SCHEDULE",
+                        help="viewer actions on the main video, at seconds after it starts: "
+                             "'90:pause:150,330:seek:600,450:switch:<url>' (pause N s then resume; skip ahead N s; "
+                             "open another video), or 'default' for exactly that. Logged to _behavior.csv")
     parser.add_argument("--light-traffic", type=int, default=0, metavar="N",
                         help="N background loops of small requests (web pages, 100-300 KB), each pausing 1-5 s "
                              "between requests; starts --competing-after seconds into playback")
@@ -981,10 +1008,49 @@ def main():
                     extras.append((n, url, tcp, player, key or f"stream{n}"))
             end = time.time() + args.minutes * 60
             last_t, last_advance, stalls, reloads, diagnosed = None, time.time(), 0, 0, False
+            # --behavior: the URL being watched changes on a switch; a deliberate
+            # pause must not count as a stall.
+            behavior, current_url, paused_until = parse_behavior(args.behavior), args.url, None
+            behavior_log = None
+            if behavior:
+                behavior_log = csv.writer(open(timeline_path.replace("_timeline.csv", "_behavior.csv"), "w", newline=""),
+                                          lineterminator="\n")
+                behavior_log.writerow(["seconds_since_router_start", "action", "argument"])
             restarts, last_poll, browser_errors = 0, 0.0, 0
             competing_at = play_started + args.competing_after
             while time.time() < end:
                 now = time.time()
+                if driver and paused_until is not None and now >= paused_until:
+                    try:
+                        driver.execute_script("document.querySelector('video').play()")
+                    except Exception:
+                        pass
+                    paused_until, last_advance = None, now
+                    behavior_log.writerow([f"{now - router_started:.1f}", "resume", ""])
+                    print(f"  ▷ viewer resumes at {now - router_started:.0f}s")
+                if driver and behavior and now - play_started >= behavior[0][0]:
+                    _, action, arg = behavior.pop(0)
+                    behavior_log.writerow([f"{now - router_started:.1f}", action, arg])
+                    try:
+                        if action == "pause":
+                            driver.execute_script("document.querySelector('video').pause()")
+                            paused_until = now + float(arg)
+                            print(f"  ❚❚ viewer pauses for {float(arg):.0f}s at {now - router_started:.0f}s")
+                        elif action == "seek":
+                            driver.execute_script(
+                                "const v = document.querySelector('video'); v.currentTime = v.currentTime + arguments[0];",
+                                float(arg))
+                            print(f"  ⏩ viewer skips ahead {float(arg):.0f}s at {now - router_started:.0f}s")
+                        elif action == "switch":
+                            print(f"  ⇄ viewer switches to {arg} at {now - router_started:.0f}s")
+                            current_url = arg
+                            driver.get(arg)
+                            wait_for_playback(driver, timeout_s=60)
+                            print(f"  playing the new video at {time.time() - router_started:.0f}s")
+                    except (Exception, SystemExit) as exc:
+                        print(f"  viewer action {action} failed: {str(exc).splitlines()[0][:120]}")
+                    last_t, last_advance, diagnosed = None, time.time(), False
+                    continue
                 if args.light_traffic and not light_stop.is_set() and not getattr(light_stop, "started", False) \
                         and now >= competing_at:
                     light_stop.started = True
@@ -1019,7 +1085,7 @@ def main():
                         pass
                     print(f"  restarting the browser ({browser_errors}/3) ...")
                     driver = open_browser(args.disable_quic, args.chromium, args.chromedriver)
-                    driver.get(args.url)
+                    driver.get(current_url)
                     try:
                         wait_for_playback(driver, timeout_s=60)
                     except SystemExit as e:
@@ -1040,7 +1106,7 @@ def main():
                     if printer:
                         printer.record(now - router_started, t, playing, state["w"] if state else 0, state["h"] if state else 0, rx)
                     last_t = t
-                    if (state and state.get("ended")) or same_page(driver.current_url) != same_page(args.url):
+                    if (state and state.get("ended")) or same_page(driver.current_url) != same_page(current_url):
                         # The video finished (or YouTube autoplay moved on to
                         # another one): start it again so long runs keep
                         # measuring the same, known content.
@@ -1057,7 +1123,7 @@ def main():
                         except Exception:
                             pass
                         driver = open_browser(args.disable_quic, args.chromium, args.chromedriver)
-                        driver.get(args.url)
+                        driver.get(current_url)
                         try:
                             wait_for_playback(driver, timeout_s=45)
                         except SystemExit as exc:
@@ -1065,6 +1131,8 @@ def main():
                         last_t, last_advance, diagnosed = None, time.time(), False
                     elif playing:
                         last_advance, diagnosed = now, False
+                    elif paused_until is not None:
+                        last_advance = now  # paused on purpose: not a stall
                     elif now - last_advance >= 15:
                         if not diagnosed:
                             stalls += 1
@@ -1075,7 +1143,7 @@ def main():
                         if now - last_advance >= 30 and reloads < 3:
                             reloads += 1
                             print(f"  reloading the page (reload {reloads}/3) ...")
-                            driver.get(args.url)
+                            driver.get(current_url)
                             try:
                                 wait_for_playback(driver, timeout_s=45)
                                 print(f"  playing again at {time.time() - router_started:.0f}s")
@@ -1196,6 +1264,7 @@ def main():
         print(f"  {k}: {v}")
     summary = {**summary, **perf, **qoe, **conn, "enforce": args.enforce, "competing_downloads": args.competing_downloads,
                "light_traffic": args.light_traffic, "streams": args.streams,
+               "behavior": (DEFAULT_BEHAVIOR if args.behavior == "default" else args.behavior) or "",
                # How much the background traffic got done: with priority on a full link it
                # should be lower (the video's packets go first).
                "light_requests_completed": light_count[0] if args.light_traffic else ""}
