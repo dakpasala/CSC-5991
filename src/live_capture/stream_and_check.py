@@ -314,6 +314,14 @@ def same_page(url):
 # --- live per-window printout ---------------------------------------------------
 
 
+GRO_BANNER = """!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!! The router is merging packets (GRO is on; it turns back on after a reboot).  !!
+!! TCP statistics -- and every TCP label (Twitch, YouTube over TCP, downloads) --  !!
+!! are wrong for this run. Turn it off and rerun:                                 !!
+!!   ssh root@192.168.1.1 'ethtool -K eth1 gro off; ethtool -K lan2 gro off'       !!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"""
+
+
 class LivePrinter:
     """Fetches the router's new prediction and stats rows and prints one line
     per closed window, joined with what the browser was doing during it."""
@@ -324,6 +332,7 @@ class LivePrinter:
         self.stats = f"{REMOTE_DIR}/{remote_predictions.replace('.csv', '_stats.csv')}"
         self.prio = f"{REMOTE_DIR}/{remote_predictions.replace('.csv', '_priority.csv')}"
         self.prio_header, self.n_prio = None, 0
+        self.gro_warned = False
         self.flows = f"{REMOTE_DIR}/{remote_predictions.replace('.csv', '_flows.csv')}"
         self.flows_header, self.n_flows = None, 0
         self.expected = expected
@@ -423,6 +432,14 @@ class LivePrinter:
         running = f" | running {self.correct}/{self.scored} playing windows correct" if self.scored else ""
         line = (f"[window {int(idx):3d} | {start:5.0f}-{end:5.0f}s] {p['predicted_label']:13s} {float(p['confidence']):.2f} {mark} "
                 f"| {pkts:>6} pkts, udp {udp}{host} | {video}{running}")
+        # Packets bigger than an Ethernet frame mean the router merged them
+        # (GRO back on, e.g. after a reboot): TCP statistics are then wrong.
+        biggest = max((float(st.get(c) or 0) for c in ("down_packet_size_max", "up_packet_size_max")), default=0)
+        if biggest > 1514:
+            line += f"  ⚠ MERGED PACKETS ({biggest:.0f} B): GRO is on at the router"
+            if not self.gro_warned:
+                self.gro_warned = True
+                print("\n" + GRO_BANNER + "\n")
         print(line)
         self.log.write(line + "\n")
         self.log.flush()
@@ -1233,6 +1250,9 @@ def main():
         except (OSError, pd.errors.EmptyDataError, AttributeError):
             pass
     print_summary(summary)
+    if summary.get("windows_with_packets_over_1514B"):
+        print("\n" + GRO_BANNER)
+        print(f"({summary['windows_with_packets_over_1514B']} of the scored windows had merged packets)")
     if qoe:
         print("\nvideo quality" + (" while the competing downloads ran" if args.competing_downloads else "") + ":")
         for k, v in qoe.items():
