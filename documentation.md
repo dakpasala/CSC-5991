@@ -991,6 +991,12 @@ Full write-up: `live_runs/tests/scaling_and_stress_results.md`.
 - **Twitch at 720p (3.6 Mbit/s) was labeled `youtube_tcp`** in every window of that soak (at 1080p it is
   `twitch`): the model leans on bitrate to separate the TCP services. Still tagged, so priority is
   unaffected.
+- **Twitch quality sweep** (2026-12-01, `--twitch-quality`, one channel, 6 forced qualities): its own
+  label was `youtube_tcp` at 160p/360p/480p (0.3–1.4 Mbit/s) and `twitch` at 720p30/720p60/1080p
+  (3.4–8.3 Mbit/s), every window. The threshold is channel-dependent (hasanabi's 720p read as
+  `youtube_tcp`). Tagged within 60 s at every quality. A tiny Twitch-page UDP connection (~0.05 MB and
+  just over 100 packets per window) was tagged `youtube_quic` in 5 of 6 runs; a ~0.2 MB-per-window
+  minimum would separate it from real video (≥0.35 MB at 160p).
 
 ---
 

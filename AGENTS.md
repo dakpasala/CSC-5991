@@ -575,6 +575,11 @@ the counting moved to buffers.
     window tracker's unbounded flow map (108 → 8,934 flows/hour); live check: plateau at ~1,550 flows,
     RSS flat ~41–43 MB over 60 min. Same soak: Twitch at 720p (3.6 Mbit/s) was `youtube_tcp` in every
     window (at 1080p, `twitch`) — the TCP services are separated partly by bitrate.
+  - `--twitch-quality Q` (160p30 … chunked) sets the Twitch player's remembered quality (localStorage
+    `video-quality` on twitch.tv) before loading; `src/live_capture/run_twitch_quality.sh [channel]`
+    sweeps 6 qualities. Result (nickeh30): own label `youtube_tcp` at ≤480p (≤1.4 Mbit/s), `twitch` at
+    ≥720p (≥3.4 Mbit/s); channel-dependent. A ~0.05 MB/window Twitch-page UDP connection got tagged
+    `youtube_quic` in 5/6 runs (just over 100 packets).
   - `--behavior SCHEDULE` (`90:pause:150,330:seek:600,450:switch:<url>` or `default`) acts on the main
     video, logged to `_behavior.csv`; `src/live_capture/run_content_variety.sh` runs 10 videos.
   - Scaling and stress (2026-11-30, `live_runs/tests/scaling_and_stress_results.md`): 1 → 10 YouTube

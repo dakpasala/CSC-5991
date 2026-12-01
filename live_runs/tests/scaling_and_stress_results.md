@@ -1,4 +1,4 @@
-# Scaling, stress and robustness tests on the router — 2026-11-30
+# Scaling, stress and robustness tests on the router — 2026-11-30 / 12-01
 
 How far the per-connection classifier and `live-router` go: more video streams, one stream against more
 and more background traffic, many kinds of content, a viewer who pauses and switches, and long runs. All
@@ -200,13 +200,42 @@ Same mix, `live-router` with `-flow-idle-evict 10m`, GRO off (0 merged packets).
   connections each loop). An owner log from `ss -tunp` on the Linux box (`flow_id` → browser) would
   attribute connections exactly; not built.
 
+## 7. Twitch quality sweep (2026-12-01, GRO off)
+
+`src/live_capture/run_twitch_quality.sh`: one channel (twitch.tv/nickeh30), forced to each quality with
+`--twitch-quality` (sets the player's remembered choice in localStorage; checked beforehand: 160p and
+480p held from the first second, while auto picked 720p in the headless browser), 5 minutes each,
+unshaped dry runs. Every run played the requested resolution. Raw files at `0426ae4`.
+
+| Quality | Bitrate | Twitch connection's own label | ≥0.93 | Tagged as | Whole-window accuracy |
+|---|---:|---|---:|---|---:|
+| 160p30 | 0.28 Mbit/s | `youtube_tcp` 29/29 | 29 | `youtube_tcp` (50 s) | 0.86 |
+| 360p30 | 0.70 | `youtube_tcp` 30/30 | 30 | `youtube_tcp` (50 s) | 0.39 |
+| 480p30 | 1.43 | `youtube_tcp` 30/30 | 30 | `youtube_tcp` (50 s) | 0.50 |
+| 720p30 | 3.45 | **`twitch` 29/30** | 26 | `twitch` (60 s) | 0.89 |
+| 720p60 | 3.44 | **`twitch` 28/29** | 27 | `twitch` (50 s) | 0.93 |
+| source (1080p) | 8.34 | **`twitch` 29/30** | 30 | `twitch` (60 s) | 0.89 |
+
+- **A sharp flip with bitrate:** at ≤480p (≤1.4 Mbit/s) Twitch is read as `youtube_tcp` in every window,
+  confidently; at ≥720p (≥3.4 Mbit/s) it is `twitch`. On this channel the threshold is between 1.4 and
+  3.4 Mbit/s.
+- **It isn't bitrate alone:** in the leak-fix soak, hasanabi at 720p (3.6 Mbit/s) was `youtube_tcp` in
+  every window. Content or encoding moves the threshold.
+- **Priority worked at every quality** (tagged at 50–60 s), under the right service name only from 720p.
+- **A small false tag in 5 of 6 runs:** a tiny UDP connection appearing 2.5–4 minutes in (~0.05 MB and
+  ~120–190 packets per window, ~40 kbit/s; likely a page connection, not video) was labeled
+  `youtube_quic` and passed the streak: just over the 100-packet threshold, with almost no data. The
+  lowest real video here (160p) carries ~0.35 MB per window, so a minimum volume of ~0.2 MB per window
+  would separate them (not yet built; to be checked by replaying all recorded runs first).
+
 ## Findings
 
 1. **The per-connection classifier scales and generalizes:** 1–10 simultaneous streams, 10 kinds of
    content including live streams, pause/skip/switch, and a 3-stream household hour: every video
    connection got its own correct label, with no false tags apart from downloads at video-like rates.
-2. **Telling the TCP services apart depends on bitrate:** Twitch at 1080p is `twitch`, at 720p
-   `youtube_tcp`. Streaming vs. not-streaming stays reliable, so priority is unaffected; service
+2. **Telling the TCP services apart depends on bitrate:** forced to each quality, Twitch is `youtube_tcp`
+   at ≤480p (≤1.4 Mbit/s) and `twitch` at ≥720p (≥3.4 Mbit/s) on one channel; on another, 720p was
+   already `youtube_tcp`. Streaming vs. not-streaming stays reliable, so priority is unaffected; service
    identification is the weaker claim.
 3. **GRO must be off, and it turns back on at every reboot.** With it on, TCP labels fail silently
    (Twitch read as `youtube_tcp` for 90 minutes) and the router's load is understated. The eval script
