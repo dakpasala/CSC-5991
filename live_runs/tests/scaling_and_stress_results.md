@@ -14,7 +14,7 @@ decisions logged, nothing marked).
 
 Raw files were deleted after this summary. They are in git history: scaling and stress at `9ba043e`,
 the capture-fix rerun at `5e05ae5`, content variety at `13c9658`, the first soak at `b9ade74`, the
-behavior run and first Twitch check at `9d8d63d`, the GRO-off Twitch check and redo runs at `f9768d7`
+behavior run and first Twitch check at `9d8d63d`, the GRO-off Twitch check and redo runs at `f9768d7`, and the leak-fix soak at `57afdf9`
 (`live_runs/eval_*_20261130_*` and the `.log` files).
 
 ## 1. More streams: 1 → 10 YouTube streams, nothing else (valid: QUIC)
@@ -170,19 +170,50 @@ each time it ends) + Twitch (hasanabi) + 8 light-traffic loops.
   bound over days. **Fixed afterwards** with `-flow-idle-evict` (default 10 min): idle flows are
   forgotten at window close. Checked offline on the 7 recorded sessions with `live-router`'s settings
   (10 min, port-based direction): all 394 windows identical (those sessions are ~10 minutes, so this
-  mainly shows it doesn't disturb anything). Not yet measured live.
+  mainly shows it doesn't disturb anything). Measured live in the next soak (below).
+
+### 60-minute soak with the leak fix
+
+Same mix, `live-router` with `-flow-idle-evict 10m`, GRO off (0 merged packets).
+
+| Every 5 min | 0 | 5 | 10 | 15 | 20 | … | 60 |
+|---|---:|---:|---:|---:|---:|---|---:|
+| Tracked connections | 66 | 760 | 1,506 | 1,568 | 1,561 | ~1,530–1,590 | 1,537 |
+| `live-router` RAM (MB) | 38.4 | 41.1 | 41.3 | 41.3 | 42.3 | ~41.4–42.7 | 42.1 |
+
+- **The leak is fixed:** the connection count levels off at ~1,550 once the 10-minute timeout starts
+  forgetting connections (the previous soak climbed to 8,934), and memory is flat at ~41–43 MB.
+  2.5 % CPU, 28 dropped packets in the hour.
+
+| Stream | Main connection | Own label | Tagged |
+|---|---|---|---|
+| YouTube QUIC | one connection all hour, 0.6 Mbit/s | `youtube_quic` 360/360 | at 50 s, all hour |
+| **Twitch, at 720p this time** | one connection all hour, **3.6 Mbit/s** | **`youtube_tcp` 358/358**, all ≥0.93 | at 50 s, as `youtube_tcp` |
+| YouTube TCP | first loop's connection, 34 windows | `youtube_tcp`, 14 at ≥0.93 | not tagged; later loops' fetches indistinguishable from the light-traffic connections in the logs |
+
+- **Twitch at lower quality looks like YouTube over TCP.** At 1080p (~9 Mbit/s) its connection is
+  `twitch` (301/303 in the previous soak); at 720p (3.6 Mbit/s) it was `youtube_tcp` in every window, at
+  high confidence. An earlier Twitch run showed the same flip when the stream carried less data. The
+  model leans on bitrate to tell the TCP services apart. Priority was unaffected: the connection was
+  tagged in 50 s and kept it all hour, under the wrong service name.
+- YouTube TCP went mostly untagged again because the harness restarts it in a fresh browser (new
+  connections each loop). An owner log from `ss -tunp` on the Linux box (`flow_id` → browser) would
+  attribute connections exactly; not built.
 
 ## Findings
 
 1. **The per-connection classifier scales and generalizes:** 1–10 simultaneous streams, 10 kinds of
    content including live streams, pause/skip/switch, and a 3-stream household hour: every video
    connection got its own correct label, with no false tags apart from downloads at video-like rates.
-2. **GRO must be off, and it turns back on at every reboot.** With it on, TCP labels fail silently
+2. **Telling the TCP services apart depends on bitrate:** Twitch at 1080p is `twitch`, at 720p
+   `youtube_tcp`. Streaming vs. not-streaming stays reliable, so priority is unaffected; service
+   identification is the weaker claim.
+3. **GRO must be off, and it turns back on at every reboot.** With it on, TCP labels fail silently
    (Twitch read as `youtube_tcp` for 90 minutes) and the router's load is understated. The eval script
    now flags it.
-3. **The real line-rate cost:** ~1.5 of the router's 4 cores at ~670 Mbit/s (~68k packets/s), with ~2 %
+4. **The real line-rate cost:** ~1.5 of the router's 4 cores at ~670 Mbit/s (~68k packets/s), with ~2 %
    capture drops even with an 8 MB buffer. At home-video rates it's a few percent of one core.
-4. **Memory:** flat with streams (+0.5 MB each); ~5.7 KB per connection under churn; and without
-   eviction, a slow leak of ~250 B per connection ever seen (now fixed).
-5. **Priority follows real viewing:** a QUIC connection survives pause, skip and switch. Fresh-browser
+5. **Memory:** flat with streams (+0.5 MB each); ~5.7 KB per connection under churn; and, before the
+   eviction fix, a slow leak of ~250 B per connection ever seen. With it, memory is flat over an hour.
+6. **Priority follows real viewing:** a QUIC connection survives pause, skip and switch. Fresh-browser
    restarts (a test-harness artifact) are what cost the 5-window streak.

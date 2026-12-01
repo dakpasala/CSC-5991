@@ -986,7 +986,11 @@ Full write-up: `live_runs/tests/scaling_and_stress_results.md`.
   load). At idle: 0 drops.
 - **Memory leak fixed:** the window statistics remembered every connection ever seen (soak: 108 → 8,934
   tracked, 37.7 → 44.8 MB in an hour). `-flow-idle-evict` (default 10 min) now forgets idle flows;
-  identical output on the 7 recorded sessions. Not yet measured live.
+  identical output on the 7 recorded sessions, and in a second 60-min soak the count leveled off at
+  ~1,550 with memory flat at ~41–43 MB.
+- **Twitch at 720p (3.6 Mbit/s) was labeled `youtube_tcp`** in every window of that soak (at 1080p it is
+  `twitch`): the model leans on bitrate to separate the TCP services. Still tagged, so priority is
+  unaffected.
 
 ---
 

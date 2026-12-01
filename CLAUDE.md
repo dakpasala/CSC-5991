@@ -255,7 +255,8 @@ Trains plain single XGBoost models in minutes. The test sessions are the same as
     of content, pause/skip/switch and a 60-min 3-stream household run all correct. **GRO was back on after
     a reboot (~11-26 to 11-30 20:25), invalidating TCP results then**; check it before every session (the
     eval script now flags merged packets). Real line rate (GRO off): ~670 Mbit/s, `live-router` ~1.5
-    cores, ~2 % capture drops with the 8 MB buffer. `-flow-idle-evict` (10 min) fixes a slow flow-map leak.
+    cores, ~2 % capture drops with the 8 MB buffer. `-flow-idle-evict` (10 min) fixes a slow flow-map leak
+    (verified: flat memory over 60 min). Twitch at 720p reads as `youtube_tcp` (at 1080p, `twitch`).
   - Bandwidth effect: 3 A/B pairs (YouTube + light traffic, 2 Mbit) showed no consistent benefit; the
     link never filled (~1.8 of 2 Mbit). The mechanism was right every time (0 false tags).
   - Under heavy load, downloads took 97 % of the Video tier's bytes; a 25 Mbit/s cap

@@ -572,7 +572,9 @@ the counting moved to buffers.
     `--behavior` (pause/skip/switch: one QUIC connection, priority never lapsed) all correct.
   - `-flow-idle-evict` (10 min) on `live-router`: `SelectiveAccumulator.EvictIdleAfter` /
     `FlowTracker.EvictIdle` forget idle flows (off by default for batch/replay parity); fixes the
-    window tracker's unbounded flow map (108 → 8,934 flows/hour).
+    window tracker's unbounded flow map (108 → 8,934 flows/hour); live check: plateau at ~1,550 flows,
+    RSS flat ~41–43 MB over 60 min. Same soak: Twitch at 720p (3.6 Mbit/s) was `youtube_tcp` in every
+    window (at 1080p, `twitch`) — the TCP services are separated partly by bitrate.
   - `--behavior SCHEDULE` (`90:pause:150,330:seek:600,450:switch:<url>` or `default`) acts on the main
     video, logged to `_behavior.csv`; `src/live_capture/run_content_variety.sh` runs 10 videos.
   - Scaling and stress (2026-11-30, `live_runs/tests/scaling_and_stress_results.md`): 1 → 10 YouTube
