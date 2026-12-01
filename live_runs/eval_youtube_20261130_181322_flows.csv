@@ -1,0 +1,17 @@
+window_index,flow_id,protocol,server_port,packets,bytes,predicted_label,confidence
+1,be205e58,udp,443,4110,4873131,youtube_quic,1.0000
+1,dffd79e3,udp,443,123,79895,youtube_quic,0.9996
+2,be205e58,udp,443,2829,3237080,youtube_quic,1.0000
+3,be205e58,udp,443,2451,2797639,youtube_quic,1.0000
+4,be205e58,udp,443,1391,1571896,youtube_quic,1.0000
+5,be205e58,udp,443,2525,2872017,youtube_quic,1.0000
+6,be205e58,udp,443,1512,1735515,youtube_quic,1.0000
+7,be205e58,udp,443,2621,2982961,youtube_quic,1.0000
+8,be205e58,udp,443,2946,3356511,youtube_quic,1.0000
+9,be205e58,udp,443,1233,1394656,youtube_quic,1.0000
+10,be205e58,udp,443,301,343873,youtube_quic,0.9995
+20,71d8816f,udp,443,5968,6817723,youtube_quic,1.0000
+20,dffd79e3,udp,443,134,93198,youtube_quic,0.9993
+21,71d8816f,udp,443,4141,4709704,youtube_quic,1.0000
+22,71d8816f,udp,443,4833,5551234,youtube_quic,1.0000
+23,71d8816f,udp,443,3380,3890041,youtube_quic,1.0000
