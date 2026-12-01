@@ -233,8 +233,23 @@ def set_twitch_quality(driver, quality):
     there before the channel page loads. A fresh browser profile has no
     choice stored and picks automatically. If the channel doesn't offer that
     rendition the player falls back to auto -- check the timeline's height."""
-    driver.get("https://www.twitch.tv/robots.txt")  # any twitch.tv page: same origin, no player
-    driver.execute_script("localStorage.setItem('video-quality', JSON.stringify({default: arguments[0]}));", quality)
+    # Any twitch.tv page without a player gives the origin. robots.txt usually
+    # works, but once Chromium refused localStorage on it ("Access is denied
+    # for this document") and the run died; so retry, then try other pages,
+    # and if every attempt fails carry on at auto quality with a warning.
+    for page in ("https://www.twitch.tv/robots.txt", "https://www.twitch.tv/robots.txt",
+                 "https://www.twitch.tv/p/en/about/", "https://www.twitch.tv/p/en/legal/terms-of-service/"):
+        try:
+            driver.get(page)
+            driver.execute_script("localStorage.setItem('video-quality', JSON.stringify({default: arguments[0]}));",
+                                  quality)
+            if driver.execute_script("return localStorage.getItem('video-quality')"):
+                return True
+        except Exception as exc:
+            print(f"  setting Twitch quality via {page} failed ({str(exc).splitlines()[0][:80]}); retrying")
+        time.sleep(2)
+    print(f"  WARNING: couldn't set Twitch quality {quality}; this run plays at auto quality")
+    return False
 
 
 GATE_BUTTON_TEXTS = ("Accept all", "Reject all", "I agree", "Start Watching", "Accept", "Skip", "Skip Ad", "Skip Ads")
