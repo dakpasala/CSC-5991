@@ -5,7 +5,8 @@ then one stream against more and more background traffic. All runs use `final_sh
 113-minute YouTube video (`https://www.youtube.com/watch?v=0xhzwDXfLds`) over QUIC, no shaping
 (`qos.sh down`), and priority as a dry run (tagging decisions logged, nothing marked). 5 minutes per
 run. Raw files were deleted after this summary; they are in git history at `9ba043e`
-(`live_runs/eval_youtube_20261130_14*` and `_15*`, plus `stream_scaling.log`).
+(`live_runs/eval_youtube_20261130_14*` and `_15*`, plus `stream_scaling.log`), and the rerun after the
+capture fixes at `5e05ae5` (`eval_youtube_20261130_{153612,154124,154637}*`, `drops_rerun.log`).
 
 ## 1. More streams: 1 → 10 YouTube streams, nothing else
 
@@ -70,13 +71,32 @@ Router memory overall (`free -m` after each light-traffic run): ~89, ~93 and ~96
 6. **The line is faster than earlier estimates:** 16 downloads reached ~790 Mbit/s. The earlier "~570"
    came from runs where the speed-test servers, not the line, were the limit.
 
-### Fixes made after these runs (not yet measured)
+## 3. After the capture fixes: the drops are gone
 
-- **The capture opens after the model loads** (removes the window-0 drops).
+Two changes to `live-router`:
+- **The capture opens after the model loads** (no more window-0 pile-up).
 - **`-capture-buffer-mb` (default 8):** the capture socket's receive buffer is raised with
   `SO_RCVBUFFORCE` (root). `pcapgo.EthernetHandle` doesn't expose its socket, so its descriptor is read
   by reflection; gopacket's ring-buffer `afpacket` capture would be the cleaner route but needs cgo.
-  `live-router` prints the buffer size the kernel granted at startup.
+  At startup `live-router` printed `capture buffer: 16.0 MB (kernel-reported)` (Linux reports double).
 
-Expected effect: the burst drops at low load should disappear. At ~800 Mbit/s the CPU is near its limit
-(each packet is one system call with this capture method), so some drops will likely remain there.
+Rerun of the 0, 8 and 16-download steps (same setup, 5 min each):
+
+| Background | Traffic | Packets offered | **Dropped before** | **Dropped after** | Worst window | CPU mean / peak | RAM |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| nothing | ~1 Mbit/s | 48,000 | 1.6 % (+ ~5,000 in window 0) | **0** | 0 % | 0.5 / 1.9 % | 38.7 MB |
+| 8 downloads | ~880 Mbit/s | 9.4 M | 8.0 % | **36 (0.0004 %)** | 0.009 % | 70 / 88 % | 39.0 MB |
+| 16 downloads | ~910 Mbit/s | 11.9 M | 12.3 % | **0.21 %** | 0.73 % | 90 / 115 % | 41.5 MB |
+
+- **The drops were a buffer problem, not CPU:** CPU is about the same as before, but with room for a
+  burst, `live-router` catches up instead of the kernel discarding copies. At ~900 Mbit/s the
+  statistics now see 99.8 % of packets (88 % before).
+- **The line is faster than measured before:** ~880–910 Mbit/s. The earlier ~760–790 were themselves
+  undercounted by the drops; the router's ports are likely gigabit.
+- **Classification unchanged:** the video's own label was `youtube_quic` in every busy window (26/26,
+  28/28, 31/31, all ≥0.93) and it was tagged each time (at 180, 51, 52 s).
+- **One download was tagged** at 16 downloads: a connection running at 20–39 Mbit/s dipped just under
+  the 25 Mbit/s cap for 5 windows at 0.93–0.97 (`youtube_tcp`). The same weakness as before: a download
+  at a video-like rate.
+- At 0 downloads the video took ~2 minutes to start properly (45 s not playing, YouTube's slow start),
+  hence the later tag.

@@ -567,8 +567,9 @@ the counting moved to buffers.
     streams all labeled and tagged correctly (+0.4 % CPU, +0.5 MB per stream). One stream against 0–16
     downloads (up to ~790 Mbit/s) and 60–200 light loops: the video's own label correct in every busy
     window, 0 downloads tagged; capture drops 8–12 % at ~800 Mbit/s and 1–3 % in bursts at low load
-    (default socket buffer) — fixed afterwards with the 8 MB buffer and late capture open, not yet
-    re-measured. ~5.7 KB per tracked connection (120 MB at 14,300). Side connections of the Twitch page
+    (default socket buffer). With the 8 MB buffer and late capture open: 0 / 0.0004 % / 0.21 % at idle /
+    ~880 / ~910 Mbit/s, same CPU (70–90 %); the line carries ~900 Mbit/s. ~5.7 KB per tracked
+    connection (120 MB at 14,300). Side connections of the Twitch page
     can be tagged (tiny packets reach 100; quiet windows don't reset the streak). Memory 58–61 MB under
     heavy connection churn (stats kept 2 min after idle).
   - 2026-11-21 (Twitch `hasanabi` and YouTube QUIC vs. multi-server downloads): **97 % of the bytes marked

@@ -986,8 +986,10 @@ correct label at ≥0.93 and was tagged, with no false tags, at every step. `liv
   socket buffer (1–3 %); window 0 lost thousands while the model loaded.
 - **Connection churn:** ~5.7 KB per tracked connection; 14,300 tracked at 200 loops = 120 MB. The router
   still had ~840 MB available.
-- **Fixed afterwards (not yet measured):** the capture opens after the model loads, and its buffer is
-  8 MB (`-capture-buffer-mb`).
+- **Fixed afterwards, and measured:** the capture opens after the model loads, and its buffer is 8 MB
+  (`-capture-buffer-mb`). Rerun: drops 0 at idle (was 1.6 %), 0.0004 % at ~880 Mbit/s (was 8 %), 0.21 %
+  at ~910 Mbit/s (was 12.3 %), with the same CPU. The drops were a buffer problem, not CPU; the line
+  carries ~900 Mbit/s.
 
 ---
 
@@ -1008,8 +1010,9 @@ correct label at ≥0.93 and was tagged, with no false tags, at every step. `liv
 - **Twitch:** tagged correctly unshaped and at a realistic 500 Mbit shaping rate. Heavy shaping (12 Mbit)
   flips its label to `youtube_tcp` by changing the client's ACK pattern.
 - **Scaling and limits:** 10 simultaneous streams all classified and tagged correctly (4.3 % CPU,
-  43 MB). Under ~800 Mbit/s of downloads the video was still recognized and no download tagged, but the
-  capture dropped 8–12 % of packets; heavy connection churn raises memory (~5.7 KB per connection).
+  43 MB). Under ~900 Mbit/s of downloads the video was still recognized; with an 8 MB capture buffer the
+  capture keeps up (0.21 % drops, was 12 %) at ~90 % of one core. Heavy connection churn raises memory
+  (~5.7 KB per connection).
 - **Bandwidth effect of priority:** none measured. Against light traffic on a 2 Mbit link (3 A/B pairs)
   the link never filled, so priority had nothing to decide; on fast lines the video was never short.
 - **False positives without video:** idle, light browsing and low-rate audio are never tagged; 16 bulk

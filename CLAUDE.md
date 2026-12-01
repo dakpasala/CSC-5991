@@ -253,8 +253,8 @@ Trains plain single XGBoost models in minutes. The test sessions are the same as
     the cap gave 1 false tag in 5 min (a download slowed to ~16 Mbit/s).
   - Scaling/stress (`live_runs/tests/scaling_and_stress_results.md`): 10 simultaneous streams all
     correct; up to ~790 Mbit/s of downloads the video stayed recognized with 0 downloads tagged, but the
-    capture dropped 8–12 % of packets (`capture_drops` in the perf file). `-capture-buffer-mb` (8 MB)
-    and opening the capture after the model loads were added to fix burst/startup drops.
+    capture dropped 8–12 % of packets (`capture_drops` in the perf file). With `-capture-buffer-mb` (8 MB)
+    and the capture opened after the model loads: 0.21 % at ~910 Mbit/s, 0 at idle, same CPU.
   - Bandwidth effect: 3 A/B pairs (YouTube + light traffic, 2 Mbit) showed no consistent benefit; the
     link never filled (~1.8 of 2 Mbit). The mechanism was right every time (0 false tags).
   - Under heavy load, downloads took 97 % of the Video tier's bytes; a 25 Mbit/s cap
