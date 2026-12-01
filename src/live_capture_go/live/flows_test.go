@@ -84,6 +84,32 @@ func TestPriorityByFlowRateCap(t *testing.T) {
 	}
 }
 
+// 5 of the last 8 with a minimum volume: a confident but tiny connection
+// (0.05 MB/window) is never tagged; a stream whose confidence dips now and
+// then (the hasanabi-720p case) is tagged once 5 of its last 8 qualify.
+func TestPriorityByFlowKofMAndMinBytes(t *testing.T) {
+	m, _ := newPriorityManager(100, 0.93, time.Minute, "")
+	m.streakNeed, m.streakOf, m.minWindowBytes = 5, 8, 200000
+	tiny := core.FlowKeyOf(udpPkt(0, 443, 50001, 300))
+	video := core.FlowKeyOf(pkt(0, 443, 50002, 0, 1500))
+	confs := []float64{0.95, 0.91, 0.96, 0.90, 0.97, 0.92, 0.98, 0.99} // 5 of 8 at >= 0.93, never 5 in a row
+	for i, c := range confs {
+		m.flowsClosed(i, []flowResult{
+			{tiny, "youtube_quic", 1.0, 150, 50000},
+			{video, "twitch", c, 3000, 4500000},
+		}, float64(i+1)*10)
+		if i < 7 && m.tagged[video] != nil {
+			t.Fatalf("tagged after %d windows, before 5 of them qualified", i+1)
+		}
+	}
+	if m.tagged[video] == nil {
+		t.Fatalf("5 confident windows among the last 8 didn't tag the stream")
+	}
+	if m.tagged[tiny] != nil {
+		t.Fatalf("a 0.05 MB/window connection was tagged despite the 0.2 MB minimum")
+	}
+}
+
 // End to end on a recorded session (skipped if it isn't present): drive the
 // main window accumulator and the flowScorer exactly as live-router does,
 // and check the session's main connection gets its own correct label.

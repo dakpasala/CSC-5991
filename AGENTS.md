@@ -387,10 +387,14 @@ the counting moved to buffers.
     (`SelectiveAccumulator.AdvanceTo`/`StartAt`) and is scored on its own packets. `window` = the old
     rule (tag the heaviest connections by the window's label).
   - Tag when a connection's **own** label is the same service at ≥ `-priority-min-confidence` (0.93),
-    `-priority-streak` (5) windows in a row, with ≥ `-priority-min-packets` (100) per window, on server
-    port 443/80 with the label's transport (UDP for `youtube_quic`, TCP otherwise). An unconfident or
-    different label resets the streak; a quiet window doesn't. Release on FIN/RST or `-priority-idle`
+    in `-priority-streak` (5) of its last `-priority-streak-of` (8) scored windows (each ≥0.2 MB; see
+    below), with ≥ `-priority-min-packets` (100) per window, on server port 443/80 with the label's
+    transport (UDP for `youtube_quic`, TCP otherwise). A quiet window doesn't count. Release on FIN/RST or `-priority-idle`
     (2 min).
+  - `-priority-streak-of` (8) and `-priority-min-mb` (0.2), since 2026-12-01: tag after `-priority-streak`
+    (5) qualifying windows among the connection's last 8 scored ones, a window qualifying only if
+    confident, ≤ the rate cap and ≥0.2 MB (`streak.add` in `live/priority.go`; `-priority-streak-of 5
+    -priority-min-mb 0` restores the old "5 in a row"). Chosen by `src/scripts/replay_tagging_rules.py`.
   - `-priority-max-mbps` (25): a window above this rate resets a connection's streak (bulk downloads
     on fast lines; 0 = off). Only gates tagging; a tagged connection isn't released for speeding up.
   - `-flow-log <csv>`: every scored connection's own label per window (flow hash, protocol, server
@@ -578,8 +582,13 @@ the counting moved to buffers.
   - `--twitch-quality Q` (160p30 … chunked) sets the Twitch player's remembered quality (localStorage
     `video-quality` on twitch.tv) before loading; `src/live_capture/run_twitch_quality.sh [channel]`
     sweeps 6 qualities. Result (nickeh30): own label `youtube_tcp` at ≤480p (≤1.4 Mbit/s), `twitch` at
-    ≥720p (≥3.4 Mbit/s); channel-dependent. A ~0.05 MB/window Twitch-page UDP connection got tagged
-    `youtube_quic` in 5/6 runs (just over 100 packets).
+    ≥720p (≥3.4 Mbit/s), the same on hasanabi; at hasanabi 720p confidence sat under 0.93 and the stream
+    went untagged. A ~0.05 MB/window Twitch-page UDP connection got tagged `youtube_quic` in 5/6 runs.
+    `set_twitch_quality` retries and falls back (Chromium once refused localStorage on robots.txt).
+  - `src/scripts/replay_tagging_rules.py`: replays the tagging rule and variants over every committed
+    `_flows.csv` (recovered from git). Live rule: 58/62 sustained streams, 6 tiny + 1 other false tags;
+    "5 of last 8 @0.93 + ≥0.2 MB/window": 59/62, 0 tiny/other (slow-download tags 27 → 30, all from two
+    shaped runs). Recommended but not yet implemented or validated live.
   - `--behavior SCHEDULE` (`90:pause:150,330:seek:600,450:switch:<url>` or `default`) acts on the main
     video, logged to `_behavior.csv`; `src/live_capture/run_content_variety.sh` runs 10 videos.
   - Scaling and stress (2026-11-30, `live_runs/tests/scaling_and_stress_results.md`): 1 → 10 YouTube

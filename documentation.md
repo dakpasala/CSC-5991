@@ -853,7 +853,7 @@ Live, with light background traffic, the difference is large:
 | | |
 |---|---|
 | Who is scored | Every connection with ≥100 packets of its own in the window |
-| Tag | Its **own** label is the same streaming service at **≥0.93, 5 windows in a row**, on 443/80 with the label's transport. An unconfident or different label resets the count; a quiet window doesn't. |
+| Tag | Its **own** label is the same streaming service at **≥0.93 in 5 of its last 8 scored windows, each carrying ≥0.2 MB** (since 2026-12-01, from the replay analysis; before: 5 in a row, no minimum), on 443/80 with the label's transport, ≤25 Mbit/s. A quiet window doesn't count. |
 | Release | Connection closes, or idle for 2 minutes |
 | Flags | `-priority-by flow` (default; `window` = the old rule), `-priority-streak 5`, `-priority-min-confidence 0.93`, `-flow-log` |
 
@@ -992,11 +992,16 @@ Full write-up: `live_runs/tests/scaling_and_stress_results.md`.
   `twitch`): the model leans on bitrate to separate the TCP services. Still tagged, so priority is
   unaffected.
 - **Twitch quality sweep** (2026-12-01, `--twitch-quality`, one channel, 6 forced qualities): its own
-  label was `youtube_tcp` at 160p/360p/480p (0.3–1.4 Mbit/s) and `twitch` at 720p30/720p60/1080p
-  (3.4–8.3 Mbit/s), every window. The threshold is channel-dependent (hasanabi's 720p read as
-  `youtube_tcp`). Tagged within 60 s at every quality. A tiny Twitch-page UDP connection (~0.05 MB and
+  label was `youtube_tcp` at 160p/360p/480p (0.3–1.55 Mbit/s) and `twitch` at 720p30/720p60/1080p
+  (3.4–8.9 Mbit/s), every window, **the same on two channels** (nickeh30, hasanabi). At hasanabi's 720p
+  the confidence sat just under 0.93, so a correctly labeled stream went untagged for 5 minutes. A tiny Twitch-page UDP connection (~0.05 MB and
   just over 100 packets per window) was tagged `youtube_quic` in 5 of 6 runs; a ~0.2 MB-per-window
   minimum would separate it from real video (≥0.35 MB at 160p).
+- **Replay of candidate tagging rules** (`src/scripts/replay_tagging_rules.py`, every recorded run,
+  53 usable / 5.4 h): the live rule tags 58/62 sustained streams (median 40 s) with 6 tiny + 1 other false
+  tags (plus 27 slow-download tags from two shaped runs). **"5 of the last 8 at ≥0.93, each window
+  ≥0.2 MB"** tags 59/62 with 0 tiny/other false tags (30 slow-download). Recommended, pending live runs
+  it wasn't tuned on.
 
 ---
 

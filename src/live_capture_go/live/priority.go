@@ -58,10 +58,15 @@ type priorityManager struct {
 	enforce bool
 	nft     func(script string) error // runs an nft script (nft -f -); swappable in tests
 
-	// -priority-by flow: windows in a row a connection's own label must be
-	// the same service at >= minConf before it is tagged (-priority-streak).
-	streakNeed int
-	streaks    map[core.FlowKey]*streak
+	// -priority-by flow: a connection is tagged once streakNeed of its last
+	// streakOf scored windows (-priority-streak, -priority-streak-of) named
+	// the same service at >= minConf, each carrying >= minWindowBytes
+	// (-priority-min-mb). streakOf == streakNeed (or 0) means "in a row".
+	// Windows where the connection is too quiet to be scored don't count.
+	streakNeed     int
+	streakOf       int
+	minWindowBytes int64
+	streaks        map[core.FlowKey]*streak
 
 	// -priority-max-mbps: a window in which the connection carried more than
 	// this (bytes per window, i.e. Mbit/s x window seconds / 8) disqualifies
@@ -72,11 +77,31 @@ type priorityManager struct {
 	maxWindowBytes int64
 }
 
-// streak counts a connection's confident windows toward streakNeed.
+// streak holds a connection's recent scored windows: the label of each one
+// that qualified (confident, under the rate cap, enough data), or "" for one
+// that didn't.
 type streak struct {
-	label      string
-	n          int
+	recent     []string
 	lastWindow int
+}
+
+// add records one scored window and reports how many of the last `of`
+// windows carry the same label as this one ("" never matches).
+func (st *streak) add(label string, of int) int {
+	st.recent = append(st.recent, label)
+	if len(st.recent) > of {
+		st.recent = st.recent[len(st.recent)-of:]
+	}
+	if label == "" {
+		return 0
+	}
+	n := 0
+	for _, l := range st.recent {
+		if l == label {
+			n++
+		}
+	}
+	return n
 }
 
 type priorityTag struct {
@@ -183,33 +208,46 @@ func (m *priorityManager) flowsClosed(window int, flows []flowResult, now float6
 		if f.packets < m.minPackets || !couldBeService(f.key, f.label) {
 			continue
 		}
-		if _, tagged := m.tagged[f.key]; !tagged && m.maxWindowBytes > 0 && f.bytes > m.maxWindowBytes {
-			delete(m.streaks, f.key) // too fast to be a video player: start over
-			continue
-		}
 		if tag, ok := m.tagged[f.key]; ok {
 			if f.conf >= m.minConf {
 				tag.label = f.label
 			}
 			continue
 		}
-		// Streak: a scored window that is unconfident or names a different
-		// service resets it; windows where the connection is too quiet to be
-		// scored neither count nor reset (a video fetches in bursts).
-		st := m.streaks[f.key]
-		if f.conf < m.minConf {
-			delete(m.streaks, f.key)
-			continue
+		// A scored window counts toward the streak if it's confident, under
+		// the rate cap (bulk downloads run far faster than players) and
+		// carries enough data (a tiny page connection can reach 100 packets
+		// with ~0.05 MB). Otherwise it's a miss, which in a row-rule resets
+		// the count and in a k-of-m rule just occupies a slot.
+		of := m.streakOf
+		if of < m.streakNeed {
+			of = m.streakNeed
 		}
-		if st == nil || st.label != f.label {
-			st = &streak{label: f.label}
+		qualifies := f.conf >= m.minConf &&
+			(m.maxWindowBytes <= 0 || f.bytes <= m.maxWindowBytes) &&
+			f.bytes >= m.minWindowBytes
+		st := m.streaks[f.key]
+		if st == nil {
+			st = &streak{}
 			m.streaks[f.key] = st
 		}
-		st.n++
 		st.lastWindow = window
-		if st.n < m.streakNeed {
-			fmt.Printf("    · candidate [%s] %s (its own label, %.2f): %d/%d confident windows\n",
-				f.label, describeFlow(f.key), f.conf, st.n, m.streakNeed)
+		label := ""
+		if qualifies {
+			label = f.label
+		}
+		n := st.add(label, of)
+		if of == m.streakNeed && n < len(st.recent) {
+			n = 0 // in-a-row rule: anything else in the window breaks it
+			for i := len(st.recent) - 1; i >= 0 && st.recent[i] == label && label != ""; i-- {
+				n++
+			}
+		}
+		if n < m.streakNeed {
+			if label != "" {
+				fmt.Printf("    · candidate [%s] %s (its own label, %.2f): %d/%d confident windows of the last %d\n",
+					f.label, describeFlow(f.key), f.conf, n, m.streakNeed, of)
+			}
 			continue
 		}
 		delete(m.streaks, f.key)
@@ -219,7 +257,9 @@ func (m *priorityManager) flowsClosed(window int, flows []flowResult, now float6
 		fmt.Printf("  ▶ PRIORITY ON  [%s] %s (its own label, %.2f; %d pkts, %.1f MB in window %d) — %d connection(s) prioritized\n",
 			f.label, describeFlow(f.key), f.conf, f.packets, float64(f.bytes)/1e6, window, len(m.tagged))
 		reason := "connection's own label"
-		if m.streakNeed > 1 {
+		if m.streakNeed > 1 && of > m.streakNeed {
+			reason = fmt.Sprintf("connection's own label, %d of the last %d windows", m.streakNeed, of)
+		} else if m.streakNeed > 1 {
 			reason = fmt.Sprintf("connection's own label, %d windows in a row", m.streakNeed)
 		}
 		m.event(now, window, "on", f.label, f.conf, f.key, f.bytes, reason)

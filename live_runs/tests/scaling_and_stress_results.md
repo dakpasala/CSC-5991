@@ -219,8 +219,21 @@ unshaped dry runs. Every run played the requested resolution. Raw files at `0426
 - **A sharp flip with bitrate:** at ≤480p (≤1.4 Mbit/s) Twitch is read as `youtube_tcp` in every window,
   confidently; at ≥720p (≥3.4 Mbit/s) it is `twitch`. On this channel the threshold is between 1.4 and
   3.4 Mbit/s.
-- **It isn't bitrate alone:** in the leak-fix soak, hasanabi at 720p (3.6 Mbit/s) was `youtube_tcp` in
-  every window. Content or encoding moves the threshold.
+- **The same flip on a second channel** (twitch.tv/hasanabi, `0426ae4`→`f45f359`; one run crashed on a
+  localStorage error and was rerun after adding retries):
+
+  | Quality | Bitrate | hasanabi's own label | ≥0.93 | Tagged |
+  |---|---:|---|---:|---|
+  | 160p / 360p / 480p | 0.32 / 0.76 / 1.55 Mbit/s | `youtube_tcp` 30/30 each | 26–30 | as `youtube_tcp`, 50–60 s |
+  | 720p30 | 3.65 | `twitch` 29/30 | **16** | **not tagged** |
+  | 720p60 | 3.65 | `twitch` 29/30 | **9** | **not tagged** |
+  | source (1080p) | 8.88 | `twitch` 29/30 | 30 | as `twitch`, 50 s |
+
+  So the flip point (between ~1.5 and ~3.5 Mbit/s) is **not** channel-specific. The leak-fix soak's
+  hasanabi-at-720p reading as `youtube_tcp` came from something in that run (the mix with other streams,
+  or that broadcast), not from the channel.
+- **A correctly recognized stream can go untagged:** at 720p, hasanabi's confidence hovered just under
+  0.93 (16 and 9 windows above it), never 5 in a row, so it got no priority in 5 minutes. See section 8.
 - **Priority worked at every quality** (tagged at 50–60 s), under the right service name only from 720p.
 - **A small false tag in 5 of 6 runs:** a tiny UDP connection appearing 2.5–4 minutes in (~0.05 MB and
   ~120–190 packets per window, ~40 kbit/s; likely a page connection, not video) was labeled
@@ -228,15 +241,49 @@ unshaped dry runs. Every run played the requested resolution. Raw files at `0426
   lowest real video here (160p) carries ~0.35 MB per window, so a minimum volume of ~0.2 MB per window
   would separate them (not yet built; to be checked by replaying all recorded runs first).
 
+## 8. Replaying candidate tagging rules over every recorded run (offline)
+
+`src/scripts/replay_tagging_rules.py` recovers every `_flows.csv` ever committed (90 runs), replays
+`live-router`'s per-connection rule and variants, and scores them against what each run played:
+53 usable runs, 5.4 hours (17 GRO-affected and 12 ambiguous mixes excluded). **Sustained streams** are
+video connections with ≥6 scored windows (62); shorter ones (29, mostly startup or replacement QUIC
+connections) can't build a 5-window streak by construction and are counted separately.
+
+| Rule | Sustained streams tagged | Median / p90 delay | Short conns tagged | False: tiny page conns | False: other | False: slow downloads |
+|---|---:|---:|---:|---:|---:|---:|
+| **live: 5 in a row @0.93** | 58/62 (94 %) | 40 / 50 s | 5/29 | 6 | 1 | 27 |
+| 5 in a row @0.90 | 58/62 | 40 / 50 s | 5/29 | 7 | 1 | 38 |
+| 5 of 8 @0.93 | 59/62 | 40 / 54 s | 5/29 | 8 | 1 | 36 |
+| 5 of 8 @0.90 | 60/62 | 40 / 53 s | 5/29 | 8 | 1 | 47 |
+| live + min 0.2 MB/window | 57/62 | 40 / 50 s | 3/29 | **0** | **0** | 23 |
+| **5 of 8 @0.93 + min 0.2 MB** | **59/62 (95 %)** | 40 / 54 s | 3/29 | **0** | **0** | 30 |
+| 5 of 8 @0.90 + min 0.2 MB | 60/62 | 40 / 53 s | 3/29 | 0 | 0 | 42 |
+| 4 of 6 @0.93 + min 0.2 MB | 60/62 | 30 / 61 s | 13/29 | 0 | 8 | 34 |
+| 4 of 6 @0.90 + min 0.2 MB | 60/62 | 30 / 42 s | 13/29 | 0 | 8 | 46 |
+
+- **The streams the live rule misses:** two Twitch runs under heavy shaping (12 and 100 Mbit; the shaper
+  distorts the features) and the two hasanabi-720p runs (confidence just under 0.93).
+- **A minimum volume of 0.2 MB per window removes every tiny/other false tag** (the Twitch-page UDP
+  connections, ~0.05 MB/window). Alone it costs one YouTube stream that fetched little per window once
+  buffered (median 0.46 MB, some windows 0.09); "5 of the last 8" recovers it (tagged at 120 s).
+- **"5 of 8 @0.93 + min 0.2 MB"** tags one more sustained stream than the live rule (hasanabi 720p30, at
+  190 s), with **no tiny or other false tags**, at the cost of 3 more slow-download tags (30 vs. 27).
+- **Lowering the confidence or loosening the window always adds slow-download tags.** All of those come
+  from two shaped runs (5 and 25 Mbit with 16–32 downloads), where downloads crawl at video-like rates:
+  the known closed-world weakness, which no streak rule removes.
+- **Adopted as `live-router`'s default on 2026-12-01** (`-priority-streak 5 -priority-streak-of 8
+  -priority-min-mb 0.2`): "5 of the last 8 scored windows at ≥0.93, each with ≥0.2 MB". It was chosen on
+  these recorded runs, so it needs live runs it wasn't tuned on before it counts as validated.
+
 ## Findings
 
 1. **The per-connection classifier scales and generalizes:** 1–10 simultaneous streams, 10 kinds of
    content including live streams, pause/skip/switch, and a 3-stream household hour: every video
    connection got its own correct label, with no false tags apart from downloads at video-like rates.
 2. **Telling the TCP services apart depends on bitrate:** forced to each quality, Twitch is `youtube_tcp`
-   at ≤480p (≤1.4 Mbit/s) and `twitch` at ≥720p (≥3.4 Mbit/s) on one channel; on another, 720p was
-   already `youtube_tcp`. Streaming vs. not-streaming stays reliable, so priority is unaffected; service
-   identification is the weaker claim.
+   at ≤480p (≤1.55 Mbit/s) and `twitch` at ≥720p (≥3.4 Mbit/s), the same on two channels. Streaming vs.
+   not-streaming stays reliable; service identification is the weaker claim. At mid quality the
+   confidence can sit just under the 0.93 bar, which delays or prevents the tag (section 8).
 3. **GRO must be off, and it turns back on at every reboot.** With it on, TCP labels fail silently
    (Twitch read as `youtube_tcp` for 90 minutes) and the router's load is understated. The eval script
    now flags it.

@@ -79,7 +79,14 @@ func main() {
 	// minutes (a download's own label was >= 0.9 in 31-40% of its windows);
 	// 5 at 0.93, replayed on the same per-connection logs, tagged only the video.
 	prioMaxMbps := flag.Float64("priority-max-mbps", 25, "-priority-by flow: a connection faster than this in a window (Mbit/s) can't build a streak there -- bulk downloads, not video players (0 = no cap)")
-	prioStreak := flag.Int("priority-streak", 5, "-priority-by flow: windows in a row a connection's own label must be the same service at -priority-min-confidence before it is tagged (quiet windows don't break the streak)")
+	// 5 of the last 8, each >= 0.2 MB (2026-12-01): replaying candidate rules
+	// over every recorded run (src/scripts/replay_tagging_rules.py, 53 runs,
+	// 5.4 h) tagged 59/62 sustained streams vs 58/62 for "5 in a row", with no
+	// tiny or other false tags (vs 7: Twitch-page UDP connections at ~0.05
+	// MB/window that just reached 100 packets).
+	prioStreak := flag.Int("priority-streak", 5, "-priority-by flow: confident windows (same service, >= -priority-min-confidence) a connection's own label needs among its last -priority-streak-of scored windows before it is tagged (quiet windows don't count)")
+	prioStreakOf := flag.Int("priority-streak-of", 8, "-priority-by flow: the window of recent scored windows -priority-streak counts over; equal to -priority-streak means in a row")
+	prioMinMB := flag.Float64("priority-min-mb", 0.2, "-priority-by flow: a window counts toward the streak only if the connection carried at least this many MB in it (0 = no minimum)")
 	prioMinConf := flag.Float64("priority-min-confidence", 0.93, "-priority: confidence a window's label needs before it can start priority")
 	prioIdle := flag.Duration("priority-idle", 2*time.Minute, "-priority: drop a connection's priority after this long with no packets on it")
 	flowIdleEvict := flag.Duration("flow-idle-evict", 10*time.Minute, "forget a flow after this long without packets (0 = never; the batch pipeline never does). Without it the window statistics remember every flow ever seen")
@@ -167,6 +174,8 @@ func main() {
 		out.prio, err = newPriorityManager(*prioMinPackets, *prioMinConf, *prioIdle, *prioLog)
 		if err == nil && *prioBy == "flow" && *prioStreak > 1 {
 			out.prio.streakNeed = *prioStreak
+			out.prio.streakOf = *prioStreakOf
+			out.prio.minWindowBytes = int64(*prioMinMB * 1e6)
 		}
 		if err == nil && *prioBy == "flow" && *prioMaxMbps > 0 {
 			out.prio.maxWindowBytes = int64(*prioMaxMbps * 1e6 / 8 * *windowSeconds)
@@ -198,7 +207,7 @@ func main() {
 		}
 		rule := "a window"
 		if *prioBy == "flow" {
-			rule = fmt.Sprintf("%d windows in a row of a connection's OWN label, at most %.0f Mbit/s", *prioStreak, *prioMaxMbps)
+			rule = fmt.Sprintf("%d of the last %d windows of a connection's OWN label, each %.1f MB to %.0f Mbit/s", *prioStreak, *prioStreakOf, *prioMinMB, *prioMaxMbps)
 		}
 		fmt.Fprintf(os.Stderr, "priority (dry run unless enforced): tag after %s with >= %d packets at confidence >= %.2f; release after %s idle or on close\n",
 			rule, *prioMinPackets, *prioMinConf, *prioIdle)
