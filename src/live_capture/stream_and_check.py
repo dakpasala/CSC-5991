@@ -226,6 +226,17 @@ def open_browser(disable_quic, chromium, chromedriver):
     return driver
 
 
+def set_twitch_quality(driver, quality):
+    """Make Twitch's web player start at a fixed quality (e.g. '720p30',
+    '160p30', 'chunked' = source): the player reads its remembered choice
+    from the twitch.tv origin's localStorage ('video-quality'), so set it
+    there before the channel page loads. A fresh browser profile has no
+    choice stored and picks automatically. If the channel doesn't offer that
+    rendition the player falls back to auto -- check the timeline's height."""
+    driver.get("https://www.twitch.tv/robots.txt")  # any twitch.tv page: same origin, no player
+    driver.execute_script("localStorage.setItem('video-quality', JSON.stringify({default: arguments[0]}));", quality)
+
+
 GATE_BUTTON_TEXTS = ("Accept all", "Reject all", "I agree", "Start Watching", "Accept", "Skip", "Skip Ad", "Skip Ads")
 
 
@@ -931,6 +942,9 @@ def main():
                         help="viewer actions on the main video, at seconds after it starts: "
                              "'90:pause:150,330:seek:600,450:switch:<url>' (pause N s then resume; skip ahead N s; "
                              "open another video), or 'default' for exactly that. Logged to _behavior.csv")
+    parser.add_argument("--twitch-quality", metavar="Q",
+                        help="force the Twitch player's quality, e.g. 160p30, 360p30, 480p30, 720p30, 720p60, "
+                             "chunked (source); check the timeline height to confirm the channel offers it")
     parser.add_argument("--light-traffic", type=int, default=0, metavar="N",
                         help="N background loops of small requests (web pages, 100-300 KB), each pausing 1-5 s "
                              "between requests; starts --competing-after seconds into playback")
@@ -1000,6 +1014,8 @@ def main():
             if args.service != "idle":
                 print(f"opening {args.url} in headless Chromium{' (QUIC disabled)' if args.disable_quic else ''} ...")
                 driver = open_browser(args.disable_quic, args.chromium, args.chromedriver)
+                if args.twitch_quality:
+                    set_twitch_quality(driver, args.twitch_quality)
                 driver.get(args.url)
                 try:
                     state = wait_for_playback(driver)
@@ -1102,6 +1118,8 @@ def main():
                         pass
                     print(f"  restarting the browser ({browser_errors}/3) ...")
                     driver = open_browser(args.disable_quic, args.chromium, args.chromedriver)
+                    if args.twitch_quality:
+                        set_twitch_quality(driver, args.twitch_quality)
                     driver.get(current_url)
                     try:
                         wait_for_playback(driver, timeout_s=60)
@@ -1140,6 +1158,8 @@ def main():
                         except Exception:
                             pass
                         driver = open_browser(args.disable_quic, args.chromium, args.chromedriver)
+                        if args.twitch_quality:
+                            set_twitch_quality(driver, args.twitch_quality)
                         driver.get(current_url)
                         try:
                             wait_for_playback(driver, timeout_s=45)
@@ -1284,6 +1304,7 @@ def main():
         print(f"  {k}: {v}")
     summary = {**summary, **perf, **qoe, **conn, "enforce": args.enforce, "competing_downloads": args.competing_downloads,
                "light_traffic": args.light_traffic, "streams": args.streams,
+               "twitch_quality": args.twitch_quality or "",
                "behavior": (DEFAULT_BEHAVIOR if args.behavior == "default" else args.behavior) or "",
                # How much the background traffic got done: with priority on a full link it
                # should be lower (the video's packets go first).
