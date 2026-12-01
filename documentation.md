@@ -963,33 +963,30 @@ order).
 - Light traffic doesn't contend hard enough for priority to matter; sustained bulk transfers do, and
   those are what the classifier confuses with video.
 
-### Scaling and stress (2026-11-30)
+### Scaling, stress and robustness (2026-11-30)
 
 Full write-up: `live_runs/tests/scaling_and_stress_results.md`.
 
-**More streams** (`--streams N`, 1 → 10 YouTube streams): every busy video connection got its own
-correct label at ≥0.93 and was tagged, with no false tags, at every step. `live-router` cost about
-+0.4 % of one core and +0.5 MB per stream (10 streams: 4.3 %, 43 MB).
+> **GRO was back on** after a router reboot (~2026-11-26) until 20:25 on 2026-11-30: it merged TCP
+> packets, so TCP labels and line-rate numbers from that period are invalid (QUIC results are fine). The
+> TCP-heavy runs were redone with GRO off; the eval script now flags merged packets loudly.
 
-**One stream against more and more background traffic:**
+| Test | Result |
+|---|---|
+| 1 → 10 YouTube streams (QUIC) | every video connection's own label correct at ≥0.93, no false tags; +0.4 % CPU and +0.5 MB per stream (10 streams: 4.3 %, 43 MB) |
+| 10 kinds of content (films, music, 4K, lecture, 2 live streams) | every video connection `youtube_quic` at ≥0.93, one tag each; whole-window 0.64–1.00 |
+| Pause 150 s, skip 10 min, switch video in the same tab | one QUIC connection carried it all: priority never lapsed, no re-tag on switch |
+| Twitch, GRO on → off | own label `youtube_tcp` → **`twitch` 30/31**; whole-window 0.14 → **0.96** |
+| 60-min household soak (YouTube QUIC + YouTube TCP + Twitch + browsing), GRO off | Twitch `twitch` 301/303, YouTube QUIC 346/346; only the streams tagged; 4.2 % CPU, 0 drops |
+| Line rate, GRO off (8 / 16 downloads) | **~670 Mbit/s, ~68k packets/s: `live-router` ~1.5 of 4 cores, ~2 % capture drops** (8 MB buffer); video still recognized |
+| Connection churn (60 → 200 light loops) | ~5.7 KB per tracked connection (61 → 120 MB) |
 
-| Background | Traffic | Video's own label | Downloads tagged | CPU | RAM | Capture drops |
-|---|---:|---|---:|---:|---:|---:|
-| nothing | ~2 Mbit/s | 29/29 | – | 0.7 % | 39 MB | 1.6 % (bursts) |
-| 2 / 4 downloads | ~275–310 Mbit/s | 25/25, 28/28 | 0 | 35–38 % | 39 MB | 0.9–1.3 % |
-| 8 / 16 downloads | ~760–790 Mbit/s | 26/26, 30/30 | 0 | 79–90 % | 39–41 MB | **8–12 %** |
-| 60 / 120 / 200 light loops | 4–14 Mbit/s, 215–660 conns/window | all correct | – | 5–15 % | 61 / 81 / 120 MB | 1.3–3.2 % |
-
-- **The classifier held at every load;** the cap kept every download (100+ Mbit/s each) untagged.
-- **New drop counter** (`capture_packets` / `capture_drops` per window): at ~800 Mbit/s the capture
-  loses 8–12 % of its packet copies; even at low load, gigabit bursts overflowed the default ~200 KB
-  socket buffer (1–3 %); window 0 lost thousands while the model loaded.
-- **Connection churn:** ~5.7 KB per tracked connection; 14,300 tracked at 200 loops = 120 MB. The router
-  still had ~840 MB available.
-- **Fixed afterwards, and measured:** the capture opens after the model loads, and its buffer is 8 MB
-  (`-capture-buffer-mb`). Rerun: drops 0 at idle (was 1.6 %), 0.0004 % at ~880 Mbit/s (was 8 %), 0.21 %
-  at ~910 Mbit/s (was 12.3 %), with the same CPU. The drops were a buffer problem, not CPU; the line
-  carries ~900 Mbit/s.
+- **Capture fixes:** the capture opens after the model loads (window 0 lost thousands of packets before)
+  and has an 8 MB buffer (`-capture-buffer-mb`; the ~200 KB default dropped 1–3 % in bursts even at low
+  load). At idle: 0 drops.
+- **Memory leak fixed:** the window statistics remembered every connection ever seen (soak: 108 → 8,934
+  tracked, 37.7 → 44.8 MB in an hour). `-flow-idle-evict` (default 10 min) now forgets idle flows;
+  identical output on the 7 recorded sessions. Not yet measured live.
 
 ---
 
@@ -1009,10 +1006,10 @@ correct label at ≥0.93 and was tagged, with no false tags, at every step. `liv
   video-quality benefit yet.
 - **Twitch:** tagged correctly unshaped and at a realistic 500 Mbit shaping rate. Heavy shaping (12 Mbit)
   flips its label to `youtube_tcp` by changing the client's ACK pattern.
-- **Scaling and limits:** 10 simultaneous streams all classified and tagged correctly (4.3 % CPU,
-  43 MB). Under ~900 Mbit/s of downloads the video was still recognized; with an 8 MB capture buffer the
-  capture keeps up (0.21 % drops, was 12 %) at ~90 % of one core. Heavy connection churn raises memory
-  (~5.7 KB per connection).
+- **Scaling and limits:** 10 simultaneous streams and 10 kinds of content all classified and tagged
+  correctly; a 60-min 3-stream household run too. At the line's ~670 Mbit/s (GRO off), `live-router`
+  needs ~1.5 cores and misses ~2 % of packets; at home-video rates, a few percent of one core.
+- **GRO** turns back on at every router reboot and silently breaks TCP labels; the eval script flags it.
 - **Bandwidth effect of priority:** none measured. Against light traffic on a 2 Mbit link (3 A/B pairs)
   the link never filled, so priority had nothing to decide; on fast lines the video was never short.
 - **False positives without video:** idle, light browsing and low-rate audio are never tagged; 16 bulk

@@ -1,17 +1,26 @@
-# Scaling and stress tests on the router — 2026-11-30
+# Scaling, stress and robustness tests on the router — 2026-11-30
 
-How far the per-connection classifier and `live-router` go before something gives: more video streams,
-then one stream against more and more background traffic. All runs use `final_shape_streaming`, the
-113-minute YouTube video (`https://www.youtube.com/watch?v=0xhzwDXfLds`) over QUIC, no shaping
-(`qos.sh down`), and priority as a dry run (tagging decisions logged, nothing marked). 5 minutes per
-run. Raw files were deleted after this summary; they are in git history at `9ba043e`
-(`live_runs/eval_youtube_20261130_14*` and `_15*`, plus `stream_scaling.log`), and the rerun after the
-capture fixes at `5e05ae5` (`eval_youtube_20261130_{153612,154124,154637}*`, `drops_rerun.log`).
+How far the per-connection classifier and `live-router` go: more video streams, one stream against more
+and more background traffic, many kinds of content, a viewer who pauses and switches, and long runs. All
+runs use `final_shape_streaming`, no shaping (`qos.sh down`), and priority as a dry run (tagging
+decisions logged, nothing marked).
 
-## 1. More streams: 1 → 10 YouTube streams, nothing else
+> **GRO was on for part of these runs.** The router had rebooted on ~2026-11-26, and GRO (which merges
+> TCP packets before capture; it must be off, and turns back on at every reboot) was on until 20:25 on
+> 2026-11-30. QUIC (UDP) isn't merged, so the YouTube-over-QUIC results are unaffected. **TCP-heavy runs
+> before 20:25 are not valid:** download statistics, Twitch / YouTube-over-TCP labels, and the
+> line-rate CPU and drop numbers. Those runs were redone with GRO off (section 6), and the invalid numbers
+> are marked below. See section 5 for how it showed up.
 
-`--streams N` plays N copies of the video, each in its own headless browser on the Linux box, started
-5 s apart.
+Raw files were deleted after this summary. They are in git history: scaling and stress at `9ba043e`,
+the capture-fix rerun at `5e05ae5`, content variety at `13c9658`, the first soak at `b9ade74`, the
+behavior run and first Twitch check at `9d8d63d`, the GRO-off Twitch check and redo runs at `f9768d7`
+(`live_runs/eval_*_20261130_*` and the `.log` files).
+
+## 1. More streams: 1 → 10 YouTube streams, nothing else (valid: QUIC)
+
+`--streams N` plays N copies of the 113-minute video (`0xhzwDXfLds`), each in its own headless browser
+on the Linux box, started 5 s apart. 5 minutes per step.
 
 | Streams | All started? | Busy video connections' own label | Tags | Whole-window accuracy | Traffic | `live-router` CPU | RAM |
 |---:|---|---|---:|---:|---:|---:|---:|
@@ -27,76 +36,153 @@ capture fixes at `5e05ae5` (`eval_youtube_20261130_{153612,154124,154637}*`, `dr
   switch opens a new connection, which is tagged in its turn.
 - **Cost grows linearly and stays small:** about +0.4 % of one core and +0.5 MB per stream.
 - **YouTube didn't block 10 simultaneous sessions** from one address. A few reloads per run, mostly at
-  startup. The extra streams played in 80–90 % of polls, at 480p and 720p.
+  startup.
 
-## 2. One stream against more and more background traffic
+## 2. Many kinds of content (valid: QUIC)
 
-YouTube plays alone for 60 s, then the background starts: bulk downloads (`--competing-downloads`,
-spread over 6 speed-test servers) or many small requests (`--light-traffic`). The new drop counter
-(`capture_packets` / `capture_drops` in the perf file) shows whether `live-router` saw every packet.
-Drops below exclude window 0 (see the startup note).
+`src/live_capture/run_content_variety.sh`: 10 YouTube videos, 4 minutes each.
 
-| Background | Traffic | Video's own label | Video tagged | Downloads tagged | CPU (mean / peak) | `live-router` RAM | Tracked connections | **Capture drops** |
-|---|---:|---|---:|---:|---:|---:|---:|---:|
-| nothing | ~2 Mbit/s | **29/29** | 110 s | – | 0.7 / 1.5 % | 38.7 MB | 97 | 1.6 % (bursts) |
-| 2 downloads | ~310 Mbit/s | **25/25** | 140 s | **0** | 35 / 48 % | 38.8 MB | 98 | **0.9 %** |
-| 4 downloads | ~275 Mbit/s | **28/28** | 50 s | **0** | 38 / 58 % | 39.1 MB | 67 | **1.3 %** |
-| 8 downloads | ~760 Mbit/s | **26/26** | 50 s | **0** | 79 / 83 % | 39.1 MB | 76 | **8.0 %** |
-| 16 downloads | ~790 Mbit/s | **30/30** (29 ≥0.93) | 50 s | **0** | 90 / 95 % | 40.8 MB | 489 | **12.3 %** |
-| 60 light loops | 4 Mbit/s, ~215 conns/window | **30/30** | 50 s | – | 5 / 6 % | 61 MB | 4,799 | 3.2 % |
-| 120 light loops | 9 Mbit/s, ~410 conns/window | **25/25** | 150 s | – | 10 / 11 % | 81 MB | 9,057 | 1.3 % |
-| 200 light loops | 14 Mbit/s, ~660 conns/window | **25/25** | 160 s | – | 15 / 18 % | 120 MB | 14,268 | 1.4 % |
+| Video | Kind | Bitrate | Video connection's own label | Tagged | Whole-window accuracy |
+|---|---|---:|---|---:|---:|
+| Big Buck Bunny | 60fps animation | 1.5 Mbit/s | `youtube_quic` 17/17 | 121 s | 0.78 |
+| Tears of Steel | live-action VFX | 1.1 | 18/18 | 180 s | 0.79 |
+| Cosmos Laundromat | animation | 1.5 | 20/20 | 191 s | 0.73 |
+| Costa Rica in 4K | nature, detailed | 2.2 | 18/18 | 222 s | 0.88 |
+| Rick Astley | music video | 0.6 | 10/10 | 50 s | 0.64 |
+| Gangnam Style | music, fast cuts | 1.4 | 12/12 | 50 s | 0.68 |
+| Despacito | music video | 1.7 | 19/19 | 204 s | 0.76 |
+| 3Blue1Brown | lecture, mostly static | 0.8 | 23/23 | 51 s | 1.00 |
+| Lofi Girl | live stream, near-static | 0.9 | 26/26 | 51 s | 1.00 |
+| Sky News | live stream, news | 1.6 | 14/14 | 64 s | 0.68 |
 
-Router memory overall (`free -m` after each light-traffic run): ~89, ~93 and ~96 MB used of ~986 MB,
-~840 MB available.
+- **Every busy video connection, in all 10 videos, was labeled `youtube_quic` at ≥0.93,** with exactly
+  one tag per video and no false tags. Live streams, very low bitrates and detailed 4K content all work:
+  the result isn't specific to the one test video.
+- **The whole-window label was weaker (0.64–0.88)** than on the long test video. The wrong windows had a
+  lower UDP share: the page's own TCP traffic (thumbnails, recommendations, ads) weighs more in short
+  runs. (GRO was on, so those TCP side flows were merged; the per-connection label is unaffected.)
+- **Late tags (120–220 s) followed playback trouble** (40–86 s not playing at startup, then a reload and
+  a new connection). With a clean start, the tag came at 50 s, the earliest the streak allows.
 
-### Findings
+## 3. A viewer who pauses, skips and switches (valid: QUIC)
 
-1. **The classifier didn't break.** At every load, YouTube's own connection was labeled `youtube_quic`
-   in every busy window (all but one at ≥0.93) and was tagged. Every download ran at 100+ Mbit/s,
-   above the 25 Mbit/s cap, so **none was tagged**. The whole-window label collapsed under load
-   (0.12–0.21), as expected.
-2. **The capture is the limit.** At ~760–790 Mbit/s, `live-router` (80–90 % of one core) couldn't read
-   fast enough and the kernel dropped **8–12 %** of its packet copies. Forwarding is unaffected (only
-   the copy is lost), and the video's label still held, but the statistics are incomplete there.
-3. **Burst drops even at low load (~1–3 %).** The capture socket used the kernel's default receive
-   buffer (~200 KB, about 150 full-size packets). A video buffer refill or a download starting arrives
-   at gigabit speed for a moment and overflows it, whatever the average rate.
-4. **Startup artifact:** every run lost ~5,000–8,000 packets in window 0, because the capture socket
-   opened before the model loaded (a few seconds of parsing with nobody reading). Window 0 is never
-   scored.
-5. **Connection churn costs ~5.7 KB per tracked connection** (60 → 200 loops: 4,800 → 14,300 connections,
-   61 → 120 MB). Connections are dropped 2 minutes after going idle, so memory tracks the churn rate.
-   Even at 200 loops the router had ~840 MB available.
-6. **The line is faster than earlier estimates:** 16 downloads reached ~790 Mbit/s. The earlier "~570"
-   came from runs where the speed-test servers, not the line, were the limit.
+`--behavior default` on the 113-minute video, 10 minutes: pause for 150 s at 90 s, resume, skip ahead
+10 minutes at 330 s, switch to Big Buck Bunny in the same tab at 450 s.
 
-## 3. After the capture fixes: the drops are gone
+| Phase | Video connection (`youtube_quic` 1.00 every window) | Priority |
+|---|---|---|
+| Playing | 1–2.4 MB per window | tagged at 54 s |
+| **Paused 150 s** | kept downloading 0.2–1.2 MB per window (YouTube buffers ahead while paused) | stayed on: never idle |
+| Resumed | normal | stayed on |
+| **Skipped ahead** | re-buffering burst on the **same connection** | stayed on |
+| **Switched video** | the new video came over the **same connection** | stayed on, no re-tag |
 
-Two changes to `live-router`:
-- **The capture opens after the model loads** (no more window-0 pile-up).
-- **`-capture-buffer-mb` (default 8):** the capture socket's receive buffer is raised with
-  `SO_RCVBUFFORCE` (root). `pcapgo.EthernetHandle` doesn't expose its socket, so its descriptor is read
-  by reflection; gopacket's ring-buffer `afpacket` capture would be the cleaner route but needs cgo.
-  At startup `live-router` printed `capture buffer: 16.0 MB (kernel-reported)` (Linux reports double).
+One QUIC connection carried the whole session, so priority never lapsed. Restarting a video in a
+**fresh browser** (what the eval script does when a video ends) opens new connections and costs a new
+5-window streak; real viewing in one tab doesn't. An idle release would need a pause long enough for the
+player's buffer to fill.
 
-Rerun of the 0, 8 and 16-download steps (same setup, 5 min each):
+## 4. One stream against more and more background traffic
 
-| Background | Traffic | Packets offered | **Dropped before** | **Dropped after** | Worst window | CPU mean / peak | RAM |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| nothing | ~1 Mbit/s | 48,000 | 1.6 % (+ ~5,000 in window 0) | **0** | 0 % | 0.5 / 1.9 % | 38.7 MB |
-| 8 downloads | ~880 Mbit/s | 9.4 M | 8.0 % | **36 (0.0004 %)** | 0.009 % | 70 / 88 % | 39.0 MB |
-| 16 downloads | ~910 Mbit/s | 11.9 M | 12.3 % | **0.21 %** | 0.73 % | 90 / 115 % | 41.5 MB |
+YouTube plays alone for 60 s, then the background starts: bulk downloads (`--competing-downloads`, over
+6 speed-test servers) or many small requests (`--light-traffic`). `capture_drops` in the perf file
+counts packets the kernel dropped from `live-router`'s capture socket.
 
-- **The drops were a buffer problem, not CPU:** CPU is about the same as before, but with room for a
-  burst, `live-router` catches up instead of the kernel discarding copies. At ~900 Mbit/s the
-  statistics now see 99.8 % of packets (88 % before).
-- **The line is faster than measured before:** ~880–910 Mbit/s. The earlier ~760–790 were themselves
-  undercounted by the drops; the router's ports are likely gigabit.
-- **Classification unchanged:** the video's own label was `youtube_quic` in every busy window (26/26,
-  28/28, 31/31, all ≥0.93) and it was tagged each time (at 180, 51, 52 s).
-- **One download was tagged** at 16 downloads: a connection running at 20–39 Mbit/s dipped just under
-  the 25 Mbit/s cap for 5 windows at 0.93–0.97 (`youtube_tcp`). The same weakness as before: a download
-  at a video-like rate.
-- At 0 downloads the video took ~2 minutes to start properly (45 s not playing, YouTube's slow start),
-  hence the later tag.
+### First pass (GRO on: download and CPU/drop numbers invalid)
+
+| Background | Video's own label | Downloads tagged | CPU | RAM | Tracked connections | Drops |
+|---|---|---:|---:|---:|---:|---:|
+| nothing | 29/29 | – | 0.7 % | 38.7 MB | 97 | 1.6 % (bursts) |
+| 2 / 4 downloads | 25/25, 28/28 | 0 | *35–38 %* | 39 MB | 67–98 | *0.9–1.3 %* |
+| 8 / 16 downloads | 26/26, 30/30 | 0 | *79–90 %* | 39–41 MB | 76–489 | *8–12 %* |
+| 60 / 120 / 200 light loops | all correct | – | *5–15 %* | 61 / 81 / 120 MB | 4,799 / 9,057 / 14,268 | 1.3–3.2 % |
+
+Still valid from this pass: the video's (QUIC) label held at every load; memory grows ~5.7 KB per
+tracked connection under churn (61 → 120 MB from 60 → 200 loops), with the router at ~96 MB used of
+~986 MB overall; the burst and startup drops at low load (below).
+
+### Capture fixes
+
+- **Startup:** every run lost ~5,000–8,000 packets in window 0, because the capture socket opened before
+  the model loaded. Now it opens after.
+- **Bursts:** the default socket buffer (~200 KB, ~150 full-size packets) overflowed in gigabit bursts,
+  losing 1–3 % even at a few Mbit/s average. `-capture-buffer-mb` (default 8) raises it with
+  `SO_RCVBUFFORCE` (root; `pcapgo.EthernetHandle`'s socket is reached by reflection, since gopacket's
+  ring-buffer `afpacket` needs cgo). `live-router` prints the granted size at startup (`16.0 MB`,
+  Linux reports double).
+- With the fixes, at idle: **0 drops** (was 1.6 % plus the window-0 loss). The line-rate figures from that
+  rerun (0.0004–0.21 % at "~880–910 Mbit/s", 70–90 % CPU) were measured **with GRO on** and are
+  superseded by section 6.
+
+## 5. How GRO showed up
+
+- The 90-minute soak (GRO on): Twitch's single connection was labeled `youtube_tcp`/`netflix` in every
+  window for 90 minutes (never `twitch`, mean confidence 0.76) and was never tagged.
+- A 5-minute Twitch check right after: still `youtube_tcp` 31/31, with an **average downloaded packet of
+  3,740 B**, impossible for Ethernet (≤1,514 B). `ethtool -k` showed GRO on for `eth1` and `lan2`;
+  router uptime 3 days 23 h.
+- The eval script had been counting `windows_with_packets_over_1514B` all along: 538 of 541 in the soak,
+  ~24 of 31 in each download run, 0–10 in the QUIC runs. It now prints `⚠ MERGED PACKETS` on every
+  affected window and a banner with the fix, and `run_gro_redo.sh` refuses to start with GRO on.
+
+| Twitch (hasanabi), 5 min | GRO on | **GRO off** |
+|---|---:|---:|
+| Windows with merged packets | 28 of 31 | **0** |
+| Average download packet | 3,740 B | **1,366 B** |
+| Upload/download packets | 0.45 | **0.15** |
+| Whole-window accuracy | 0.14 (`netflix`) | **0.96** (`twitch` 27/28) |
+| Twitch connection's own label | `youtube_tcp` 31/31 | **`twitch` 30/31** |
+
+## 6. Redone with GRO off (`src/live_capture/run_gro_redo.sh`)
+
+### Line-rate load: the real cost
+
+| Background | Traffic | Packets/s | `live-router` CPU (mean / peak) | RAM | Capture drops (worst window) | Video's own label | Downloads tagged |
+|---|---:|---:|---:|---:|---:|---|---:|
+| nothing | ~1 Mbit/s | 82 | 0.3 / 0.7 % | 37.9 MB | **0** | 31/31 | – |
+| 8 downloads | **~680 Mbit/s** | **~69,000** | **156 / 161 %** | 39.0 MB | **2.4 %** (5.2 %) | 24/24 | 0 |
+| 16 downloads | **~660 Mbit/s** | **~67,000** | **151 / 156 %** | 43.2 MB | **1.6 %** (5.4 %) | 21/21 | 1 (13.7 Mbit/s, under the cap) |
+
+- **With real (unmerged) packets, the router works much harder:** ~67–69k packets/s needs **~1.5 of its
+  4 cores** for `live-router`, and ~2 % of packets are still missed. The GRO-on figures (70–90 % CPU,
+  ≤0.2 % drops) undercounted the packets by merging them.
+- **~670 Mbit/s is the realistic ceiling here:** with GRO off the router also forwards every packet
+  individually.
+- **The classifier still held:** the video was recognized in every busy window. One download, slowed to
+  13.7 Mbit/s, passed the cap and was tagged (the known weakness).
+
+### 60-minute household soak
+
+YouTube over QUIC (113-minute video) + YouTube over TCP (Big Buck Bunny, restarted in a fresh browser
+each time it ends) + Twitch (hasanabi) + 8 light-traffic loops.
+
+| Stream | Its own label | Tagged |
+|---|---|---|
+| Twitch (one connection, 9.1 Mbit/s, all hour) | **`twitch` 301/303** (294 ≥0.93) | at 60 s, kept all hour |
+| YouTube QUIC (3 connections as YouTube rotated) | **`youtube_quic` 346/346** | each connection as it appeared |
+| YouTube TCP | `youtube_tcp` on its busy connections | at 50 s and 3,190 s; some loops between untagged (fresh-browser restarts) |
+| Side connections (one small one all hour, others) | mostly `youtube_tcp`, rarely ≥0.93 | never |
+
+- Playback smooth (YouTube TCP 720p in 712/718 polls, Twitch 1080p in 692/706); `live-router` 4.2 %
+  CPU, **0 drops**, 44.8 MB at the end.
+- **Memory leak:** RSS 37.7 → 44.8 MB, with the tracked-flow count rising linearly (108 → 8,934): the
+  window statistics remembered every connection ever seen (~250 B each), so memory would grow without
+  bound over days. **Fixed afterwards** with `-flow-idle-evict` (default 10 min): idle flows are
+  forgotten at window close. Checked offline on the 7 recorded sessions with `live-router`'s settings
+  (10 min, port-based direction): all 394 windows identical (those sessions are ~10 minutes, so this
+  mainly shows it doesn't disturb anything). Not yet measured live.
+
+## Findings
+
+1. **The per-connection classifier scales and generalizes:** 1–10 simultaneous streams, 10 kinds of
+   content including live streams, pause/skip/switch, and a 3-stream household hour: every video
+   connection got its own correct label, with no false tags apart from downloads at video-like rates.
+2. **GRO must be off, and it turns back on at every reboot.** With it on, TCP labels fail silently
+   (Twitch read as `youtube_tcp` for 90 minutes) and the router's load is understated. The eval script
+   now flags it.
+3. **The real line-rate cost:** ~1.5 of the router's 4 cores at ~670 Mbit/s (~68k packets/s), with ~2 %
+   capture drops even with an 8 MB buffer. At home-video rates it's a few percent of one core.
+4. **Memory:** flat with streams (+0.5 MB each); ~5.7 KB per connection under churn; and without
+   eviction, a slow leak of ~250 B per connection ever seen (now fixed).
+5. **Priority follows real viewing:** a QUIC connection survives pause, skip and switch. Fresh-browser
+   restarts (a test-harness artifact) are what cost the 5-window streak.

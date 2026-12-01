@@ -397,6 +397,10 @@ The one false positive left is a download running at a video-like rate.
 
 ## 2026-11-30: does priority give YouTube more bandwidth? (3 A/B pairs, light traffic)
 
+> GRO was back on at the router during these runs (after a reboot on ~2026-11-26; see
+> `scaling_and_stress_results.md`). The video is QUIC, which GRO doesn't merge, and only 0–1 windows per
+> run had merged packets, so the conclusions stand; the light traffic's TCP statistics were affected.
+
 YouTube over QUIC plus `--light-traffic 16` from the start (`--competing-after 0`), on a link shaped to
 **2 Mbit** (`RATE=2Mbit`), 10 minutes per run. YouTube (~1.3 Mbit/s at 720p) plus the 16 loops
 (~1.6 Mbit/s) were expected to exceed the link, so priority would have to decide who waits. A = dry run,

@@ -82,6 +82,7 @@ func main() {
 	prioStreak := flag.Int("priority-streak", 5, "-priority-by flow: windows in a row a connection's own label must be the same service at -priority-min-confidence before it is tagged (quiet windows don't break the streak)")
 	prioMinConf := flag.Float64("priority-min-confidence", 0.93, "-priority: confidence a window's label needs before it can start priority")
 	prioIdle := flag.Duration("priority-idle", 2*time.Minute, "-priority: drop a connection's priority after this long with no packets on it")
+	flowIdleEvict := flag.Duration("flow-idle-evict", 10*time.Minute, "forget a flow after this long without packets (0 = never; the batch pipeline never does). Without it the window statistics remember every flow ever seen")
 	captureBufferMB := flag.Float64("capture-buffer-mb", 8, "capture socket receive buffer (Linux AF_PACKET build; 0 = kernel default ~200 KB, which drops packets in gigabit bursts)")
 	prioEnforce := flag.Bool("priority-enforce", false, "-priority: apply decisions, adding tagged connections to nftables set inet csc5991 video_flows (create it first with router/qos.sh up); without it -priority is a dry run")
 	prioBy := flag.String("priority-by", "flow", `-priority: "flow" tags connections by their own label (each connection scored on its own packets); "window" tags the heaviest connections of a window by the window's label`)
@@ -234,6 +235,9 @@ func main() {
 				if err != nil {
 					fmt.Fprintln(os.Stderr, "error:", err)
 					os.Exit(1)
+				}
+				if sel, ok := acc.(*core.SelectiveAccumulator); ok {
+					sel.EvictIdleAfter = flowIdleEvict.Seconds()
 				}
 				out.acc = acc
 				out.t0 = p.Timestamp

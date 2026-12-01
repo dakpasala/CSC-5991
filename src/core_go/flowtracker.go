@@ -36,6 +36,7 @@ type FlowState struct {
 	ClientPort int
 	ServerIP   string
 	ServerPort int
+	LastSeen   float64 // capture time of the flow's latest packet (for EvictIdle)
 }
 
 type FlowTracker struct {
@@ -107,6 +108,7 @@ func (t *FlowTracker) Process(p *Packet) (FlowKey, string, bool) {
 		state.ServerIP, state.ServerPort = p.DstIP, p.DstPort
 	}
 
+	state.LastSeen = p.Timestamp
 	direction := "down"
 	if p.SrcIP == state.ClientIP && p.SrcPort == state.ClientPort {
 		direction = "up"
@@ -117,6 +119,25 @@ func (t *FlowTracker) Process(p *Packet) (FlowKey, string, bool) {
 // isServicePort reports a well-known/system port (below 1024: 443 for
 // HTTPS/QUIC, 80, 53, ...), which servers listen on and client operating
 // systems never pick as an ephemeral source port.
+// EvictIdle forgets flows with no packet since before cutoff and returns
+// their keys. The batch pipeline never forgets a flow (and flow_tracker.py
+// doesn't either), so only the live tool calls this: there, remembering every
+// flow ever seen grew memory without bound (a 60-minute soak went from 108 to
+// 8,934 tracked flows, all but a handful long finished). A flow that returns
+// after eviction is treated as new again -- counted in num_new_flows, and its
+// direction re-derived from its next packet -- so the idle timeout should be
+// far longer than a window.
+func (t *FlowTracker) EvictIdle(cutoff float64) []FlowKey {
+	var gone []FlowKey
+	for key, state := range t.flows {
+		if state.LastSeen < cutoff {
+			delete(t.flows, key)
+			gone = append(gone, key)
+		}
+	}
+	return gone
+}
+
 func isServicePort(port int) bool {
 	return port > 0 && port < 1024
 }

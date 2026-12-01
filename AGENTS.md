@@ -563,6 +563,18 @@ the counting moved to buffers.
     B), but no consistent difference (light requests −7/+1/+2 %); the link averaged ~1.8 of 2 Mbit, never
     full. The summary now has `light_requests_completed`. In a new tmux session, activate `.venv` first
     (and `.venv` on the Linux box needed `pip install selenium`).
+  - **GRO was back on after a router reboot (~2026-11-26) until 2026-11-30 20:25**: TCP labels and
+    line-rate numbers from then are invalid (QUIC fine); redone with GRO off. Twitch GRO on → off: own
+    label `youtube_tcp` → `twitch` 30/31. The eval script prints `⚠ MERGED PACKETS` per window and a
+    banner; `src/live_capture/run_gro_redo.sh` refuses to run with GRO on. GRO-off line rate: ~670 Mbit/s,
+    ~68k pkt/s, `live-router` ~150 % CPU, ~2 % capture drops. 60-min 3-stream soak (GRO off): Twitch
+    301/303, YouTube QUIC 346/346, 0 drops, 4.2 % CPU. Content variety (10 videos incl. live) and
+    `--behavior` (pause/skip/switch: one QUIC connection, priority never lapsed) all correct.
+  - `-flow-idle-evict` (10 min) on `live-router`: `SelectiveAccumulator.EvictIdleAfter` /
+    `FlowTracker.EvictIdle` forget idle flows (off by default for batch/replay parity); fixes the
+    window tracker's unbounded flow map (108 → 8,934 flows/hour).
+  - `--behavior SCHEDULE` (`90:pause:150,330:seek:600,450:switch:<url>` or `default`) acts on the main
+    video, logged to `_behavior.csv`; `src/live_capture/run_content_variety.sh` runs 10 videos.
   - Scaling and stress (2026-11-30, `live_runs/tests/scaling_and_stress_results.md`): 1 → 10 YouTube
     streams all labeled and tagged correctly (+0.4 % CPU, +0.5 MB per stream). One stream against 0–16
     downloads (up to ~790 Mbit/s) and 60–200 light loops: the video's own label correct in every busy

@@ -251,10 +251,11 @@ Trains plain single XGBoost models in minutes. The test sessions are the same as
     can't describe the mix.
   - Without video: idle, light browsing and low-rate radio are never tagged; 16 downloads alone with
     the cap gave 1 false tag in 5 min (a download slowed to ~16 Mbit/s).
-  - Scaling/stress (`live_runs/tests/scaling_and_stress_results.md`): 10 simultaneous streams all
-    correct; up to ~790 Mbit/s of downloads the video stayed recognized with 0 downloads tagged, but the
-    capture dropped 8–12 % of packets (`capture_drops` in the perf file). With `-capture-buffer-mb` (8 MB)
-    and the capture opened after the model loads: 0.21 % at ~910 Mbit/s, 0 at idle, same CPU.
+  - Scaling/robustness (`live_runs/tests/scaling_and_stress_results.md`): 10 simultaneous streams, 10 kinds
+    of content, pause/skip/switch and a 60-min 3-stream household run all correct. **GRO was back on after
+    a reboot (~11-26 to 11-30 20:25), invalidating TCP results then**; check it before every session (the
+    eval script now flags merged packets). Real line rate (GRO off): ~670 Mbit/s, `live-router` ~1.5
+    cores, ~2 % capture drops with the 8 MB buffer. `-flow-idle-evict` (10 min) fixes a slow flow-map leak.
   - Bandwidth effect: 3 A/B pairs (YouTube + light traffic, 2 Mbit) showed no consistent benefit; the
     link never filled (~1.8 of 2 Mbit). The mechanism was right every time (0 false tags).
   - Under heavy load, downloads took 97 % of the Video tier's bytes; a 25 Mbit/s cap

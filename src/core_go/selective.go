@@ -185,6 +185,11 @@ type SelectiveAccumulator struct {
 	tracker *FlowTracker
 	seq     map[FlowKey]*flowSeq
 
+	// EvictIdleAfter (seconds, 0 = never): at each window close, forget flows
+	// with no packet for this long. Off by default for batch/replay parity
+	// with the Python pipeline; the live tool turns it on (-flow-idle-evict).
+	EvictIdleAfter float64
+
 	currentWindowIndex int
 	packets, udp, newF int
 	flows              map[FlowKey]struct{}
@@ -396,6 +401,12 @@ func (a *SelectiveAccumulator) RetainedState() (flows, entries int) {
 
 func (a *SelectiveAccumulator) closeWindow() WindowRow {
 	idx := a.currentWindowIndex
+	if a.EvictIdleAfter > 0 {
+		windowEnd := a.T0 + float64(idx+1)*a.WindowSeconds
+		for _, key := range a.tracker.EvictIdle(windowEnd - a.EvictIdleAfter) {
+			delete(a.seq, key)
+		}
+	}
 	row := WindowRow{
 		Label: a.Label, SessionID: a.SessionID, WindowIndex: idx,
 		WindowStartS: float64(idx) * a.WindowSeconds,
