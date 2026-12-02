@@ -581,9 +581,11 @@ the counting moved to buffers.
     window (at 1080p, `twitch`) — the TCP services are separated partly by bitrate.
   - `src/live_capture/run_qos_benefit.sh` (2026-12-01): YouTube QUIC + 16 Ookla port-8080 downloads
     (never taggable: only 443/80 are considered) on a 20 Mbit shaped link, A B B A. **First measured
-    benefit:** prioritized video kept 720p (B2 tagged before the load: 0 s stalled), unprioritized stopped
-    or fell to 480p; video 1.06–1.15 vs 0.37–0.85 Mbit/s. A video starved before tagging takes minutes to
-    qualify (≥0.3 MB windows). `COMPETING_AFTER` / `ORDER` env vars; `Download.host` drops `:port`.
+    benefit, under re-buffering:** with startup errors/reloads under load, prioritized video recovered to
+    720p, unprioritized stopped or fell to 480p. Round 2 (`COMPETING_AFTER=120`, steady playback): no
+    difference, since ~1 Mbit/s of 720p fits the ~1.2 Mbit/s fair share. A video starved before tagging takes
+    minutes to qualify (≥0.3 MB windows). Env vars `COMPETING_AFTER`, `ORDER`, `BEHAVIOR` (passed as
+    `--behavior`); `Download.host` drops `:port`.
   - `--twitch-quality Q` (160p30 … chunked) sets the Twitch player's remembered quality (localStorage
     `video-quality` on twitch.tv) before loading; `src/live_capture/run_twitch_quality.sh [channel]`
     sweeps 6 qualities. Result (nickeh30): own label `youtube_tcp` at ≤480p (≤1.4 Mbit/s), `twitch` at

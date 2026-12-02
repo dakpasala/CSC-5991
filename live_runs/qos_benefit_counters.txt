@@ -1,2 +1,0 @@
-20:37 counter packets 72375 bytes 92080672
-21:14 counter packets 43874 bytes 55221263

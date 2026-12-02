@@ -440,7 +440,7 @@ of priority.
    priority to matter. Priority matters under sustained contention, i.e. bulk transfers, which is where
    the classifier confuses downloads with video.
 
-## 2026-12-01: a full link with load that can't be tagged — the first measured benefit
+## 2026-12-01: a full link with load that can't be tagged
 
 `src/live_capture/run_qos_benefit.sh`. Earlier benefit tests were spoiled because the competing
 downloads got tagged too (squeezed to video-like rates, they read as `youtube_tcp`) and because shaping
@@ -474,6 +474,30 @@ Four 12-minute runs, A B B A (A = dry run, B = `--enforce`), downloads from ~70 
   starting after the video's startup.
 - `live-router`: ~12 % CPU, 0 drops, 0 merged packets.
 
+### Round 2: load from 120 s, after the video's startup (`666002a`)
+
+`COMPETING_AFTER=120 ORDER="B A A B"`. No startup errors or reloads in any run.
+
+| Run | Video tagged | Video while loaded | Viewer while loaded |
+|---|---:|---:|---|
+| B1 (priority) | 52 s | 1.02 Mbit/s | 720p, 0 s stalled, buffer ~113 s |
+| A1 (no priority) | 51 s | 1.07 Mbit/s | 720p, 0 s stalled, buffer ~113 s |
+| A2 (no priority) | 51 s | 1.05 Mbit/s | 720p, 0 s stalled, buffer ~113 s |
+| B2 (priority) | 52 s | 0.62 Mbit/s | 480p (YouTube's choice in its first seconds, before the load), 0 s stalled, buffer ~121 s |
+
+Marking counters: 92.1 MB (B1), 55.2 MB (B2). Downloads ~19.6–20.0 Mbit/s throughout; 0 drops; ~11 % CPU.
+
+**No difference.** By 120 s YouTube had buffered ~110 s ahead and from then on fetched only at playback
+speed, ~1 Mbit/s at 720p for this video, which its fair share of the full link (~1.2 Mbit/s with 17
+flows) already covers. Priority had nothing to add.
+
+**What the two rounds together show:** the benefit in round 1 appeared only when the video had to
+**(re)buffer while the link was full** (startup errors and reloads under load). Without priority that
+recovery failed (A1 never played again, A2 fell to 480p); with priority B1 recovered to 720p once
+tagged. In steady playback with a full buffer, the video doesn't need priority. So priority matters when
+a stream must fill its buffer quickly under congestion: startup, seeking, switching videos. The next test
+targets exactly that (`BEHAVIOR` in `run_qos_benefit.sh`: skip ahead and switch videos while loaded).
+
 ## Open questions (for the professor)
 
 - **False positives on bulk downloads:** (a) accept and state as a limitation, (b) add a heuristic such
@@ -482,9 +506,11 @@ Four 12-minute runs, A B B A (A = dry run, B = `--enforce`), downloads from ~70 
   it is tuned on run 3), or (c) future work: an "other/bulk" class (open-set classification).
 - **Reconnections:** let a new connection inherit priority faster (e.g., 1 confident window) when the
   device already has a tagged connection with the same label and transport.
-- **First measured benefit (2026-12-01):** with untaggable port-8080 load filling a 20 Mbit link, the
-  prioritized video kept 720p while the unprioritized ones stopped or fell to 480p (2 pairs; needs
-  more). Earlier: no benefit on a fast line with downloads, or at 2 Mbit with light traffic (3 pairs). A visible benefit needs a stream's fair share below its bitrate (e.g., YouTube 720p at ~1.3 Mbit/s
+- **Where priority helps (2026-12-01):** with untaggable port-8080 load filling a 20 Mbit link, priority
+  made the difference only when the video had to re-buffer under load (startup errors and reloads: the
+  prioritized video recovered to 720p, unprioritized ones stopped or fell to 480p). In steady playback
+  with a full buffer (load from 120 s, 2 more pairs) there was no difference: ~1 Mbit/s of 720p fits the
+  fair share. Earlier: no benefit on a fast line with downloads, or at 2 Mbit with light traffic. A visible benefit needs a stream's fair share below its bitrate (e.g., YouTube 720p at ~1.3 Mbit/s
   against 32 downloads at `RATE=8Mbit`, ~0.5 Mbit/s per flow). But there, downloads are slow enough to
   pass the rate cap and get tagged too. Is "priority wasn't needed on a fast line, and can't separate
   video from downloads on a slow one" an acceptable conclusion?
