@@ -221,7 +221,7 @@ Trains plain single XGBoost models in minutes. The test sessions are the same as
   - `-max-duration`: safety stop;
   - `-priority` (dry run) / `-priority-enforce`: tag connections by their **own** label (each
     connection scored on its own packets, `live/flows.go`), same service at ≥0.93 in 5 of its last 8
-    scored windows, each ≥0.2 MB and ≤25 Mbit/s, 443/80 with the label's transport (since 2026-12-01;
+    scored windows, each ≥0.3 MB and ≤25 Mbit/s, 443/80 with the label's transport (since 2026-12-01;
     before: 5 in a row, no minimum). Full flag list in AGENTS.md.
 - **QoS (`router/qos.sh up|down|status`, test runs only, professor-approved).** `cake` on `lan2` egress
   (`RATE`, default 100 Mbit, `diffserv4 flowblind`) plus nftables set `inet csc5991 video_flows`, whose
@@ -259,7 +259,8 @@ Trains plain single XGBoost models in minutes. The test sessions are the same as
     cores, ~2 % capture drops with the 8 MB buffer. `-flow-idle-evict` (10 min) fixes a slow flow-map leak
     (verified: flat memory over 60 min). Twitch quality sweep: `youtube_tcp` at ≤480p, `twitch` at ≥720p
     on two channels; tiny page connections can pass the streak. Offline replay of tagging rules
-    (`src/scripts/replay_tagging_rules.py`) recommends "5 of last 8 @0.93, ≥0.2 MB/window"; not yet live.
+    (`src/scripts/replay_tagging_rules.py`) chose "5 of last 8 @0.93, ≥0.3 MB/window", deployed and
+    validated on fresh sweeps (6/6 streams, 1 other tag vs 10 for the old rule).
   - Bandwidth effect: 3 A/B pairs (YouTube + light traffic, 2 Mbit) showed no consistent benefit; the
     link never filled (~1.8 of 2 Mbit). The mechanism was right every time (0 false tags).
   - Under heavy load, downloads took 97 % of the Video tier's bytes; a 25 Mbit/s cap

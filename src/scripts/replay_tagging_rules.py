@@ -44,8 +44,8 @@ def truth_for(tag, f):
         for k, a in agg.iterrows():
             if a.proto == "tcp" and a.med >= 1e6 and a.n >= 5:
                 t[k] = True                           # the stream's connection(s)
-            elif a.total < 2e6:
-                t[k] = False                          # page side connections, tiny UDP
+            elif a.total < 2e6 or a.med < 1e6:
+                t[k] = False                          # page side connections (chat, emotes), tiny UDP
         return t, "twitch"
     return None, "ambiguous mix"
 
@@ -107,15 +107,13 @@ def first_window(f):
     return f.groupby("flow_id").window_index.min()
 
 rules = {
-    "live: 5 in a row @0.93": dict(need=5, of=5, conf=0.93),
-    "5 in a row @0.90": dict(need=5, of=5, conf=0.90),
-    "5 of 8 @0.93": dict(need=5, of=8, conf=0.93),
-    "5 of 8 @0.90": dict(need=5, of=8, conf=0.90),
-    "live + min 0.2 MB": dict(need=5, of=5, conf=0.93, min_bytes=0.2e6),
-    "5 of 8 @0.93 + min 0.2 MB": dict(need=5, of=8, conf=0.93, min_bytes=0.2e6),
-    "5 of 8 @0.90 + min 0.2 MB": dict(need=5, of=8, conf=0.90, min_bytes=0.2e6),
-    "4 of 6 @0.93 + min 0.2 MB": dict(need=4, of=6, conf=0.93, min_bytes=0.2e6),
-    "4 of 6 @0.90 + min 0.2 MB": dict(need=4, of=6, conf=0.90, min_bytes=0.2e6),
+    "old: 5 in a row @0.93": dict(need=5, of=5, conf=0.93),
+    "5 in a row @0.93 + min 0.2 MB": dict(need=5, of=5, conf=0.93, min_bytes=0.2e6),
+    "5 of 8 @0.93 + min 0.2 MB (deployed 12-01)": dict(need=5, of=8, conf=0.93, min_bytes=0.2e6),
+    "5 of 8 @0.93 + min 0.3 MB": dict(need=5, of=8, conf=0.93, min_bytes=0.3e6),
+    "5 of 8 @0.93 + min 0.35 MB": dict(need=5, of=8, conf=0.93, min_bytes=0.35e6),
+    "5 of 8 @0.90 + min 0.3 MB": dict(need=5, of=8, conf=0.90, min_bytes=0.3e6),
+    "5 of 8 @0.85 + min 0.35 MB": dict(need=5, of=8, conf=0.85, min_bytes=0.35e6),
 }
 rows = []
 for name, kw in rules.items():

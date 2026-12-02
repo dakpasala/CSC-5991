@@ -853,7 +853,7 @@ Live, with light background traffic, the difference is large:
 | | |
 |---|---|
 | Who is scored | Every connection with ≥100 packets of its own in the window |
-| Tag | Its **own** label is the same streaming service at **≥0.93 in 5 of its last 8 scored windows, each carrying ≥0.2 MB** (since 2026-12-01, from the replay analysis; before: 5 in a row, no minimum), on 443/80 with the label's transport, ≤25 Mbit/s. A quiet window doesn't count. |
+| Tag | Its **own** label is the same streaming service at **≥0.93 in 5 of its last 8 scored windows, each carrying ≥0.3 MB** (0.3 MB since 2026-12-01 16:34, from the replay analysis and two validation sweeps; before: 5 in a row, no minimum), on 443/80 with the label's transport, ≤25 Mbit/s. A quiet window doesn't count. |
 | Release | Connection closes, or idle for 2 minutes |
 | Flags | `-priority-by flow` (default; `window` = the old rule), `-priority-streak 5`, `-priority-min-confidence 0.93`, `-flow-log` |
 
@@ -1000,8 +1000,10 @@ Full write-up: `live_runs/tests/scaling_and_stress_results.md`.
 - **Replay of candidate tagging rules** (`src/scripts/replay_tagging_rules.py`, every recorded run,
   53 usable / 5.4 h): the live rule tags 58/62 sustained streams (median 40 s) with 6 tiny + 1 other false
   tags (plus 27 slow-download tags from two shaped runs). **"5 of the last 8 at ≥0.93, each window
-  ≥0.2 MB"** tags 59/62 with 0 tiny/other false tags (30 slow-download). Recommended, pending live runs
-  it wasn't tuned on.
+  ≥0.2 MB"** tags 59/62 with 0 tiny/other false tags (30 slow-download). Deployed, then validated live:
+  it caught hasanabi 720p30 but let a busy Twitch chat connection through in 3 of 6 runs. Raised to
+  **≥0.3 MB per window** (61/65 streams over 58 runs, page false tags 9 → 6); on a fresh nickeh30 sweep
+  it tagged 6/6 streams with 1 other connection (old rule: 10). Default since 2026-12-01 16:34.
 
 ---
 

@@ -273,7 +273,39 @@ connections) can't build a 5-window streak by construction and are counted separ
   the known closed-world weakness, which no streak rule removes.
 - **Adopted as `live-router`'s default on 2026-12-01** (`-priority-streak 5 -priority-streak-of 8
   -priority-min-mb 0.2`): "5 of the last 8 scored windows at ≥0.93, each with ≥0.2 MB". It was chosen on
-  these recorded runs, so it needs live runs it wasn't tuned on before it counts as validated.
+  these recorded runs, so it needed live runs it wasn't tuned on (below).
+
+### Validation, and a second step to 0.3 MB
+
+**Round 1: hasanabi sweep with the 0.2 MB rule live** (`c41aa95`). The 720p30 stream the old rule
+missed was tagged (at 110 s), but a long-running Twitch page connection (chat/emotes, ~0.1–0.8 MB per
+window, labeled `youtube_tcp`) was tagged in 3 of 6 runs: it cleared 0.2 MB often enough to reach
+5 of 8. 720p60 was still missed (confidence mostly 0.80–0.90).
+
+The replay tool's ground truth then counted Twitch-run connections only if they were under 2 MB in
+total, which missed such long-running page connections; it now also counts any non-stream connection
+averaging <1 MB per window as non-video. Rescored over every recorded run including round 1
+(58 runs, 5.9 h):
+
+| Rule | Streams tagged | Page/other false tags | Tiny false tags | Slow-download tags |
+|---|---:|---:|---:|---:|
+| old: 5 in a row @0.93 | 60/65 | 9 | 8 | 27 |
+| 5 of 8 @0.93, ≥0.2 MB (round 1) | 61/65 | 10 | 1 | 30 |
+| **5 of 8 @0.93, ≥0.3 MB** | **61/65** | **6** | **0** | **26** |
+| 5 of 8 @0.93, ≥0.35 MB | 60/65 | 5 | 0 | 26 |
+
+**Round 2: nickeh30 sweep** (`29c6de4`; ran live with 0.2 MB, replayed for each rule; not used to choose
+0.3 MB, so a fresh test):
+
+| Rule | Streams tagged | Other connections tagged |
+|---|---:|---:|
+| old: 5 in a row @0.93 | 6/6 | 10 (mostly ~0.05 MB/window page UDP) |
+| 5 of 8, ≥0.2 MB | 6/6 | 3 (0.20–0.48 MB/window) |
+| **5 of 8, ≥0.3 MB** | **6/6** | **1** (a 0.48 MB/window page connection) |
+
+**`-priority-min-mb 0.3` is the default since 2026-12-01 16:34.** The lowest real stream seen (Twitch
+160p) carries ~0.40 MB per window. Remaining limits: a page connection averaging ~0.5 MB per window can
+still pass, and a stream whose confidence sits at 0.80–0.90 (hasanabi 720p60) still isn't tagged.
 
 ## Findings
 

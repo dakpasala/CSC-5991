@@ -387,13 +387,13 @@ the counting moved to buffers.
     (`SelectiveAccumulator.AdvanceTo`/`StartAt`) and is scored on its own packets. `window` = the old
     rule (tag the heaviest connections by the window's label).
   - Tag when a connection's **own** label is the same service at ≥ `-priority-min-confidence` (0.93),
-    in `-priority-streak` (5) of its last `-priority-streak-of` (8) scored windows (each ≥0.2 MB; see
+    in `-priority-streak` (5) of its last `-priority-streak-of` (8) scored windows (each ≥0.3 MB; see
     below), with ≥ `-priority-min-packets` (100) per window, on server port 443/80 with the label's
     transport (UDP for `youtube_quic`, TCP otherwise). A quiet window doesn't count. Release on FIN/RST or `-priority-idle`
     (2 min).
-  - `-priority-streak-of` (8) and `-priority-min-mb` (0.2), since 2026-12-01: tag after `-priority-streak`
+  - `-priority-streak-of` (8) and `-priority-min-mb` (0.3; 0.2 for a few hours first), since 2026-12-01: tag after `-priority-streak`
     (5) qualifying windows among the connection's last 8 scored ones, a window qualifying only if
-    confident, ≤ the rate cap and ≥0.2 MB (`streak.add` in `live/priority.go`; `-priority-streak-of 5
+    confident, ≤ the rate cap and ≥0.3 MB (`streak.add` in `live/priority.go`; `-priority-streak-of 5
     -priority-min-mb 0` restores the old "5 in a row"). Chosen by `src/scripts/replay_tagging_rules.py`.
   - `-priority-max-mbps` (25): a window above this rate resets a connection's streak (bulk downloads
     on fast lines; 0 = off). Only gates tagging; a tagged connection isn't released for speeding up.
@@ -588,7 +588,11 @@ the counting moved to buffers.
   - `src/scripts/replay_tagging_rules.py`: replays the tagging rule and variants over every committed
     `_flows.csv` (recovered from git). Live rule: 58/62 sustained streams, 6 tiny + 1 other false tags;
     "5 of last 8 @0.93 + ≥0.2 MB/window": 59/62, 0 tiny/other (slow-download tags 27 → 30, all from two
-    shaped runs). Recommended but not yet implemented or validated live.
+    shaped runs). That was the first pick.
+    Deployed; live validation showed a busy Twitch chat connection passing 0.2 MB (3 of 6 runs), so the
+    minimum is now 0.3 MB: replay 61/65 streams, page false tags 9 → 6; fresh nickeh30 sweep 6/6
+    streams, 1 other tag (old rule 10). The replay's ground truth counts non-stream Twitch connections
+    averaging <1 MB/window as non-video.
   - `--behavior SCHEDULE` (`90:pause:150,330:seek:600,450:switch:<url>` or `default`) acts on the main
     video, logged to `_behavior.csv`; `src/live_capture/run_content_variety.sh` runs 10 videos.
   - Scaling and stress (2026-11-30, `live_runs/tests/scaling_and_stress_results.md`): 1 → 10 YouTube
