@@ -1,0 +1,2 @@
+time_s,window_index,event,label,confidence,flow_id,protocol,server_port,window_bytes,reason
+410.0,40,on,youtube_quic,1.0000,b0c18c0b,udp,443,790679,"connection's own label, 5 of the last 8 windows"
