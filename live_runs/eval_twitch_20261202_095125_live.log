@@ -1,0 +1,148 @@
+[window   0 |     0-   10s] netflix       1.00 ✗ |   7600 pkts, udp 0.03 | video not loaded
+      connections in window 0: tcp/443 6.9MB youtube_tcp 1.00 | tcp/443 0.1MB youtube_tcp 0.90 | udp/443 0.1MB youtube_quic 0.99
+[window   1 |    10-   20s] netflix       0.86 ✗ |   7167 pkts, udp 0.01 | video 0:12, playing, 1920x1080 | running 0/1 playing windows correct
+      connections in window 1: tcp/443 6.6MB youtube_tcp 1.00 | tcp/443 0.2MB netflix 1.00 | tcp/443 0.2MB youtube_tcp 0.98 | udp/443 0.0MB youtube_quic 0.83
+[window   2 |    20-   30s] netflix       0.67 ✗ |   8421 pkts, udp 0.01 | host rx 6.9 MB | video 0:22, playing, 1920x1080 | running 0/2 playing windows correct
+      connections in window 2: tcp/443 7.9MB youtube_tcp 1.00 | tcp/443 0.3MB youtube_tcp 0.57
+[window   3 |    30-   40s] twitch        0.76 ✓ |  10126 pkts, udp 0.00 | host rx 8.2 MB | video 0:33, playing, 1920x1080 | running 1/3 playing windows correct
+      connections in window 3: tcp/443 9.7MB youtube_tcp 0.55 | tcp/443 0.3MB youtube_tcp 0.82
+[window   4 |    40-   50s] twitch        0.57 ✓ |  10137 pkts, udp 0.00 | host rx 9.9 MB | video 0:43, playing, 1920x1080 | running 2/4 playing windows correct
+      connections in window 4: tcp/443 9.7MB youtube_tcp 1.00 | tcp/443 0.2MB youtube_tcp 0.96
+[window   5 |    50-   60s] netflix       0.56 ✗ |   8862 pkts, udp 0.01 | host rx 9.8 MB | video 0:53, playing, 1920x1080 | running 2/5 playing windows correct
+      connections in window 5: tcp/443 8.5MB youtube_tcp 0.85 | tcp/443 0.1MB youtube_tcp 0.64
+[window   6 |    60-   70s] twitch        1.00 ✓ |  10650 pkts, udp 0.00 | host rx 8.6 MB | video 1:04, playing, 1920x1080 | running 3/6 playing windows correct
+      connections in window 6: tcp/443 10.5MB youtube_tcp 0.73
+[window   7 |    70-   80s] twitch        0.96 ✓ |   9732 pkts, udp 0.00 | host rx 10.5 MB | video 1:14, playing, 1920x1080 | running 4/7 playing windows correct
+      connections in window 7: tcp/443 9.5MB youtube_tcp 0.91
+[window   8 |    80-   90s] twitch        1.00 ✓ |   9797 pkts, udp 0.00 | host rx 9.5 MB | video 1:25, playing, 1920x1080 | running 5/8 playing windows correct
+      connections in window 8: tcp/443 9.6MB youtube_tcp 0.94
+[window   9 |    90-  100s] twitch        1.00 ✓ |  10136 pkts, udp 0.00 | host rx 9.5 MB | video 1:35, playing, 1920x1080 | running 6/9 playing windows correct
+      connections in window 9: tcp/443 10.0MB youtube_tcp 1.00
+[window  10 |   100-  110s] twitch        0.96 ✓ |  11106 pkts, udp 0.00 | host rx 10.0 MB | video 1:45, playing, 1920x1080 | running 7/10 playing windows correct
+      connections in window 10: tcp/443 10.9MB youtube_tcp 1.00
+[window  11 |   110-  120s] netflix       0.59 ✗ |  10290 pkts, udp 0.00 | host rx 10.9 MB | video 1:56, playing, 1920x1080 | running 7/11 playing windows correct
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow 8d583a57 (server port 443), 10.0 MB in window 11, confidence 1.00
+      connections in window 11: tcp/443 10.0MB youtube_tcp 1.00
+[window  12 |   120-  130s] youtube_tcp   0.89 ✗ |  17945 pkts, udp 0.00 | host rx 10.0 MB | video 2:06, playing, 1920x1080 | running 7/12 playing windows correct
+      connections in window 12: tcp/443 10.7MB youtube_tcp 1.00 | tcp/8080 0.4MB youtube_tcp 0.94 | tcp/8080 0.4MB youtube_tcp 0.93 | tcp/8080 0.4MB youtube_tcp 0.93 | tcp/8080 0.4MB youtube_tcp 0.92 | tcp/8080 0.4MB youtube_tcp 0.94 (+11 more)
+[window  13 |   130-  140s] youtube_tcp   0.66 ✗ |  29960 pkts, udp 0.00 | host rx 5.1 MB | video 2:11, playing, 1920x1080 | running 7/13 playing windows correct
+      connections in window 13: tcp/443 10.8MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 0.98 | tcp/8080 1.1MB youtube_tcp 0.98 | tcp/8080 1.1MB youtube_tcp 0.97 | tcp/8080 1.0MB youtube_tcp 1.00 | tcp/8080 1.0MB youtube_tcp 0.98 (+11 more)
+[window  14 |   140-  150s] netflix       0.64 ✗ |  28914 pkts, udp 0.00 | host rx 28.0 MB | video 2:22, playing, 1920x1080 | running 7/14 playing windows correct
+[window  15 |   150-  160s] youtube_tcp   0.51 ✗ |  28224 pkts, udp 0.00 | host rx 25.3 MB | video 2:32, playing, 1920x1080 | running 7/15 playing windows correct
+[window  16 |   160-  170s] netflix       0.94 ✗ |  28756 pkts, udp 0.00 | host rx 62.6 MB | video 2:58, playing, 1920x1080 | running 7/16 playing windows correct
+      connections in window 14: tcp/443 10.1MB youtube_tcp 0.88 | tcp/8080 1.1MB youtube_tcp 0.99 | tcp/8080 1.0MB youtube_tcp 0.98 | tcp/8080 1.0MB youtube_tcp 0.97 | tcp/8080 1.0MB youtube_tcp 0.99 | tcp/8080 1.0MB youtube_tcp 0.99 (+15 more)
+      connections in window 15: tcp/443 9.9MB youtube_tcp 0.71 | tcp/8080 1.5MB youtube_tcp 0.99 | tcp/8080 1.5MB youtube_tcp 0.94 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.0MB youtube_tcp 0.98 | tcp/8080 1.0MB youtube_tcp 0.99 (+18 more)
+      connections in window 16: tcp/443 8.0MB youtube_tcp 0.99 | tcp/8080 1.5MB youtube_tcp 0.96 | tcp/8080 1.4MB youtube_tcp 0.99 | tcp/8080 1.4MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 0.98 | tcp/8080 1.1MB youtube_tcp 0.99 (+13 more)
+[window  17 |   170-  180s] netflix       1.00 ✗ |  30094 pkts, udp 0.00 | video not loaded | running 7/16 playing windows correct
+      connections in window 17: tcp/443 10.9MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 0.9MB youtube_tcp 0.95 | tcp/8080 0.9MB youtube_tcp 0.99 | tcp/8080 0.9MB youtube_tcp 1.00 (+19 more)
+[window  18 |   180-  190s] netflix       0.98 ✗ |  29647 pkts, udp 0.12 | host rx 13.1 MB | video 3:03, playing, 1920x1080 | running 7/17 playing windows correct
+[window  19 |   190-  200s] netflix       0.61 ✗ |  28163 pkts, udp 0.30 | host rx 89.3 MB | video 3:39, playing, 1920x1080 | running 7/18 playing windows correct
+[window  20 |   200-  210s] netflix       0.99 ✗ |  30009 pkts, udp 0.10 | video not loaded | running 7/18 playing windows correct
+      connections in window 18: tcp/443 9.4MB youtube_tcp 0.99 | udp/443 3.4MB youtube_quic 0.91 | tcp/443 1.2MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 0.99 | tcp/8080 0.9MB youtube_tcp 0.95 | tcp/8080 0.9MB youtube_tcp 0.99 (+14 more)
+      connections in window 19: tcp/443 9.0MB youtube_tcp 0.78 | udp/443 8.0MB youtube_quic 0.97 | tcp/8080 0.8MB youtube_tcp 0.95 | tcp/8080 0.7MB youtube_tcp 0.92 | tcp/8080 0.6MB youtube_tcp 0.97 | tcp/8080 0.6MB youtube_tcp 0.99 (+14 more)
+      connections in window 20: tcp/443 9.4MB youtube_tcp 0.99 | udp/443 2.8MB youtube_quic 0.82 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 0.87 | tcp/8080 1.0MB youtube_tcp 0.99 | tcp/8080 0.9MB youtube_tcp 0.98 (+21 more)
+[window  21 |   210-  220s] netflix       1.00 ✗ |  30496 pkts, udp 0.16 | video not loaded | running 7/18 playing windows correct
+      connections in window 21: tcp/443 8.9MB youtube_tcp 1.00 | udp/443 4.5MB youtube_quic 0.72 | tcp/8080 1.7MB youtube_tcp 0.93 | tcp/8080 1.2MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 0.97 (+15 more)
+[window  22 |   220-  230s] netflix       0.68 ✗ |  30707 pkts, udp 0.25 | host rx 37.9 MB | video 3:55, playing, 1920x1080 | running 7/19 playing windows correct
+[window  23 |   230-  240s] netflix       0.97 ✗ |  31035 pkts, udp 0.21 | video not loaded | running 7/19 playing windows correct
+      connections in window 22: tcp/443 10.9MB youtube_tcp 0.96 | udp/443 7.3MB youtube_quic 0.97 | tcp/8080 0.7MB youtube_tcp 1.00 | tcp/8080 0.6MB youtube_tcp 1.00 | tcp/8080 0.6MB youtube_tcp 0.99 | tcp/8080 0.6MB youtube_tcp 1.00 (+16 more)
+      connections in window 23: tcp/443 11.5MB youtube_tcp 1.00 | udp/443 6.1MB youtube_quic 0.72 | tcp/8080 1.0MB youtube_tcp 0.99 | tcp/8080 0.8MB youtube_tcp 0.99 | tcp/8080 0.7MB youtube_tcp 1.00 | tcp/8080 0.7MB youtube_tcp 0.98 (+15 more)
+[window  24 |   240-  250s] netflix       0.95 ✗ |  31367 pkts, udp 0.01 | host rx 25.7 MB | video 4:05, playing, 1920x1080 | running 7/20 playing windows correct
+[window  25 |   250-  260s] netflix       0.89 ✗ |  31457 pkts, udp 0.00 | host rx 62.5 MB | video 4:30, playing, 1920x1080 | running 7/21 playing windows correct
+      connections in window 24: tcp/443 10.3MB youtube_tcp 0.90 | tcp/8080 1.7MB youtube_tcp 0.99 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 0.98 (+13 more)
+      connections in window 25: tcp/443 9.5MB youtube_tcp 0.93 | tcp/8080 2.5MB netflix 0.82 | tcp/8080 1.7MB youtube_tcp 0.99 | tcp/8080 1.4MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 0.98 (+14 more)
+[window  26 |   260-  270s] netflix       0.96 ✗ |  30278 pkts, udp 0.00 | video not loaded | running 7/21 playing windows correct
+      connections in window 26: tcp/443 9.8MB youtube_tcp 0.98 | tcp/8080 1.5MB youtube_tcp 0.99 | tcp/8080 1.5MB youtube_tcp 0.98 | tcp/8080 1.5MB youtube_tcp 0.93 | tcp/8080 1.4MB youtube_tcp 0.95 | tcp/8080 1.4MB youtube_tcp 1.00 (+13 more)
+[window  27 |   270-  280s] netflix       0.90 ✗ |  28902 pkts, udp 0.00 | host rx 13.4 MB | video 4:36, playing, 1920x1080 | running 7/22 playing windows correct
+[window  28 |   280-  290s] youtube_tcp   0.52 ✗ |  29182 pkts, udp 0.00 | host rx 75.1 MB | video 5:06, playing, 1920x1080 | running 7/23 playing windows correct
+[window  29 |   290-  300s] netflix       1.00 ✗ |  28184 pkts, udp 0.00 | video not loaded | running 7/23 playing windows correct
+      connections in window 27: tcp/443 9.6MB youtube_tcp 0.69 | tcp/8080 1.5MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 0.85 | tcp/8080 1.2MB youtube_tcp 0.99 (+12 more)
+      connections in window 28: tcp/443 10.6MB youtube_tcp 0.98 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 0.70 | tcp/8080 1.1MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 0.96 (+14 more)
+      connections in window 29: tcp/443 9.8MB youtube_tcp 0.56 | tcp/8080 1.6MB youtube_tcp 0.96 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 0.97 | tcp/8080 1.1MB youtube_tcp 0.97 (+15 more)
+[window  30 |   300-  310s] netflix       0.69 ✗ |  28845 pkts, udp 0.00 | video not loaded | running 7/23 playing windows correct
+[window  31 |   310-  320s] netflix       0.79 ✗ |  28759 pkts, udp 0.00 | host rx 100.2 MB | video 5:46, playing, 1920x1080 | running 7/24 playing windows correct
+[window  32 |   320-  330s] netflix       0.67 ✗ |  28972 pkts, udp 0.00 | video not loaded | running 7/24 playing windows correct
+[window  33 |   330-  340s] netflix       0.93 ✗ |  28582 pkts, udp 0.00 | video not loaded | running 7/24 playing windows correct
+      connections in window 30: tcp/443 10.3MB youtube_tcp 0.64 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 0.99 | tcp/8080 1.0MB youtube_tcp 0.99 (+15 more)
+      connections in window 31: tcp/443 10.2MB youtube_tcp 0.85 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 1.00 | tcp/8080 1.0MB youtube_tcp 0.99 | tcp/8080 1.0MB youtube_tcp 0.98 | tcp/8080 0.9MB youtube_tcp 0.96 (+15 more)
+      connections in window 32: tcp/443 9.0MB youtube_tcp 0.94 | tcp/8080 1.5MB youtube_tcp 0.99 | tcp/8080 1.5MB youtube_tcp 1.00 | tcp/8080 1.5MB youtube_tcp 0.99 | tcp/8080 1.4MB youtube_tcp 0.98 | tcp/8080 1.1MB youtube_tcp 1.00 (+15 more)
+      connections in window 33: tcp/443 8.4MB youtube_tcp 0.91 | tcp/8080 1.7MB youtube_tcp 0.88 | tcp/8080 1.6MB youtube_tcp 0.99 | tcp/8080 1.5MB youtube_tcp 1.00 | tcp/8080 1.4MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 0.99 (+12 more)
+[window  34 |   340-  350s] netflix       0.82 ✗ |  28940 pkts, udp 0.00 | video not loaded | running 7/24 playing windows correct
+[window  35 |   350-  360s] netflix       1.00 ✗ |  28978 pkts, udp 0.00 | host rx 75.7 MB | video 6:17, playing, 1920x1080 | running 7/25 playing windows correct
+[window  36 |   360-  370s] netflix       0.62 ✗ |  28994 pkts, udp 0.00 | video not loaded | running 7/25 playing windows correct
+      connections in window 34: tcp/443 8.8MB youtube_tcp 0.82 | tcp/8080 1.4MB youtube_tcp 0.93 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 1.00 (+13 more)
+      connections in window 35: tcp/443 10.1MB youtube_tcp 0.95 | tcp/8080 1.6MB youtube_tcp 1.00 | tcp/8080 1.4MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 1.00 (+13 more)
+      connections in window 36: tcp/443 10.1MB youtube_tcp 0.96 | tcp/8080 1.6MB youtube_tcp 0.99 | tcp/8080 1.5MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 0.98 (+14 more)
+[window  37 |   370-  380s] youtube_tcp   0.49 ✗ |  29147 pkts, udp 0.00 | video not loaded | running 7/25 playing windows correct
+      connections in window 37: tcp/443 10.5MB youtube_tcp 0.97 | tcp/8080 1.6MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 0.90 | tcp/8080 1.1MB youtube_tcp 0.99 (+14 more)
+[window  38 |   380-  390s] netflix       0.67 ✗ |  29357 pkts, udp 0.00 | host rx 25.2 MB | video 6:27, playing, 1920x1080 | running 7/26 playing windows correct
+      connections in window 38: tcp/443 10.0MB youtube_tcp 0.90 | tcp/8080 1.6MB youtube_tcp 0.99 | tcp/8080 1.4MB youtube_tcp 0.94 | tcp/8080 1.3MB youtube_tcp 0.98 | tcp/8080 1.1MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 0.98 (+13 more)
+[window  39 |   390-  400s] twitch        0.63 ✓ |  28964 pkts, udp 0.00 | host rx 13.8 MB | video 6:33, playing, 1920x1080 | running 8/27 playing windows correct
+      connections in window 39: tcp/443 9.5MB youtube_tcp 1.00 | tcp/8080 1.5MB youtube_tcp 1.00 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 0.99 (+16 more)
+[window  40 |   400-  410s] netflix       0.96 ✗ |  29423 pkts, udp 0.00 | host rx 29.9 MB | video 6:45, playing, 1920x1080 | running 8/28 playing windows correct
+[window  41 |   410-  420s] netflix       1.00 ✗ |  29553 pkts, udp 0.00 | host rx 87.6 MB | video 7:20, playing, 1920x1080 | running 8/29 playing windows correct
+[window  42 |   420-  430s] netflix       0.57 ✗ |  28995 pkts, udp 0.31 | video not loaded | running 8/29 playing windows correct
+      connections in window 40: tcp/443 9.6MB netflix 0.59 | tcp/8080 1.5MB youtube_tcp 0.98 | tcp/8080 1.4MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 0.99 (+11 more)
+      connections in window 41: tcp/443 10.6MB youtube_tcp 0.82 | tcp/8080 1.6MB youtube_tcp 1.00 | tcp/8080 1.6MB youtube_tcp 0.99 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 1.00 (+14 more)
+      connections in window 42: tcp/443 10.1MB youtube_tcp 1.00 | udp/443 8.6MB youtube_quic 0.59 | tcp/443 1.2MB youtube_tcp 1.00 | tcp/8080 0.5MB youtube_tcp 0.98 | tcp/8080 0.5MB youtube_tcp 0.96 | tcp/8080 0.5MB youtube_tcp 0.99 (+14 more)
+[window  43 |   430-  440s] netflix       0.57 ✗ |  29514 pkts, udp 0.31 | video not loaded | running 8/29 playing windows correct
+[window  44 |   440-  450s] netflix       1.00 ✗ |  32167 pkts, udp 0.00 | video not loaded | running 8/29 playing windows correct
+[window  45 |   450-  460s] netflix       0.64 ✗ |  29946 pkts, udp 0.31 | host rx 114.3 MB | video 8:07, playing, 1920x1080 | running 8/30 playing windows correct
+[window  46 |   460-  470s] netflix       0.99 ✗ |  29403 pkts, udp 0.38 | video not loaded | running 8/30 playing windows correct
+[window  47 |   470-  480s] netflix       0.99 ✗ |  29236 pkts, udp 0.44 | video not loaded | running 8/30 playing windows correct
+      connections in window 43: tcp/443 10.1MB youtube_tcp 0.97 | udp/443 8.5MB youtube_quic 0.90 | tcp/8080 0.9MB youtube_tcp 1.00 | tcp/8080 0.8MB youtube_tcp 0.99 | tcp/8080 0.7MB youtube_tcp 0.99 | tcp/8080 0.7MB youtube_tcp 1.00 (+13 more)
+      connections in window 44: tcp/443 10.7MB youtube_tcp 0.90 | tcp/8080 1.5MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 0.98 | tcp/8080 1.1MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 0.99 (+13 more)
+      connections in window 45: tcp/443 9.3MB youtube_tcp 1.00 | udp/443 8.7MB youtube_quic 0.97 | tcp/8080 1.0MB youtube_tcp 0.99 | tcp/8080 1.0MB youtube_tcp 0.98 | tcp/8080 0.8MB youtube_tcp 1.00 | tcp/8080 0.7MB youtube_tcp 1.00 (+14 more)
+      connections in window 46: tcp/443 11.6MB youtube_tcp 0.99 | udp/443 10.4MB youtube_quic 0.49 | tcp/8080 0.5MB youtube_tcp 0.98 | tcp/8080 0.4MB youtube_tcp 0.96 | tcp/8080 0.3MB youtube_tcp 0.97 | tcp/8080 0.2MB youtube_tcp 0.99 (+12 more)
+      connections in window 47: udp/443 12.3MB netflix 0.47 | tcp/443 10.9MB youtube_tcp 1.00 | tcp/8080 0.3MB youtube_tcp 0.99 | tcp/8080 0.3MB youtube_tcp 0.88 | tcp/8080 0.3MB youtube_tcp 0.98 | tcp/8080 0.2MB youtube_tcp 0.87 (+11 more)
+[window  48 |   480-  490s] netflix       1.00 ✗ |  33217 pkts, udp 0.06 | video not loaded | running 8/30 playing windows correct
+[window  49 |   490-  500s] netflix       0.98 ✗ |  30994 pkts, udp 0.00 | host rx 63.0 MB | video 8:32, playing, 1920x1080 | running 8/31 playing windows correct
+      connections in window 48: tcp/443 9.9MB youtube_tcp 1.00 | udp/443 1.7MB youtube_quic 0.62 | tcp/8080 1.5MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 1.00 (+16 more)
+      connections in window 49: tcp/443 10.3MB youtube_tcp 0.99 | tcp/8080 1.6MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 1.00 (+16 more)
+[window  50 |   500-  510s] netflix       0.96 ✗ |  29497 pkts, udp 0.00 | video not loaded | running 8/31 playing windows correct
+      connections in window 50: tcp/443 9.6MB youtube_tcp 1.00 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 1.00 (+13 more)
+[window  51 |   510-  520s] netflix       0.76 ✗ |  29097 pkts, udp 0.00 | video not loaded | running 8/31 playing windows correct
+      connections in window 51: tcp/443 7.4MB youtube_tcp 0.99 | tcp/8080 1.8MB youtube_tcp 0.99 | tcp/8080 1.6MB youtube_tcp 0.96 | tcp/8080 1.5MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 0.93 (+14 more)
+[window  52 |   520-  530s] netflix       0.70 ✗ |  29952 pkts, udp 0.00 | host rx 27.0 MB | video 8:43, playing, 1920x1080 | running 8/32 playing windows correct
+      connections in window 52: tcp/443 11.6MB youtube_tcp 0.98 | tcp/8080 1.2MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 0.97 | tcp/8080 1.1MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 0.99 (+15 more)
+[window  53 |   530-  540s] netflix       1.00 ✗ |  29536 pkts, udp 0.00 | host rx 25.4 MB | video 8:53, playing, 1920x1080 | running 8/33 playing windows correct
+[window  54 |   540-  550s] netflix       0.70 ✗ |  28620 pkts, udp 0.00 | host rx 25.4 MB | video 9:03, playing, 1920x1080 | running 8/34 playing windows correct
+[window  55 |   550-  560s] netflix       0.67 ✗ |  29119 pkts, udp 0.00 | host rx 75.0 MB | video 9:34, playing, 1920x1080 | running 8/35 playing windows correct
+      connections in window 53: tcp/443 11.0MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 0.97 | tcp/8080 1.1MB youtube_tcp 0.99 | tcp/8080 1.0MB youtube_tcp 0.99 (+16 more)
+      connections in window 54: tcp/443 8.7MB youtube_tcp 0.83 | tcp/8080 1.7MB youtube_tcp 0.99 | tcp/8080 1.6MB youtube_tcp 1.00 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 0.92 | tcp/8080 1.1MB youtube_tcp 0.99 (+13 more)
+      connections in window 55: tcp/443 9.8MB youtube_tcp 0.89 | tcp/8080 1.9MB youtube_tcp 1.00 | tcp/8080 1.6MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 1.00 | tcp/8080 1.0MB youtube_tcp 0.99 (+15 more)
+[window  56 |   560-  570s] netflix       0.86 ✗ |  28818 pkts, udp 0.00 | video not loaded | running 8/35 playing windows correct
+[window  57 |   570-  580s] netflix       0.65 ✗ |  29581 pkts, udp 0.00 | video not loaded | running 8/35 playing windows correct
+[window  58 |   580-  590s] netflix       0.56 ✗ |  29225 pkts, udp 0.00 | host rx 125.2 MB | video 10:24, playing, 1920x1080 | running 8/36 playing windows correct
+[window  59 |   590-  600s] netflix       1.00 ✗ |  30094 pkts, udp 0.00 | video not loaded | running 8/36 playing windows correct
+[window  60 |   600-  610s] youtube_tcp   0.74 ✗ |  28961 pkts, udp 0.00 | video not loaded | running 8/36 playing windows correct
+      connections in window 56: tcp/443 9.1MB youtube_tcp 0.88 | tcp/8080 1.5MB youtube_tcp 0.99 | tcp/8080 1.4MB youtube_tcp 0.97 | tcp/8080 1.3MB youtube_tcp 0.97 | tcp/8080 1.2MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 0.98 (+15 more)
+      connections in window 57: tcp/443 11.0MB youtube_tcp 0.98 | tcp/8080 1.6MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 0.97 | tcp/8080 1.2MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 0.96 (+14 more)
+      connections in window 58: tcp/443 9.5MB youtube_tcp 0.99 | tcp/8080 1.6MB youtube_tcp 0.99 | tcp/8080 1.4MB youtube_tcp 0.98 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 0.99 (+11 more)
+      connections in window 59: tcp/443 11.8MB youtube_tcp 0.99 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 1.00 | tcp/8080 1.0MB youtube_tcp 0.97 | tcp/8080 1.0MB youtube_tcp 0.89 (+11 more)
+      connections in window 60: tcp/443 9.5MB youtube_tcp 0.98 | tcp/8080 1.7MB youtube_tcp 0.96 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.4MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 0.98 (+17 more)
+[window  61 |   610-  620s] netflix       0.92 ✗ |  28349 pkts, udp 0.00 | video not loaded | running 8/36 playing windows correct
+      connections in window 61: tcp/443 7.9MB youtube_tcp 1.00 | tcp/8080 1.5MB youtube_tcp 0.93 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.4MB youtube_tcp 0.99 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 1.00 (+13 more)
+      connections in window 62: tcp/443 11.5MB youtube_tcp 0.99 | tcp/8080 1.7MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 0.99 (+18 more)
+[window  62 |   620-  630s] youtube_tcp   0.96 ✗ |  29716 pkts, udp 0.00 | video not loaded | running 8/36 playing windows correct
+[window  63 |   630-  640s] youtube_tcp   0.53 ✗ |  29127 pkts, udp 0.00 | host rx 25.4 MB | video 10:34, playing, 1920x1080 | running 8/37 playing windows correct
+      connections in window 63: tcp/443 10.7MB youtube_tcp 0.98 | tcp/8080 1.4MB youtube_tcp 0.97 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 1.00 | tcp/8080 1.0MB youtube_tcp 0.93 (+11 more)
+[window  64 |   640-  650s] netflix       0.51 ✗ |  28436 pkts, udp 0.00 | host rx 27.1 MB | video 10:45, playing, 1920x1080 | running 8/38 playing windows correct
+      connections in window 64: tcp/443 7.9MB youtube_tcp 0.85 | tcp/8080 1.6MB youtube_tcp 0.99 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 0.98 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 1.2MB youtube_tcp 1.00 (+15 more)
+[window  65 |   650-  660s] netflix       0.67 ✗ |  29022 pkts, udp 0.00 | host rx 25.3 MB | video 10:56, playing, 1920x1080 | running 8/39 playing windows correct
+[window  66 |   660-  670s] netflix       0.51 ✗ |  27432 pkts, udp 0.47 | host rx 52.9 MB | video 0:11, NOT playing, 1080x1920 | running 8/39 playing windows correct
+      connections in window 65: tcp/443 8.1MB youtube_tcp 0.98 | tcp/8080 1.8MB youtube_tcp 0.99 | tcp/8080 1.6MB youtube_tcp 0.98 | tcp/8080 1.5MB youtube_tcp 0.95 | tcp/8080 1.5MB youtube_tcp 0.98 | tcp/8080 1.2MB youtube_tcp 0.99 (+15 more)
+      connections in window 66: udp/443 12.9MB youtube_quic 0.92 | tcp/443 4.7MB youtube_tcp 0.99 | tcp/8080 0.9MB youtube_tcp 1.00 | tcp/443 0.8MB youtube_tcp 1.00 | tcp/8080 0.7MB youtube_tcp 0.99 | tcp/8080 0.7MB youtube_tcp 1.00 (+15 more)
+[window  67 |   670-  680s] netflix       1.00 ✗ |  29071 pkts, udp 0.00 | video not loaded | running 8/39 playing windows correct
+      connections in window 67: tcp/443 4.8MB youtube_tcp 0.99 | tcp/8080 1.9MB youtube_tcp 1.00 | tcp/8080 1.8MB youtube_tcp 0.99 | tcp/8080 1.6MB youtube_tcp 0.99 | tcp/8080 1.4MB youtube_tcp 1.00 | tcp/8080 1.4MB youtube_tcp 1.00 (+16 more)
+[window  68 |   680-  690s] netflix       1.00 ✗ |  28294 pkts, udp 0.01 | host rx 13.4 MB | video 0:16, playing, 1080x1920 | running 8/40 playing windows correct
+[window  69 |   690-  700s] netflix       0.73 ✗ |  27559 pkts, udp 0.28 | host rx 112.0 MB | video 12:08, playing, 1920x1080 | running 8/41 playing windows correct
+[window  70 |   700-  710s] netflix       0.89 ✗ |  27966 pkts, udp 0.06 | video not loaded | running 8/41 playing windows correct
+[window  71 |   710-  720s] netflix       1.00 ✗ |  28927 pkts, udp 0.04 | video not loaded | running 8/41 playing windows correct
+      connections in window 68: tcp/443 4.8MB youtube_tcp 1.00 | tcp/8080 2.0MB youtube_tcp 1.00 | tcp/8080 1.8MB youtube_tcp 0.96 | tcp/8080 1.6MB youtube_tcp 1.00 | tcp/8080 1.6MB youtube_tcp 0.99 | tcp/8080 1.5MB youtube_tcp 0.95 (+16 more)
+      connections in window 69: udp/443 7.7MB youtube_quic 0.62 | tcp/443 4.8MB youtube_tcp 0.89 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 1.3MB youtube_tcp 1.00 | tcp/8080 1.0MB youtube_tcp 0.99 | tcp/8080 1.0MB youtube_tcp 0.99 (+15 more)
+      connections in window 70: tcp/443 4.8MB youtube_tcp 0.99 | tcp/8080 2.0MB youtube_tcp 1.00 | tcp/8080 1.9MB youtube_tcp 0.93 | tcp/8080 1.5MB youtube_tcp 0.99 | tcp/8080 1.5MB youtube_tcp 0.96 | udp/443 1.5MB youtube_tcp 0.59 (+16 more)
+      connections in window 71: tcp/443 6.2MB youtube_tcp 1.00 | tcp/8080 1.9MB youtube_tcp 0.98 | tcp/8080 1.7MB youtube_tcp 0.98 | tcp/8080 1.5MB youtube_tcp 0.99 | tcp/8080 1.5MB youtube_tcp 0.99 | tcp/8080 1.4MB netflix 0.97 (+15 more)
+[window  72 |   720-  730s] youtube_tcp   0.68 ✗ |  25089 pkts, udp 0.00 | video not loaded | running 8/41 playing windows correct
+    ■ PRIORITY OFF [youtube_tcp] tcp flow 8d583a57 (server port 443): connection closed
+      connections in window 72: tcp/443 9.6MB youtube_tcp 1.00 | tcp/8080 1.4MB youtube_tcp 0.97 | tcp/8080 1.2MB youtube_tcp 0.98 | tcp/8080 1.2MB youtube_tcp 0.99 | tcp/8080 1.1MB youtube_tcp 1.00 | tcp/8080 1.0MB youtube_tcp 0.98 (+11 more)
