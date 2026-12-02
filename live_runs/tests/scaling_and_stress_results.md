@@ -307,6 +307,22 @@ averaging <1 MB per window as non-video. Rescored over every recorded run includ
 160p) carries ~0.40 MB per window. Remaining limits: a page connection averaging ~0.5 MB per window can
 still pass, and a stream whose confidence sits at 0.80–0.90 (hasanabi 720p60) still isn't tagged.
 
+**Round 3: the rule live, in the 60-minute household soak** (`cdb917e`; YouTube QUIC + YouTube TCP +
+Twitch + 8 light-traffic loops, GRO off):
+
+| Connection | Its own label | Tagged |
+|---|---|---|
+| YouTube QUIC (one connection, all hour) | `youtube_quic` 361/361, all ≥0.93 | at 50 s, all hour |
+| Twitch (one connection, all hour, mostly 1080p) | `twitch` 327/361 | at 60 s, all hour |
+| YouTube TCP (first loop) | `youtube_tcp` 39/39 | at 90 s, until the video ended (920 s) |
+| A page connection all hour (~0.16 MB/window) | mostly `youtube_tcp`, 70 windows ≥0.93 | **no** (under 0.3 MB) |
+| Another page connection (~0.04 MB/window) | `youtube_tcp` | no |
+
+Exactly 3 tags, one per stream, and **no false tags in the hour**. The later YouTube TCP loops went
+untagged: the harness restarts that video in a fresh browser (new connections each loop), unlike real
+viewing in one tab (section 3). `live-router`: 4.2 % CPU, 0 capture drops, 42.7 MB at the end (flat),
+0 merged packets.
+
 ## Findings
 
 1. **The per-connection classifier scales and generalizes:** 1–10 simultaneous streams, 10 kinds of

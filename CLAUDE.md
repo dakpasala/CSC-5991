@@ -260,7 +260,8 @@ Trains plain single XGBoost models in minutes. The test sessions are the same as
     (verified: flat memory over 60 min). Twitch quality sweep: `youtube_tcp` at ≤480p, `twitch` at ≥720p
     on two channels; tiny page connections can pass the streak. Offline replay of tagging rules
     (`src/scripts/replay_tagging_rules.py`) chose "5 of last 8 @0.93, ≥0.3 MB/window", deployed and
-    validated on fresh sweeps (6/6 streams, 1 other tag vs 10 for the old rule).
+    validated on fresh sweeps (6/6 streams, 1 other tag vs 10 for the old rule) and live in a 60-min
+    3-stream soak (exactly the 3 streams tagged, no false tags).
   - Bandwidth effect: 3 A/B pairs (YouTube + light traffic, 2 Mbit) showed no consistent benefit; the
     link never filled (~1.8 of 2 Mbit). The mechanism was right every time (0 false tags).
   - Under heavy load, downloads took 97 % of the Video tier's bytes; a 25 Mbit/s cap

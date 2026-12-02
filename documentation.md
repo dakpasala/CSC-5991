@@ -1003,7 +1003,9 @@ Full write-up: `live_runs/tests/scaling_and_stress_results.md`.
   ≥0.2 MB"** tags 59/62 with 0 tiny/other false tags (30 slow-download). Deployed, then validated live:
   it caught hasanabi 720p30 but let a busy Twitch chat connection through in 3 of 6 runs. Raised to
   **≥0.3 MB per window** (61/65 streams over 58 runs, page false tags 9 → 6); on a fresh nickeh30 sweep
-  it tagged 6/6 streams with 1 other connection (old rule: 10). Default since 2026-12-01 16:34.
+  it tagged 6/6 streams with 1 other connection (old rule: 10). Default since 2026-12-01 16:34; live in a
+  60-min 3-stream soak it tagged exactly the 3 streams and nothing else (a page connection at ~0.16
+  MB/window stayed out).
 
 ---
 

@@ -592,7 +592,8 @@ the counting moved to buffers.
     Deployed; live validation showed a busy Twitch chat connection passing 0.2 MB (3 of 6 runs), so the
     minimum is now 0.3 MB: replay 61/65 streams, page false tags 9 → 6; fresh nickeh30 sweep 6/6
     streams, 1 other tag (old rule 10). The replay's ground truth counts non-stream Twitch connections
-    averaging <1 MB/window as non-video.
+    averaging <1 MB/window as non-video. Live 60-min 3-stream soak with 0.3 MB: exactly the 3 streams
+    tagged, 0 false tags.
   - `--behavior SCHEDULE` (`90:pause:150,330:seek:600,450:switch:<url>` or `default`) acts on the main
     video, logged to `_behavior.csv`; `src/live_capture/run_content_variety.sh` runs 10 videos.
   - Scaling and stress (2026-11-30, `live_runs/tests/scaling_and_stress_results.md`): 1 → 10 YouTube
