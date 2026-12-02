@@ -498,6 +498,36 @@ tagged. In steady playback with a full buffer, the video doesn't need priority. 
 a stream must fill its buffer quickly under congestion: startup, seeking, switching videos. The next test
 targets exactly that (`BEHAVIOR` in `run_qos_benefit.sh`: skip ahead and switch videos while loaded).
 
+### Round 3: re-buffering on purpose while the link is full (`eaac55f`)
+
+`COMPETING_AFTER=120 ORDER="A B B A" BEHAVIOR="300:seek:900,480:switch:<Big Buck Bunny>"`: at 300 s the
+viewer skips 15 minutes ahead (a full re-buffer under load), at 480 s switches video (a fresh start under
+load).
+
+| Run | Resumed after the skip | Next 2 min | Resumed after the switch | Next 2 min |
+|---|---:|---|---:|---|
+| A1 (no priority) | 25 s | 720p, 0 s stalled | 22 s | 720p, 30 s stalled |
+| B1 (priority) | 10 s | 720p, 10 s stalled | 14 s | 720p, 5 s stalled |
+| B2 (priority) | 36 s | 720p, 5 s stalled | 117 s (stall + reload) | 15 s stalled |
+| A2 (no priority) | 10 s | 720p, 0 s stalled | 16 s | 720p, 5 s stalled |
+
+Marking counters: 90.4 MB (B1), 115.7 MB (B2), all video; the tag carried across the skip and the
+switch (one QUIC connection), and in B1 a reload's old connection was released (idle) and the new one
+tagged. YouTube's startup error and a reload hit A1 and B1 before the load began.
+
+- **No consistent difference:** the fastest and slowest recoveries are split between A and B; the worst
+  (B2's switch) had priority and was a player error plus reload.
+- **Why: YouTube over QUIC re-buffers at 2–6 Mbit/s even without priority**, far above its ~1.2 Mbit/s
+  fair share. When it needs data it grabs bandwidth aggressively and wins bursts against 16 TCP
+  downloads on its own.
+- **Round 1 revisited:** its dramatic difference (A1's video stopping entirely) most likely owed more to
+  YouTube's startup errors than to priority.
+
+**Across 6 pairs with YouTube over QUIC:** priority was applied correctly and only to video, but gave no
+consistent, measurable benefit, in steady playback or when re-buffering: QUIC competes well enough on
+its own. A TCP video (Twitch) competes with the TCP downloads on equal terms and is the remaining test
+(`SERVICE=twitch` in `run_qos_benefit.sh`).
+
 ## Open questions (for the professor)
 
 - **False positives on bulk downloads:** (a) accept and state as a limitation, (b) add a heuristic such
@@ -506,11 +536,11 @@ targets exactly that (`BEHAVIOR` in `run_qos_benefit.sh`: skip ahead and switch 
   it is tuned on run 3), or (c) future work: an "other/bulk" class (open-set classification).
 - **Reconnections:** let a new connection inherit priority faster (e.g., 1 confident window) when the
   device already has a tagged connection with the same label and transport.
-- **Where priority helps (2026-12-01):** with untaggable port-8080 load filling a 20 Mbit link, priority
-  made the difference only when the video had to re-buffer under load (startup errors and reloads: the
-  prioritized video recovered to 720p, unprioritized ones stopped or fell to 480p). In steady playback
-  with a full buffer (load from 120 s, 2 more pairs) there was no difference: ~1 Mbit/s of 720p fits the
-  fair share. Earlier: no benefit on a fast line with downloads, or at 2 Mbit with light traffic. A visible benefit needs a stream's fair share below its bitrate (e.g., YouTube 720p at ~1.3 Mbit/s
+- **Does priority help? (2026-12-01):** with untaggable port-8080 load filling a 20 Mbit link, 6 A/B pairs
+  with YouTube over QUIC (steady playback, re-buffering after skips and switches, startup) showed no
+  consistent benefit: QUIC re-buffers at 2–6 Mbit/s on its own, well above its fair share. The one dramatic
+  difference (round 1) coincided with YouTube startup errors. A TCP video (Twitch) is the remaining test.
+  Earlier: no benefit on a fast line with downloads, or at 2 Mbit with light traffic. A visible benefit needs a stream's fair share below its bitrate (e.g., YouTube 720p at ~1.3 Mbit/s
   against 32 downloads at `RATE=8Mbit`, ~0.5 Mbit/s per flow). But there, downloads are slow enough to
   pass the rate cap and get tagged too. Is "priority wasn't needed on a fast line, and can't separate
   video from downloads on a slow one" an acceptable conclusion?

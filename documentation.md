@@ -1030,10 +1030,11 @@ Full write-up: `live_runs/tests/scaling_and_stress_results.md`.
   needs ~1.5 cores and misses ~2 % of packets; at home-video rates, a few percent of one core.
 - **GRO** turns back on at every router reboot and silently breaks TCP labels; the eval script flags it.
 - **Bandwidth effect of priority (2026-12-01).** With 16 untaggable port-8080 downloads filling a 20 Mbit
-  link: when the video had to re-buffer under load (startup errors, reloads), priority let it recover to
-  720p while unprioritized runs stopped or fell to 480p. In steady playback with a full buffer (load from
-  120 s), no difference: ~1 Mbit/s of 720p fits the fair share. So priority matters at startup, seeks and
-  switches under congestion. A video starved before it is tagged needs minutes to qualify (≥0.3 MB windows). Against light traffic on a 2 Mbit link (3 A/B pairs)
+  link, 6 A/B pairs with YouTube over QUIC (steady playback, skips and switches under load, startup): no
+  consistent benefit. QUIC re-buffers at 2–6 Mbit/s on its own, above its ~1.2 Mbit/s fair share; the one
+  dramatic difference coincided with YouTube startup errors. Priority itself was applied correctly
+  (only the video tagged; Video tier all video). A TCP video (Twitch) is the remaining test. A video
+  starved before it is tagged needs minutes to qualify (≥0.3 MB windows). Against light traffic on a 2 Mbit link (3 A/B pairs)
   the link never filled, so priority had nothing to decide; on fast lines the video was never short.
 - **False positives without video:** idle, light browsing and low-rate audio are never tagged; 16 bulk
   downloads alone gave 1 tag in 5 min with the cap (a download at a video-like ~16 Mbit/s).

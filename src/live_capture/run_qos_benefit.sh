@@ -32,6 +32,13 @@ RATE=${RATE:-20Mbit}
 COMPETING_AFTER=${COMPETING_AFTER:-60}   # seconds after playback starts; 120+ keeps YouTube's startup errors out of the loaded period
 ORDER=${ORDER:-"A B B A"}
 BEHAVIOR=${BEHAVIOR:-}   # viewer actions on the video, e.g. "300:seek:900,480:switch:<url>" (see --behavior)
+# The video: YouTube over QUIC by default. SERVICE=twitch VIDEO_URL=https://www.twitch.tv/<channel> runs a
+# TCP video instead, which competes with the TCP downloads on equal terms (YouTube's QUIC re-buffers at
+# 2-6 Mbit/s on its own, above its fair share, so priority showed no consistent effect for it).
+# TWITCH_QUALITY (e.g. 720p30) forces a rendition; unset, the player adapts.
+SERVICE=${SERVICE:-youtube}
+VIDEO_URL=${VIDEO_URL:-https://www.youtube.com/watch?v=0xhzwDXfLds}
+TWITCH_QUALITY=${TWITCH_QUALITY:-}
 
 gro=$(ssh $ROUTER 'ethtool -k eth1 | grep generic-receive; ethtool -k lan2 | grep generic-receive')
 echo "$gro"
@@ -51,11 +58,12 @@ URLS="$URLS,http://ospeed1.cruzio.com.prod.hosts.ooklaserver.net:8080/download?s
 {
 for side in $ORDER; do
   ssh $ROUTER "RATE=$RATE sh /root/csc5991/qos.sh up" > /dev/null   # also resets the marking counter
-  echo "===== $side ($([ $side = B ] && echo 'priority ENFORCED' || echo 'no priority')), $RATE, 16 port-8080 downloads from ${COMPETING_AFTER}s${BEHAVIOR:+, viewer: $BEHAVIOR} ($(date +%H:%M)) ====="
+  echo "===== $side ($([ $side = B ] && echo 'priority ENFORCED' || echo 'no priority')), $RATE, $SERVICE ${VIDEO_URL##*/}${TWITCH_QUALITY:+ $TWITCH_QUALITY}, 16 port-8080 downloads from ${COMPETING_AFTER}s${BEHAVIOR:+, viewer: $BEHAVIOR} ($(date +%H:%M)) ====="
   extra=()
   [ $side = B ] && extra+=(--enforce)
   [ -n "$BEHAVIOR" ] && extra+=(--behavior "$BEHAVIOR")
-  python src/live_capture/stream_and_check.py --service youtube --url 'https://www.youtube.com/watch?v=0xhzwDXfLds' \
+  [ -n "$TWITCH_QUALITY" ] && extra+=(--twitch-quality "$TWITCH_QUALITY")
+  python src/live_capture/stream_and_check.py --service "$SERVICE" --url "$VIDEO_URL" \
     --minutes 12 --router $ROUTER --model model/final_shape_streaming.json \
     --competing-downloads 16 --competing-after $COMPETING_AFTER --competing-url "$URLS" "${extra[@]}"
   if [ $side = B ]; then
