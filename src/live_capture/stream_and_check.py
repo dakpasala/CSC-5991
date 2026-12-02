@@ -604,7 +604,7 @@ class Download(threading.Thread):
     def __init__(self, url, stop):
         super().__init__(daemon=True)
         self.url, self.stop = url, stop
-        self.host = url.split("/")[2]
+        self.host = url.split("/")[2].split(":")[0]  # drop a :port (Ookla servers use 8080)
         self.proc, self.starts, self.bytes, self.codes = None, 0, 0, {}
 
     def run(self):
