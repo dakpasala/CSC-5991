@@ -584,7 +584,12 @@ the counting moved to buffers.
     benefit?** Round 1 (startup errors/reloads under load): prioritized recovered to 720p, unprioritized
     stopped or fell to 480p. Round 2 (`COMPETING_AFTER=120`, steady playback) and round 3 (`BEHAVIOR` skip
     + switch under load): no consistent difference; YouTube QUIC re-buffers at 2–6 Mbit/s without priority.
-    Across 6 pairs: no consistent benefit for QUIC video; round 1 likely startup-error luck. A video starved before tagging takes
+    Across 6 pairs: no consistent benefit for QUIC video; round 1 likely startup-error luck.
+    Round 4, Twitch (TCP, tfue, auto quality, 2026-12-02): at 1080p (~8 Mbit/s) priority kept 1080p vs.
+    480p without (downloads 17.4 → 12.8 Mbit/s): the clearest effect measured, 1 clean pair; at 720p
+    (~3.9 Mbit/s) both held. Confirmed with `TWITCH_QUALITY=chunked`: tagged before the load, 1080p 100 %
+    (2/2); unprioritized 67–78 % (once 480p); a reconnect at load start left the new connection untagged
+    until 180 s and the player stuck at 720p. A video starved before tagging takes
     minutes to qualify (≥0.3 MB windows). Env vars `COMPETING_AFTER`, `ORDER`, `BEHAVIOR` (passed as
     `--behavior`), `SERVICE` / `VIDEO_URL` / `TWITCH_QUALITY` (a Twitch run); `Download.host` drops `:port`.
   - `--twitch-quality Q` (160p30 … chunked) sets the Twitch player's remembered quality (localStorage

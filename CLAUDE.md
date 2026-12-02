@@ -264,8 +264,9 @@ Trains plain single XGBoost models in minutes. The test sessions are the same as
     3-stream soak (exactly the 3 streams tagged, no false tags).
   - Bandwidth effect: 3 A/B pairs (YouTube + light traffic, 2 Mbit) showed no consistent benefit (the link
     never filled). With untaggable port-8080 downloads filling 20 Mbit (`run_qos_benefit.sh`), 6 pairs with
-    YouTube over QUIC showed no consistent benefit (QUIC re-buffers at 2–6 Mbit/s on its own); a TCP video
-    (Twitch) is the remaining test.
+    YouTube over QUIC showed no consistent benefit (QUIC re-buffers at 2–6 Mbit/s on its own); Twitch at
+    1080p (TCP, ~8 Mbit/s) tagged before the load kept 1080p 100 % with priority vs. 25–78 % without
+    (4 pairs); a reconnect under load leaves the new connection unprotected ~50 s.
   - Under heavy load, downloads took 97 % of the Video tier's bytes; a 25 Mbit/s cap
     (`-priority-max-mbps`, default) blocks them on fast lines only. No measured video-quality benefit
     yet (the video was never short of bandwidth). CPU exceeds one core at full line rate. Next QoS steps

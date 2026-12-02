@@ -528,6 +528,62 @@ consistent, measurable benefit, in steady playback or when re-buffering: QUIC co
 its own. A TCP video (Twitch) competes with the TCP downloads on equal terms and is the remaining test
 (`SERVICE=twitch` in `run_qos_benefit.sh`).
 
+### Round 4: a TCP video — Twitch (2026-12-02, `d56dc38`)
+
+`SERVICE=twitch VIDEO_URL=https://www.twitch.tv/tfue COMPETING_AFTER=120 ORDER="A B B A"`, quality on
+auto. Same 20 Mbit link and 16 port-8080 downloads. The stream's own label read `youtube_tcp` (the
+shaping effect on Twitch's features) but it was tagged as streaming in every run, and nothing else was.
+
+**Pair 1, Twitch at 1080p (~7–8 Mbit/s before the load):**
+
+| | A1 (no priority) | B1 (priority) |
+|---|---|---|
+| Stream tagged | 80 s | 120 s, just before the load |
+| Stream while loaded | fell to ~1.7 Mbit/s | **held ~7.5–8.5 Mbit/s** |
+| Resolution while loaded | 1080p → 720p → 160p → **480p** | **1080p throughout** |
+| Downloads | 17.4 Mbit/s | 12.8 Mbit/s |
+| Video-tier counter | – | 569 MB, all the stream |
+
+**The clearest priority effect measured:** without priority the stream was squeezed to 480p; with it,
+1080p held and the downloads gave way.
+
+**Pair 2:** both runs dropped from 1080p to 720p at ~80 s, *before* the load, at the same moment (the
+broadcast's output changed, not the network). At 720p (~3.9 Mbit/s) the stream held 720p with 0 s
+stalled in both, with or without priority (Video-tier counter 276 MB in B2).
+
+- **Priority helps a TCP video whose bitrate is well above what it can win in the full queue.** At
+  ~8 Mbit/s the difference was 1080p vs. 480p; at ~3.9 Mbit/s the stream got enough without it (a stream
+  fetching segments in bursts wins more than an equal 1/17 share in this single queue).
+- `live-router`: tagging correct in all four runs, 0 merged packets.
+
+**Confirmation, quality forced to source** (`TWITCH_QUALITY=chunked`, `ORDER="B A A B"`, `e2e1bab`). The
+forced setting only sets the player's starting rendition; it still stepped down under pressure, so the
+share of time at 1080p is the measure.
+
+| Run | Stream tagged | Stream while loaded | Time at 1080p while loaded |
+|---|---|---:|---:|
+| Round 4 B1 (priority) | 120 s | ~8 Mbit/s | **100 %** |
+| Confirm B1 (priority) | 50 s | 7.0 Mbit/s | **100 %**, 0 s stalled |
+| Confirm A1 (no priority) | – | 6.7 Mbit/s | 78 % (dips to 720p) |
+| Confirm A2 (no priority) | – | 6.3 Mbit/s | 67 % (dips to 720p/480p/360p) |
+| Round 4 A1 (no priority) | – | 1.7 Mbit/s | ~25 % (fell to 480p and stayed) |
+| Confirm B2 (priority) | **180 s** (new connection at ~130 s) | 4.0 Mbit/s | 15 % (stuck at 720p) |
+
+Video-tier counters: 603 MB (Confirm B1), 264 MB (Confirm B2), matching the stream's traffic.
+
+- **Tagged before the link fills, priority held 1080p:** 2 of 2 runs at 100 %, with the downloads giving
+  way.
+- **Without priority the stream always lost some quality,** from brief dips (78 %, 67 % at 1080p) to a
+  collapse to 480p. Twitch over TCP wins a fair amount on its own (6.3–6.7 Mbit/s in two runs), but not
+  reliably.
+- **A reconnect under load defeats it (Confirm B2):** Twitch opened a new connection just as the
+  downloads started; the new connection needed 5 qualifying windows (until 180 s) to be tagged, the
+  player dropped to 720p in that gap, and it stayed at 720p after priority took effect. The qualifying
+  period leaves a new connection unprotected for ~50 s, and the player's downgrade outlasts it.
+
+**Overall (4 Twitch pairs):** priority clearly helps a high-bitrate TCP stream keep its quality on a full
+link, as long as its connection is tagged before the congestion starts.
+
 ## Open questions (for the professor)
 
 - **False positives on bulk downloads:** (a) accept and state as a limitation, (b) add a heuristic such
@@ -536,11 +592,12 @@ its own. A TCP video (Twitch) competes with the TCP downloads on equal terms and
   it is tuned on run 3), or (c) future work: an "other/bulk" class (open-set classification).
 - **Reconnections:** let a new connection inherit priority faster (e.g., 1 confident window) when the
   device already has a tagged connection with the same label and transport.
-- **Does priority help? (2026-12-01):** with untaggable port-8080 load filling a 20 Mbit link, 6 A/B pairs
-  with YouTube over QUIC (steady playback, re-buffering after skips and switches, startup) showed no
-  consistent benefit: QUIC re-buffers at 2–6 Mbit/s on its own, well above its fair share. The one dramatic
-  difference (round 1) coincided with YouTube startup errors. A TCP video (Twitch) is the remaining test.
-  Earlier: no benefit on a fast line with downloads, or at 2 Mbit with light traffic. A visible benefit needs a stream's fair share below its bitrate (e.g., YouTube 720p at ~1.3 Mbit/s
+- **Does priority help? (2026-12-01/02):** with untaggable port-8080 load filling a 20 Mbit link: for
+  **Twitch at 1080p (~8 Mbit/s, TCP), yes**: tagged before the load, it kept 1080p 100 % of the time
+  (2 of 2 runs); unprioritized it lost quality in every run (67–78 % at 1080p, once down to 480p). A
+  reconnect under load left it untagged ~50 s and the player stayed at 720p. At ~3.9 Mbit/s (Twitch 720p) and for
+  YouTube over QUIC (~1 Mbit/s, 6 pairs) there was no consistent benefit: those streams got what they
+  needed without it. Earlier: none on a fast line with downloads, or at 2 Mbit with light traffic. A visible benefit needs a stream's fair share below its bitrate (e.g., YouTube 720p at ~1.3 Mbit/s
   against 32 downloads at `RATE=8Mbit`, ~0.5 Mbit/s per flow). But there, downloads are slow enough to
   pass the rate cap and get tagged too. Is "priority wasn't needed on a fast line, and can't separate
   video from downloads on a slow one" an acceptable conclusion?

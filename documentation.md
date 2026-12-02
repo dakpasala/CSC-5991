@@ -1033,7 +1033,12 @@ Full write-up: `live_runs/tests/scaling_and_stress_results.md`.
   link, 6 A/B pairs with YouTube over QUIC (steady playback, skips and switches under load, startup): no
   consistent benefit. QUIC re-buffers at 2–6 Mbit/s on its own, above its ~1.2 Mbit/s fair share; the one
   dramatic difference coincided with YouTube startup errors. Priority itself was applied correctly
-  (only the video tagged; Video tier all video). A TCP video (Twitch) is the remaining test. A video
+  (only the video tagged; Video tier all video).
+- **Twitch (TCP) on the same full link (2026-12-02):** at 1080p (~8 Mbit/s), **priority kept 1080p while
+  without it the stream fell to 480p** (the downloads gave way, 17.4 → 12.8 Mbit/s); the clearest priority
+  effect measured. Confirmed with the quality forced to source: tagged before the load, 1080p 100 % of the
+  time (2/2); unprioritized 67–78 % at 1080p (once collapsing to 480p). At 720p (~3.9 Mbit/s) both held.
+  A reconnect under load leaves the new connection untagged ~50 s, and the player's downgrade outlasts it. A video
   starved before it is tagged needs minutes to qualify (≥0.3 MB windows). Against light traffic on a 2 Mbit link (3 A/B pairs)
   the link never filled, so priority had nothing to decide; on fast lines the video was never short.
 - **False positives without video:** idle, light browsing and low-rate audio are never tagged; 16 bulk
