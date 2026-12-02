@@ -1,0 +1,64 @@
+[window   0 |     0-   10s] netflix       0.65 ✗ |   3641 pkts, udp 0.01 | video 0:01, NOT playing, 1280x720
+      connections in window 0: tcp/443 4.3MB twitch 0.71
+[window   1 |    10-   20s] twitch        0.98 ✓ |   3508 pkts, udp 0.00 | host rx 4.4 MB | video 0:11, playing, 1280x720 | running 1/1 playing windows correct
+      connections in window 1: tcp/443 4.3MB twitch 0.92
+[window   2 |    20-   30s] twitch        0.89 ✓ |   3585 pkts, udp 0.00 | host rx 4.4 MB | video 0:22, playing, 1280x720 | running 2/2 playing windows correct
+      connections in window 2: tcp/443 4.3MB twitch 0.98
+[window   3 |    30-   40s] twitch        1.00 ✓ |   3449 pkts, udp 0.00 | host rx 4.4 MB | video 0:32, playing, 1280x720 | running 3/3 playing windows correct
+      connections in window 3: tcp/443 4.3MB twitch 0.95
+[window   4 |    40-   50s] twitch        0.91 ✓ |   3831 pkts, udp 0.01 | host rx 4.4 MB | video 0:42, playing, 1280x720 | running 4/4 playing windows correct
+      connections in window 4: tcp/443 4.5MB twitch 0.92
+[window   5 |    50-   60s] twitch        0.97 ✓ |   3553 pkts, udp 0.02 | host rx 4.5 MB | video 0:52, playing, 1280x720 | running 5/5 playing windows correct
+      connections in window 5: tcp/443 4.2MB twitch 0.95
+[window   6 |    60-   70s] twitch        0.99 ✓ |   3760 pkts, udp 0.00 | host rx 4.4 MB | video 1:02, playing, 1280x720 | running 6/6 playing windows correct
+      connections in window 6: tcp/443 4.4MB twitch 0.93 | tcp/443 0.2MB youtube_tcp 1.00
+[window   7 |    70-   80s] twitch        1.00 ✓ |   3414 pkts, udp 0.00 | host rx 4.7 MB | video 1:12, playing, 1280x720 | running 7/7 playing windows correct
+    ▶ PRIORITY ON  [twitch] tcp flow 8dc96ced (server port 443), 4.2 MB in window 7, confidence 0.96
+      connections in window 7: tcp/443 4.2MB twitch 0.96
+      connections in window 8: tcp/443 4.4MB twitch 0.91
+[window   8 |    80-   90s] twitch        0.99 ✓ |   3670 pkts, udp 0.00 | host rx 4.3 MB | video 1:22, playing, 1280x720 | running 8/8 playing windows correct
+[window   9 |    90-  100s] twitch        0.98 ✓ |   3445 pkts, udp 0.00 | host rx 4.5 MB | video 1:32, playing, 1280x720 | running 9/9 playing windows correct
+      connections in window 9: tcp/443 4.2MB twitch 0.98
+[window  10 |   100-  110s] twitch        1.00 ✓ |   3504 pkts, udp 0.00 | host rx 4.3 MB | video 1:42, playing, 1280x720 | running 10/10 playing windows correct
+      connections in window 10: tcp/443 4.3MB twitch 0.98
+[window  11 |   110-  120s] twitch        0.95 ✓ |   3569 pkts, udp 0.01 | host rx 4.4 MB | video 1:53, playing, 1280x720 | running 11/11 playing windows correct
+      connections in window 11: tcp/443 4.3MB twitch 0.96
+[window  12 |   120-  130s] twitch        0.94 ✓ |   3643 pkts, udp 0.01 | host rx 4.4 MB | video 2:03, playing, 1280x720 | running 12/12 playing windows correct
+      connections in window 12: tcp/443 4.4MB twitch 0.95
+[window  13 |   130-  140s] twitch        0.98 ✓ |   3618 pkts, udp 0.00 | host rx 4.4 MB | video 2:13, playing, 1280x720 | running 13/13 playing windows correct
+      connections in window 13: tcp/443 4.3MB twitch 0.94
+[window  14 |   140-  150s] twitch        0.99 ✓ |   3440 pkts, udp 0.00 | host rx 4.5 MB | video 2:23, playing, 1280x720 | running 14/14 playing windows correct
+      connections in window 14: tcp/443 4.2MB twitch 0.94
+[window  15 |   150-  160s] twitch        1.00 ✓ |   3475 pkts, udp 0.00 | host rx 4.3 MB | video 2:33, playing, 1280x720 | running 15/15 playing windows correct
+      connections in window 15: tcp/443 4.3MB twitch 0.97
+[window  16 |   160-  170s] twitch        1.00 ✓ |   3550 pkts, udp 0.00 | host rx 4.4 MB | video 2:43, playing, 1280x720 | running 16/16 playing windows correct
+      connections in window 16: tcp/443 4.4MB twitch 0.92
+[window  17 |   170-  180s] twitch        0.99 ✓ |   3688 pkts, udp 0.01 | host rx 4.5 MB | video 2:53, playing, 1280x720 | running 17/17 playing windows correct
+      connections in window 17: tcp/443 4.3MB twitch 0.95
+[window  18 |   180-  190s] netflix       0.85 ✗ |  15421 pkts, udp 0.31 | host rx 4.4 MB | video 3:03, playing, 1280x720 | running 17/18 playing windows correct
+      connections in window 18: tcp/443 6.5MB youtube_tcp 0.97 | udp/443 6.1MB youtube_quic 0.77 | tcp/443 4.3MB twitch 0.94 | tcp/443 1.0MB youtube_tcp 1.00 | tcp/443 0.4MB netflix 0.98 | udp/443 0.1MB youtube_quic 1.00
+[window  19 |   190-  200s] twitch        0.93 ✓ |   3696 pkts, udp 0.03 | host rx 18.5 MB | video 3:13, playing, 1280x720 | running 18/19 playing windows correct
+      connections in window 19: tcp/443 4.3MB twitch 0.97 | udp/443 0.0MB youtube_quic 1.00
+[window  20 |   200-  210s] youtube_quic  0.93 ✗ |  13300 pkts, udp 0.70 | host rx 4.4 MB | video 3:24, playing, 1280x720 | running 18/20 playing windows correct
+      connections in window 20: udp/443 12.5MB youtube_quic 0.71 | tcp/443 4.4MB twitch 0.96 | tcp/443 0.2MB netflix 0.99 | udp/443 0.1MB youtube_quic 1.00
+[window  21 |   210-  220s] twitch        0.97 ✓ |   3708 pkts, udp 0.03 | host rx 17.1 MB | video 3:34, playing, 1280x720 | running 19/21 playing windows correct
+      connections in window 21: tcp/443 4.3MB twitch 0.95 | udp/443 0.0MB youtube_quic 1.00
+[window  22 |   220-  230s] youtube_quic  0.54 ✗ |  11427 pkts, udp 0.65 | host rx 4.4 MB | video 3:44, playing, 1280x720 | running 19/22 playing windows correct
+      connections in window 22: udp/443 9.9MB netflix 0.72 | tcp/443 4.3MB twitch 0.95 | tcp/443 0.2MB netflix 0.99 | udp/443 0.1MB youtube_quic 0.98
+[window  23 |   230-  240s] twitch        0.97 ✓ |   3788 pkts, udp 0.05 | host rx 14.5 MB | video 3:54, playing, 1280x720 | running 20/23 playing windows correct
+      connections in window 23: tcp/443 4.3MB twitch 0.95 | udp/443 0.1MB youtube_quic 0.98
+[window  24 |   240-  250s] twitch        0.99 ✓ |   3639 pkts, udp 0.01 | host rx 4.5 MB | video 4:04, playing, 1280x720 | running 21/24 playing windows correct
+      connections in window 24: tcp/443 4.3MB twitch 0.95
+[window  25 |   250-  260s] twitch        1.00 ✓ |   3556 pkts, udp 0.00 | host rx 4.4 MB | video 4:14, playing, 1280x720 | running 22/25 playing windows correct
+      connections in window 25: tcp/443 4.4MB twitch 0.93
+[window  26 |   260-  270s] twitch        0.99 ✓ |   3574 pkts, udp 0.01 | host rx 2.4 MB | video 4:19, playing, 1280x720 | running 23/26 playing windows correct
+      connections in window 26: tcp/443 4.2MB twitch 0.95
+[window  27 |   270-  280s] twitch        0.99 ✓ |   3511 pkts, udp 0.00 | host rx 4.3 MB | video 4:29, playing, 1280x720 | running 24/27 playing windows correct
+      connections in window 27: tcp/443 4.3MB twitch 0.97
+[window  28 |   280-  290s] twitch        0.99 ✓ |   3529 pkts, udp 0.00 | host rx 4.4 MB | video 4:39, playing, 1280x720 | running 25/28 playing windows correct
+      connections in window 28: tcp/443 4.3MB twitch 0.96
+[window  29 |   290-  300s] twitch        0.99 ✓ |   3628 pkts, udp 0.01 | host rx 4.4 MB | video 4:49, playing, 1280x720 | running 26/29 playing windows correct
+[window  30 |   300-  310s] twitch        0.86 ✓ |    999 pkts, udp 0.02 | host rx 4.5 MB | video 5:00, playing, 1280x720 | running 27/30 playing windows correct
+    ■ PRIORITY OFF [twitch] tcp flow 8dc96ced (server port 443): connection closed
+      connections in window 29: tcp/443 4.4MB twitch 0.96
+      connections in window 30: tcp/443 1.1MB youtube_tcp 1.00
