@@ -440,6 +440,40 @@ of priority.
    priority to matter. Priority matters under sustained contention, i.e. bulk transfers, which is where
    the classifier confuses downloads with video.
 
+## 2026-12-01: a full link with load that can't be tagged — the first measured benefit
+
+`src/live_capture/run_qos_benefit.sh`. Earlier benefit tests were spoiled because the competing
+downloads got tagged too (squeezed to video-like rates, they read as `youtube_tcp`) and because shaping
+distorted Twitch's label. This design avoids both:
+- **the video is YouTube over QUIC**, whose label holds under shaping;
+- **the load is 16 bulk downloads from Ookla speed-test servers on port 8080**, which `live-router` never
+  tags (it only considers 443/80), so the Video tier holds only the video;
+- **the link is shaped to 20 Mbit:** 17 flows leave ~1.2 Mbit/s each, below what YouTube wants at 720p.
+
+Four 12-minute runs, A B B A (A = dry run, B = `--enforce`), downloads from ~70 s, GRO off, tagging rule
+"5 of 8 at ≥0.93, ≥0.3 MB". Raw files at `ec4e888`.
+
+| Run | Video tagged | Downloads | Video while loaded | What the viewer got |
+|---|---:|---:|---:|---|
+| A1 (no priority) | 220 s | ~20 Mbit/s | 0.37 Mbit/s | startup errors, 3 reloads, then **no video at all for the last ~7 minutes** |
+| B1 (priority) | 330 s | ~20 Mbit/s | 1.15 Mbit/s | the same startup errors and reloads; **once tagged, 720p for the rest of the run**, buffer up to ~115 s |
+| **B2 (priority)** | **50 s** (before the load) | ~20 Mbit/s | 1.06 Mbit/s | **720p throughout, 0 s stalled, buffer ~112 s** |
+| A2 (no priority) | 410 s | ~20 Mbit/s | 0.85 Mbit/s | startup errors and reloads, then **480p**, buffer filling only late |
+
+- **Priority made a visible difference.** The cleanest case is B2, tagged before the downloads began: it
+  played as if they weren't there, while both unprioritized runs failed (stopped entirely, or 480p).
+- **The design held:** only YouTube's QUIC connection was tagged, in all four runs; no download could be.
+  The Video tier carried 61.7 MB (B1) and 96.1 MB (B2), all video.
+- **A starved video struggles to earn priority.** A1, B1 and A2 hit YouTube's usual startup error (~50 s,
+  before the load), and the reloads opened new connections under load. A new connection needs 5 windows
+  of ≥0.3 MB at ≥0.93 before it is tagged, but a video squeezed to ~1 Mbit/s carries little per window,
+  so qualifying took minutes (B1: 330 s). Priority helps most when it is granted before congestion: a
+  limitation of the minimum-volume rule.
+- **Caveats:** two pairs; the startup errors confound A1, B1 and A2. The direction is consistent and the
+  difference is large (720p and smooth vs. stopped or 480p), but it needs more pairs, with the load
+  starting after the video's startup.
+- `live-router`: ~12 % CPU, 0 drops, 0 merged packets.
+
 ## Open questions (for the professor)
 
 - **False positives on bulk downloads:** (a) accept and state as a limitation, (b) add a heuristic such
@@ -448,8 +482,9 @@ of priority.
   it is tuned on run 3), or (c) future work: an "other/bulk" class (open-set classification).
 - **Reconnections:** let a new connection inherit priority faster (e.g., 1 confident window) when the
   device already has a tagged connection with the same label and transport.
-- **No measured benefit yet, in any setup** (fast line with downloads; 2 Mbit with light traffic, 3
-  pairs). A visible benefit needs a stream's fair share below its bitrate (e.g., YouTube 720p at ~1.3 Mbit/s
+- **First measured benefit (2026-12-01):** with untaggable port-8080 load filling a 20 Mbit link, the
+  prioritized video kept 720p while the unprioritized ones stopped or fell to 480p (2 pairs; needs
+  more). Earlier: no benefit on a fast line with downloads, or at 2 Mbit with light traffic (3 pairs). A visible benefit needs a stream's fair share below its bitrate (e.g., YouTube 720p at ~1.3 Mbit/s
   against 32 downloads at `RATE=8Mbit`, ~0.5 Mbit/s per flow). But there, downloads are slow enough to
   pass the rate cap and get tagged too. Is "priority wasn't needed on a fast line, and can't separate
   video from downloads on a slow one" an acceptable conclusion?

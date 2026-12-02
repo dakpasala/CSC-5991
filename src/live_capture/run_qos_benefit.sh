@@ -12,9 +12,10 @@
 #   - the link is shaped to 20 Mbit: 17 flows leave ~1.2 Mbit/s each, below
 #     the ~2.5 Mbit/s YouTube wants at 720p, so without priority it must give
 #     ground, and with priority its packets go first.
-# Two A/B pairs (A = no priority, B = --enforce); the second runs B first so
-# drift over the session doesn't always favor one side. 12 minutes per run,
-# downloads from 60 s (after the video is tagged at ~50 s).
+# Two A/B pairs by default (A = no priority, B = --enforce); the second runs B
+# first so drift over the session doesn't always favor one side. 12 minutes
+# per run, downloads from COMPETING_AFTER seconds (default 60; the video is
+# tagged at ~50 s). Override: COMPETING_AFTER=120 ORDER="B A A B" bash ...
 #
 # Run on the Linux box from the repo root, inside tmux:
 #   bash src/live_capture/run_qos_benefit.sh
@@ -26,6 +27,8 @@ source .venv/bin/activate
 export PYTHONUNBUFFERED=1
 ROUTER=root@192.168.1.1
 RATE=${RATE:-20Mbit}
+COMPETING_AFTER=${COMPETING_AFTER:-60}   # seconds after playback starts; 120+ keeps YouTube's startup errors out of the loaded period
+ORDER=${ORDER:-"A B B A"}
 
 gro=$(ssh $ROUTER 'ethtool -k eth1 | grep generic-receive; ethtool -k lan2 | grep generic-receive')
 echo "$gro"
@@ -43,14 +46,14 @@ URLS="$URLS,http://speedtest.sjc.sonic.net:8080/download?size=25000000"
 URLS="$URLS,http://ospeed1.cruzio.com.prod.hosts.ooklaserver.net:8080/download?size=25000000"
 
 {
-for side in A B B A; do
+for side in $ORDER; do
   ssh $ROUTER "RATE=$RATE sh /root/csc5991/qos.sh up" > /dev/null   # also resets the marking counter
-  echo "===== $side ($([ $side = B ] && echo 'priority ENFORCED' || echo 'no priority')), $RATE, 16 port-8080 downloads ($(date +%H:%M)) ====="
+  echo "===== $side ($([ $side = B ] && echo 'priority ENFORCED' || echo 'no priority')), $RATE, 16 port-8080 downloads from ${COMPETING_AFTER}s ($(date +%H:%M)) ====="
   extra=""
   [ $side = B ] && extra="--enforce"
   python src/live_capture/stream_and_check.py --service youtube --url 'https://www.youtube.com/watch?v=0xhzwDXfLds' \
     --minutes 12 --router $ROUTER --model model/final_shape_streaming.json \
-    --competing-downloads 16 --competing-after 60 --competing-url "$URLS" $extra
+    --competing-downloads 16 --competing-after $COMPETING_AFTER --competing-url "$URLS" $extra
   if [ $side = B ]; then
     echo "$(date +%H:%M) $(ssh $ROUTER 'nft list chain inet csc5991 forward_mark' | grep -o 'counter.*')" \
       | tee -a live_runs/qos_benefit_counters.txt

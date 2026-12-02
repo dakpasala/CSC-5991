@@ -262,8 +262,9 @@ Trains plain single XGBoost models in minutes. The test sessions are the same as
     (`src/scripts/replay_tagging_rules.py`) chose "5 of last 8 @0.93, ≥0.3 MB/window", deployed and
     validated on fresh sweeps (6/6 streams, 1 other tag vs 10 for the old rule) and live in a 60-min
     3-stream soak (exactly the 3 streams tagged, no false tags).
-  - Bandwidth effect: 3 A/B pairs (YouTube + light traffic, 2 Mbit) showed no consistent benefit; the
-    link never filled (~1.8 of 2 Mbit). The mechanism was right every time (0 false tags).
+  - Bandwidth effect: 3 A/B pairs (YouTube + light traffic, 2 Mbit) showed no consistent benefit (the link
+    never filled). **First measured benefit** (`run_qos_benefit.sh`, untaggable port-8080 downloads filling
+    20 Mbit): prioritized YouTube kept 720p, unprioritized stopped or fell to 480p (2 pairs).
   - Under heavy load, downloads took 97 % of the Video tier's bytes; a 25 Mbit/s cap
     (`-priority-max-mbps`, default) blocks them on fast lines only. No measured video-quality benefit
     yet (the video was never short of bandwidth). CPU exceeds one core at full line rate. Next QoS steps

@@ -579,6 +579,11 @@ the counting moved to buffers.
     window tracker's unbounded flow map (108 → 8,934 flows/hour); live check: plateau at ~1,550 flows,
     RSS flat ~41–43 MB over 60 min. Same soak: Twitch at 720p (3.6 Mbit/s) was `youtube_tcp` in every
     window (at 1080p, `twitch`) — the TCP services are separated partly by bitrate.
+  - `src/live_capture/run_qos_benefit.sh` (2026-12-01): YouTube QUIC + 16 Ookla port-8080 downloads
+    (never taggable: only 443/80 are considered) on a 20 Mbit shaped link, A B B A. **First measured
+    benefit:** prioritized video kept 720p (B2 tagged before the load: 0 s stalled), unprioritized stopped
+    or fell to 480p; video 1.06–1.15 vs 0.37–0.85 Mbit/s. A video starved before tagging takes minutes to
+    qualify (≥0.3 MB windows). `COMPETING_AFTER` / `ORDER` env vars; `Download.host` drops `:port`.
   - `--twitch-quality Q` (160p30 … chunked) sets the Twitch player's remembered quality (localStorage
     `video-quality` on twitch.tv) before loading; `src/live_capture/run_twitch_quality.sh [channel]`
     sweeps 6 qualities. Result (nickeh30): own label `youtube_tcp` at ≤480p (≤1.4 Mbit/s), `twitch` at

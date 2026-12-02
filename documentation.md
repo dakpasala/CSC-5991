@@ -1029,7 +1029,10 @@ Full write-up: `live_runs/tests/scaling_and_stress_results.md`.
   correctly; a 60-min 3-stream household run too. At the line's ~670 Mbit/s (GRO off), `live-router`
   needs ~1.5 cores and misses ~2 % of packets; at home-video rates, a few percent of one core.
 - **GRO** turns back on at every router reboot and silently breaks TCP labels; the eval script flags it.
-- **Bandwidth effect of priority:** none measured. Against light traffic on a 2 Mbit link (3 A/B pairs)
+- **Bandwidth effect of priority: first measured benefit (2026-12-01).** With 16 untaggable port-8080
+  downloads filling a 20 Mbit link, YouTube (QUIC) with priority kept 720p (0 s stalled when tagged before
+  the load), while without priority it stopped entirely or fell to 480p (2 A/B pairs). A video starved
+  before it is tagged needs minutes to qualify (≥0.3 MB windows). Before that, none measured. Against light traffic on a 2 Mbit link (3 A/B pairs)
   the link never filled, so priority had nothing to decide; on fast lines the video was never short.
 - **False positives without video:** idle, light browsing and low-rate audio are never tagged; 16 bulk
   downloads alone gave 1 tag in 5 min with the cap (a download at a video-like ~16 Mbit/s).
