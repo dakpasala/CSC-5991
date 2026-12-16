@@ -1,7 +1,7 @@
 #!/bin/bash
 # Repeat the headline live-accuracy runs, so the thesis can report a mean and
 # spread instead of single runs. Each round plays, 10 minutes each:
-#   youtube_quic  the 113-minute YouTube video over QUIC
+#   youtube_quic  a YouTube video over QUIC (Sintel by default, YT_VIDEO to change)
 #   youtube_tcp   the same video with --disable-quic
 #   twitch        a live Twitch channel (quality on auto)
 # Rounds are interleaved (quic, tcp, twitch, quic, tcp, twitch, ...) so drift
@@ -23,7 +23,12 @@ ROUNDS=${ROUNDS:-4}
 SERVICES=${SERVICES:-"youtube_quic youtube_tcp twitch"}
 TWITCH_CHANNEL=${TWITCH_CHANNEL:-hasanabi}
 MINUTES=${MINUTES:-10}
-YT_URL=https://www.youtube.com/watch?v=0xhzwDXfLds
+# Sintel (14.8 min). Since mid-December 2026 YouTube stops many videos ~45 s in
+# for this headless, signed-out browser ("Something went wrong", even in a fresh
+# browser): the earlier 113-minute test video, Big Buck Bunny and others now do.
+# Sintel, Tears of Steel (R6MlUcmOul8) and Costa Rica 4K (LXb3EKWsInQ) still
+# played for 90+ s on 2026-12-16. Override with YT_VIDEO=<id>.
+YT_URL=https://www.youtube.com/watch?v=${YT_VIDEO:-eRsGyueVLvQ}
 
 gro=$(ssh $ROUTER 'ethtool -k eth1 | grep generic-receive; ethtool -k lan2 | grep generic-receive')
 echo "$gro"
