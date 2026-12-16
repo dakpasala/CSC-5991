@@ -92,7 +92,11 @@ import time
 
 import pandas as pd
 
-EXPECTED = {"youtube": "youtube_quic", "twitch": "twitch", "idle": None}
+# "other": any video URL the model was never trained on (Vimeo, Dailymotion,
+# Kick, ...), for the open-world test: there is no right label, so accuracy is
+# not scored; what matters is which label each connection gets and whether it
+# is prioritized.
+EXPECTED = {"youtube": "youtube_quic", "twitch": "twitch", "idle": None, "other": None}
 REMOTE_DIR = "/root/csc5991"
 
 
@@ -893,7 +897,7 @@ def rebuild_summary(path, warmup_windows, min_packets):
 
     rows = []
     for pred in sorted(glob.glob("live_runs/eval_*.csv")):
-        m = re.fullmatch(r"live_runs/eval_((idle|youtube|twitch)(_tcp)?_\d{8}_\d{6})\.csv", pred)
+        m = re.fullmatch(r"live_runs/eval_((idle|youtube|twitch|other)(_tcp)?_\d{8}_\d{6})\.csv", pred)
         if not m:
             continue  # _stats/_timeline/_scored/_perf companions, and the summary itself
         tag, service, tcp = m.group(1), m.group(2), bool(m.group(3))
