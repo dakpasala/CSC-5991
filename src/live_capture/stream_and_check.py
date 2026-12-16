@@ -252,7 +252,7 @@ def set_twitch_quality(driver, quality):
     return False
 
 
-GATE_BUTTON_TEXTS = ("Accept all", "Reject all", "I agree", "Start Watching", "Accept", "Skip", "Skip Ad", "Skip Ads")
+GATE_BUTTON_TEXTS = ("Accept all", "Reject all", "I agree", "Start Watching", "Accept", "Proceed", "Skip", "Skip Ad", "Skip Ads")
 
 
 def click_through_gates(driver):
@@ -1194,7 +1194,27 @@ def main():
                         click_through_gates(driver)
                         if now - last_advance >= 30 and reloads < 3:
                             reloads += 1
-                            print(f"  reloading the page (reload {reloads}/3) ...")
+                            # YouTube's "Something went wrong" player error tends to
+                            # come back after a plain reload of the same session
+                            # (2026-12-15: up to 3 reloads in a row, 5-7 minutes
+                            # lost), so start over in a fresh browser, which gets a
+                            # new, empty profile. Other stalls just reload.
+                            try:
+                                errored = "Something went wrong" in driver.execute_script(
+                                    "return document.body ? document.body.innerText : ''")
+                            except Exception:
+                                errored = False
+                            if errored:
+                                print(f"  player error; restarting in a fresh browser ({reloads}/3) ...")
+                                try:
+                                    driver.quit()
+                                except Exception:
+                                    pass
+                                driver = open_browser(args.disable_quic, args.chromium, args.chromedriver)
+                                if args.twitch_quality:
+                                    set_twitch_quality(driver, args.twitch_quality)
+                            else:
+                                print(f"  reloading the page (reload {reloads}/3) ...")
                             driver.get(current_url)
                             try:
                                 wait_for_playback(driver, timeout_s=45)
