@@ -287,6 +287,11 @@ def main():
             base["model"] = mname
             rows.append(base)
             print(base, flush=True)
+            for conf in (0.93, 0.97, 0.99):  # tumbling with shorter rules, for the same amount of evidence
+                for need, of in ((1, 1), (2, 2), (2, 3), (3, 3), (3, 4), (4, 5), (4, 6), (5, 8)):
+                    row = rule_row(f"tumbling 10s, {need} of {of} @{conf}", split, tf, need, of, conf, truth)
+                    row["model"] = mname
+                    rows.append(row)
             for conf in (0.9, 0.93, 0.95, 0.97, 0.99):
                 for need, of in ((1, 1), (3, 3), (5, 5), (5, 8), (10, 10), (10, 15), (15, 15), (20, 20), (30, 30), (40, 50)):
                     row = rule_row(f"sliding 10s/1s, {need} of {of} @{conf}", split, part, need, of, conf, truth)
@@ -296,7 +301,7 @@ def main():
 
     res = pd.DataFrame(rows)
     v = res[(res.split == "val") & (res.model == "fitonly")]
-    vb = v[v.rule.str.startswith("tumbling")].iloc[0]
+    vb = v[v.rule.str.startswith("tumbling 10s, 5 of 8 @0.93 (")].iloc[0]
     ok = v[(v.wrong_label_frac <= vb.wrong_label_frac) & (v.tagged_frac >= vb.tagged_frac) & v.rule.str.startswith("sliding")]
     print("\nvalidation baseline:", vb.to_dict())
     if len(ok):
