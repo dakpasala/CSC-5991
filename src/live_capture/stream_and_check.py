@@ -85,6 +85,7 @@ import os
 import random
 import shlex
 import socket
+import statistics
 import subprocess
 import sys
 import threading
@@ -1035,6 +1036,7 @@ def main():
     play_started = router_started
     printer = None
     competitors, dl_stop, last_dl_status = [], threading.Event(), 0.0
+    dl_connected = []  # downloads actually connected, every 30 s (servers cap connections per client)
     light_stop, light_count = threading.Event(), [0]
     if args.router and args.live_every > 0:
         printer = LivePrinter(args.router, remote_predictions, expected, f"live_runs/eval_{tag}_live.log")
@@ -1135,6 +1137,7 @@ def main():
                 if competitors and now - last_dl_status >= 30:
                     last_dl_status = now
                     per = connected_downloads(competitors)
+                    dl_connected.append(sum(per.values()))
                     restarts = sum(d.starts - 1 for d in competitors)
                     print(f"  downloads: {sum(per.values())} of {len(competitors)} connected ("
                           + ", ".join(f"{h.split('.')[0]} {n}" for h, n in sorted(per.items())) + f"); {restarts} restarts so far")
@@ -1358,6 +1361,8 @@ def main():
         print(f"  {k}: {v}")
     summary = {**summary, **perf, **qoe, **conn, "enforce": args.enforce, "competing_downloads": args.competing_downloads,
                "download_rate": args.download_rate or "",
+               "downloads_connected_median": statistics.median(dl_connected) if dl_connected else "",
+               "downloads_connected_max": max(dl_connected) if dl_connected else "",
                "light_traffic": args.light_traffic, "streams": args.streams,
                "twitch_quality": args.twitch_quality or "", "window_seconds": args.window_seconds,
                "behavior": (DEFAULT_BEHAVIOR if args.behavior == "default" else args.behavior) or "",
