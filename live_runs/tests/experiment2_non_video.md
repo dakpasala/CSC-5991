@@ -90,3 +90,4 @@ never started its video in the headless browser, so all calls used jitsi.riot.im
 | No-model baseline (volume only) | 2.4× the false tags at the same floor, or misses low-bitrate video | `baselines_drift_algorithms.md` §1 |
 
 Raw run files (eval_*, logs) are in git commit `48c216c`.
+Call runs of 2026-12-17 13:41-13:53: git commit `a251c76`.
