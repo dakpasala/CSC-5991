@@ -122,20 +122,23 @@ def main():
         model, size, desc = fit()
         fit_s = time.time() - t0
         # one thread for timing (the router evaluates one window at a time)
-        for attr, val in (("n_jobs", 1), ("thread_count", 1)):
+        if name == "catboost":  # can't change params once fitted; takes the thread count per call
+            predict = lambda data: model.predict(data, thread_count=1)
+        else:
             target = model.steps[-1][1] if hasattr(model, "steps") else model
-            if hasattr(target, "set_params") and attr in target.get_params():
-                target.set_params(**{attr: val})
-        pred_val = model.predict(X["val"])
+            if "n_jobs" in target.get_params():
+                target.set_params(n_jobs=1)
+            predict = model.predict
+        pred_val = np.asarray(predict(X["val"])).ravel()
         t1 = time.time()
-        pred = np.asarray(model.predict(X["test"])).ravel()
+        pred = np.asarray(predict(X["test"])).ravel()
         batch_us = (time.time() - t1) / len(X["test"]) * 1e6
         sample = X["test"].iloc[:300]
         t2 = time.time()
         for i in range(len(sample)):
-            model.predict(sample.iloc[i:i + 1])
+            predict(sample.iloc[i:i + 1])
         single_us = (time.time() - t2) / len(sample) * 1e6
-        row = dict(model=name, settings=desc, val_accuracy=round(accuracy_score(y["val"], np.asarray(pred_val).ravel()), 4),
+        row = dict(model=name, settings=desc, val_accuracy=round(accuracy_score(y["val"], pred_val), 4),
                    test_accuracy=round(accuracy_score(y["test"], pred), 4), test_macro_f1=round(f1_score(y["test"], pred, average="macro"), 4),
                    model_mb=round(size / 1e6, 2), fit_seconds=round(fit_s), predict_us_per_row_batch=round(batch_us, 2),
                    predict_us_single_row=round(single_us, 1))
