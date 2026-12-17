@@ -178,7 +178,7 @@ class Model:
         self.classes = np.array(json.load(open(os.path.join(os.path.dirname(path), "classes.json"))))
 
     def predict(self, X):
-        p = self.booster.predict(xgb.DMatrix(X[self.features].to_numpy(np.float32), missing=np.nan))
+        p = self.booster.predict(xgb.DMatrix(X[self.features].to_numpy(np.float32), missing=np.nan, feature_names=self.features))
         return self.classes[p.argmax(1)], p.max(1)
 
 
