@@ -1032,7 +1032,19 @@ Full write-up: `live_runs/tests/repeats_and_open_world.md`.
 in 12 s, but bursty segment-based video (Vimeo) lost confidence below ~8 s and was never tagged at 2 s or 1 s.
 8–10 s is the practical floor. Sliding windows (10 s of traffic decided every second, rebuilt offline from the 1 s data by
 `src/scripts/sliding_windows.py`) don't beat plain 10 s windows: the delay comes from the streak rule. Replaying
-live runs, "3 of 4" would tag in 20 s instead of 40 s at ~50 % more false tags (mostly downloads).
+live runs, "3 of 4" would tag in 20 s instead of 40 s at ~70 % more false tags (mostly downloads); 5 of 8 stays.
+
+### Baseline, feature drift, algorithms (2026-12-16)
+
+`live_runs/tests/baselines_drift_algorithms.md`.
+- **No-ML baseline:** tagging by volume alone either tags 2.4× more non-video traffic (same 0.3 MB floor) or, tuned to
+  the model's false tags (0.8–10 Mbit/s), misses all low-bitrate video (81 % of streams vs. the model's 92 %).
+- **Drift** (`src/scripts/feature_drift.py`): every feature group moved since 2018–19, the deployed shape features too
+  (median KS D 0.40–0.47 vs. a 0.01 noise floor): upload/download packet ratio 0.5–0.6 → 0.16–0.28, max packet 1,514 →
+  1,466 B (TCP) and 1,392 → 1,292 B (QUIC), Twitch now continuous. The shape-feature model still holds up live; the
+  claim is robustness under drift, not absence of drift.
+- **Algorithms** (`src/compare_algorithms.py`): XGBoost 0.963, LightGBM 0.958 (5 MB), CatBoost 0.958, random forest
+  0.957, neural net 0.942, decision tree 0.939, logistic regression 0.724.
 
 ## Current status
 

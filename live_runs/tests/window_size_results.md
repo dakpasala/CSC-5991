@@ -86,23 +86,24 @@ Test sessions (3,894), confidence ≥ 0.93; time from session start; "wrong labe
   connections tagged as video.
 
 That cost comes from the live runs. `src/scripts/replay_tagging_rules.py` replays rules over every live run in git
-history (91 usable runs, 10.8 h, 97 sustained video streams, including the download, idle and light-traffic runs;
-GRO-affected runs and other window lengths excluded). Delay is from the connection's first window; all with
+history (91 usable runs, 10.8 h, 105 sustained video streams, including the download, idle and light-traffic
+runs; GRO-affected runs and other window lengths excluded; at a forced low Twitch quality the stream is the busiest
+TCP connection, so 160p/360p streams count as video). Delay is from the connection's first window; all with
 ≥0.3 MB per window and the 25 Mbit/s cap:
 
 | Rule | Streams tagged | Median / p90 delay | False tags (downloads + other) |
 |---|---:|---:|---:|
-| 5 of 8 @0.93 (deployed) | 92 % | 40 / 70 s | 36 (26 + 10) |
-| 4 of 6 @0.93 | 94 % | 30 / 60 s | 50 (32 + 18) |
-| 3 of 4 @0.93 | 96 % | 20 / 47 s | 56 (33 + 23) |
-| 3 in a row @0.93 | 94 % | 20 / 50 s | 54 (33 + 21) |
-| 3 in a row @0.97 | 85 % | 20 / 30 s | 41 (25 + 16) |
-| 2 in a row @0.93 | 99 % | 10 / 30 s | 76 (42 + 34) |
-| 2 in a row @0.99 | 87 % | 10 / 27 s | 46 (24 + 22) |
+| 5 of 8 @0.93 (deployed) | 92 % | 40 / 70 s | 28 (26 + 2) |
+| 4 of 6 @0.93 | 94 % | 30 / 60 s | 42 (32 + 10) |
+| 3 of 4 @0.93 | 96 % | 20 / 40 s | 48 (33 + 15) |
+| 3 in a row @0.93 | 94 % | 20 / 42 s | 46 (33 + 13) |
+| 3 in a row @0.97 | 86 % | 20 / 30 s | 33 (25 + 8) |
+| 2 in a row @0.93 | 99 % | 10 / 27 s | 68 (42 + 26) |
+| 2 in a row @0.99 | 88 % | 10 / 58 s | 38 (24 + 14) |
 
-- **Faster priority is a policy trade-off.** Halving the delay (40 → 20 s) costs ~50 % more false tags, almost all
-  bulk downloads the closed-world model reads as video; "2 in a row" doubles them. "3 of 4 @0.93" is the best
-  faster option here (20 s median, the most streams tagged, 56 vs. 36 false tags).
+- **Faster priority is a policy trade-off.** Halving the delay (40 → 20 s) costs ~70 % more false tags, mostly
+  bulk downloads the closed-world model reads as video; "2 in a row" more than doubles them. The deployed
+  5 of 8 stays (decided 2026-12-16): starting priority 20 s sooner rarely matters with a 30 s+ player buffer.
 - **For the thesis:** detection speed is bounded by how much evidence the rule needs to keep downloads out, not by
   window length or update rate; a model that recognizes downloads (an open-world "other" class) is what would allow
   a faster rule.

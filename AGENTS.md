@@ -606,7 +606,12 @@ the counting moved to buffers.
     with 2 s windows; Vimeo never tagged at ≤2 s (confidence collapses for bursty segment fetches). Sliding windows
     (`src/scripts/sliding_windows.py`, fit-only model `final_shape_streaming_fitonly.json`) lose to plain 10 s windows
     at equal delay (overlapping windows aren't independent evidence). Delay is set by the streak rule: replay
-    (`replay_tagging_rules.py`, now with shorter rules) gives 3 of 4 @0.93 = 20 s median, 56 false tags vs 36.
+    (`replay_tagging_rules.py`, now with shorter rules) gives 3 of 4 @0.93 = 20 s median, 48 false tags vs 28; 5 of 8 kept.
+  - Baseline/drift/algorithms (2026-12-16, `live_runs/tests/baselines_drift_algorithms.md`): replay has no-ML
+    volume rules (`use_model=False`; model 92 % streams / 28 false tags vs volume 96 % / 67 or 81 % / 29) and a fixed
+    ground truth (low-quality Twitch stream = busiest TCP connection). `src/scripts/feature_drift.py`: shape
+    features drifted too (KS D ~0.45); fingerprints recorded live only in 7 QUIC runs. `src/compare_algorithms.py`:
+    XGBoost best (0.963), LightGBM 0.958 at 5 MB, logistic regression 0.72.
   - `--twitch-quality Q` (160p30 … chunked) sets the Twitch player's remembered quality (localStorage
     `video-quality` on twitch.tv) before loading; `src/live_capture/run_twitch_quality.sh [channel]`
     sweeps 6 qualities. Result (nickeh30): own label `youtube_tcp` at ≤480p (≤1.4 Mbit/s), `twitch` at

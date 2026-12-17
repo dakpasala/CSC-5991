@@ -268,7 +268,10 @@ Trains plain single XGBoost models in minutes. The test sessions are the same as
   - Window size (`live_runs/tests/window_size_results.md`): 10/8/4/2/1 s give 0.964/0.955/0.927/0.837/0.703
     offline; live, short windows speed up priority only for steady streams (Twitch 1080p at 12 s with 2 s), while
     bursty segment video (Vimeo) is never tagged at ≤2 s. Sliding windows don't help; the delay comes from the
-    streak rule ("3 of 4" = 20 s instead of 40 s, ~50 % more false tags, mostly downloads).
+    streak rule ("3 of 4" = 20 s instead of 40 s, ~70 % more false tags, mostly downloads; 5 of 8 kept).
+  - Baseline/drift/algorithms (`live_runs/tests/baselines_drift_algorithms.md`): a volume-only rule tags 2.4×
+    more non-video or misses low-bitrate video; shape features drifted too (KS ~0.45), so the claim is that the
+    shape model is robust to drift; XGBoost 0.963 > LightGBM/CatBoost/RF ~0.958 > MLP/tree ~0.94 > logreg 0.72.
   - Bandwidth effect: 3 A/B pairs (YouTube + light traffic, 2 Mbit) showed no consistent benefit (the link
     never filled). With untaggable port-8080 downloads filling 20 Mbit (`run_qos_benefit.sh`), 6 pairs with
     YouTube over QUIC showed no consistent benefit (QUIC re-buffers at 2–6 Mbit/s on its own); Twitch at
