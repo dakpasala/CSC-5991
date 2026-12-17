@@ -43,8 +43,13 @@ def truth_for(tag, f):
                 t[k] = False                          # video is QUIC; every TCP connection is page/background/download
         return t, "youtube-quic"
     if service == "twitch" and tcp_streams == 1 and downloads == 0 and not second and not third:
+        # at a forced low quality (160p-480p, 0.3-1.5 Mbit/s) the stream carries < 1 MB per window:
+        # it is then the busiest long-lived TCP connection
+        low = str(g("twitch_quality", "") or "")[:3] in ("160", "360", "480")
+        tcp = agg[(agg.proto == "tcp") & (agg.n >= 5)]
+        busiest = tcp.total.idxmax() if low and len(tcp) else None
         for k, a in agg.iterrows():
-            if a.proto == "tcp" and a.med >= 1e6 and a.n >= 5:
+            if a.proto == "tcp" and a.n >= 5 and (a.med >= 1e6 or k == busiest):
                 t[k] = True                           # the stream's connection(s)
             elif a.total < 2e6 or a.med < 1e6:
                 t[k] = False                          # page side connections (chat, emotes), tiny UDP
@@ -56,18 +61,26 @@ def could_be(proto, port, label):
         return False
     return proto == ("udp" if label == "youtube_quic" else "tcp")
 
-def simulate(f, need=5, of=5, conf=0.93, cap_bytes=25e6 / 8 * 10, min_bytes=0, min_packets=100):
+def simulate(f, need=5, of=5, conf=0.93, cap_bytes=25e6 / 8 * 10, min_bytes=0, min_packets=100, use_model=True):
     """Replay live-router's per-connection rule; returns {flow_id: tag window index}.
     need-of-`of`: `need` confident same-label windows among the connection's last `of` scored windows
-    (of == need is the live rule: in a row; quiet windows don't count or reset)."""
+    (of == need is the live rule: in a row; quiet windows don't count or reset).
+    use_model=False is the no-ML baseline: a window counts if the connection (port 443/80, either
+    transport) carried between min_bytes and cap_bytes in it, whatever its label."""
     tags, hist = {}, collections.defaultdict(list)
     for w, g in f.groupby("window_index"):
         for r in g.itertuples():
             k = r.flow_id
-            if k in tags or r.packets < min_packets or not could_be(r.protocol, r.server_port, r.predicted_label):
-                continue
-            ok = r.confidence >= conf and r.bytes <= cap_bytes and r.bytes >= min_bytes
-            hist[k].append(r.predicted_label if ok else None)
+            if not use_model:
+                if k in tags or r.packets < min_packets or r.server_port not in (443, 80):
+                    continue
+                ok = min_bytes <= r.bytes <= cap_bytes
+                hist[k].append("video" if ok else None)
+            else:
+                if k in tags or r.packets < min_packets or not could_be(r.protocol, r.server_port, r.predicted_label):
+                    continue
+                ok = r.confidence >= conf and r.bytes <= cap_bytes and r.bytes >= min_bytes
+                hist[k].append(r.predicted_label if ok else None)
             last = hist[k][-of:]
             if last[-1] is not None and sum(1 for x in last if x == last[-1]) >= need:
                 if of == need and any(x != last[-1] for x in last):   # in-a-row rule: must be unbroken
@@ -124,6 +137,13 @@ rules = {
     "2 in a row @0.97 + min 0.3 MB": dict(need=2, of=2, conf=0.97, min_bytes=0.3e6),
     "2 in a row @0.99 + min 0.3 MB": dict(need=2, of=2, conf=0.99, min_bytes=0.3e6),
     "3 in a row @0.97 + min 0.3 MB": dict(need=3, of=3, conf=0.97, min_bytes=0.3e6),
+    # no-ML baselines (2026-12-16): the same rule on traffic volume alone, no classifier
+    "NO MODEL: 5 of 8, min 0.3 MB": dict(need=5, of=8, min_bytes=0.3e6, use_model=False),
+    "NO MODEL: 5 of 8, min 1 MB": dict(need=5, of=8, min_bytes=1e6, use_model=False),
+    "NO MODEL: 5 of 8, min 2 MB": dict(need=5, of=8, min_bytes=2e6, use_model=False),
+    "NO MODEL: 5 of 8, min 3 MB": dict(need=5, of=8, min_bytes=3e6, use_model=False),
+    "NO MODEL: 5 of 8, 1-12 MB (0.8-10 Mbit/s)": dict(need=5, of=8, min_bytes=1e6, cap_bytes=12e6, use_model=False),
+    "NO MODEL: 8 in a row, 1-12 MB": dict(need=8, of=8, min_bytes=1e6, cap_bytes=12e6, use_model=False),
 }
 rows = []
 for name, kw in rules.items():
