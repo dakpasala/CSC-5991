@@ -187,6 +187,12 @@ def stop_live_router(target, pid):
 # --- browser ----------------------------------------------------------------
 
 
+# --fake-media: every browser gets Chromium's built-in fake camera and
+# microphone (a moving test pattern and a tone) and allows them without asking,
+# so two browsers can hold a real video call (e.g. a Jitsi room).
+FAKE_MEDIA = False
+
+
 def open_browser(disable_quic, chromium, chromedriver):
     from selenium import webdriver  # noqa: E402 (only needed when actually playing)
     from selenium.webdriver.chrome.service import Service
@@ -212,6 +218,9 @@ def open_browser(disable_quic, chromium, chromedriver):
         opts.add_argument(arg)
     if disable_quic:
         opts.add_argument("--disable-quic")
+    if FAKE_MEDIA:
+        opts.add_argument("--use-fake-device-for-media-stream")
+        opts.add_argument("--use-fake-ui-for-media-stream")
     # Headless Chromium advertises itself ("HeadlessChrome" in the user
     # agent, navigator.webdriver = true); sites treat that as a bot, and
     # YouTube playback died ~30s into every early test run.
@@ -976,6 +985,9 @@ def main():
     parser.add_argument("--light-traffic", type=int, default=0, metavar="N",
                         help="N background loops of small requests (web pages, 100-300 KB), each pausing 1-5 s "
                              "between requests; starts --competing-after seconds into playback")
+    parser.add_argument("--fake-media", action="store_true",
+                        help="give every browser a fake camera and microphone (for video calls: --service other "
+                             "--url <call room> --second-url <same room> makes a two-person call)")
     parser.add_argument("--download-rate", metavar="RATE",
                         help="cap each competing download at this rate (curl --limit-rate, bytes/s: e.g. 500K = 4 Mbit/s); "
                              "a download held at a video-like rate is the hardest non-video case for the classifier")
@@ -992,6 +1004,8 @@ def main():
     parser.add_argument("--rebuild-summary", action="store_true", help="recreate live_runs/eval_summary.csv from every run's saved files, then exit")
     parser.add_argument("--score", metavar="PREDICTIONS_CSV", help="only score an existing predictions file (no browser, no router)")
     args = parser.parse_args()
+    global FAKE_MEDIA
+    FAKE_MEDIA = args.fake_media
     # --min-packets is given per 10-second window; a shorter window sees
     # proportionally fewer packets from the same traffic.
     args.min_packets = max(1, round(args.min_packets * args.window_seconds / 10))
