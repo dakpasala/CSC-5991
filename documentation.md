@@ -1030,7 +1030,9 @@ Full write-up: `live_runs/tests/repeats_and_open_world.md`.
 `live_runs/tests/window_size_results.md`. The 28-feature model on 10/8/4/2/1 s windows: offline test accuracy 0.964,
 0.955, 0.927, 0.837, 0.703 (capped at 1,605 trees so they fit the router). Live, 2 s windows tagged Twitch at 1080p
 in 12 s, but bursty segment-based video (Vimeo) lost confidence below ~8 s and was never tagged at 2 s or 1 s.
-8–10 s is the practical floor; sliding windows (10 s of traffic, decided every second) are next.
+8–10 s is the practical floor. Sliding windows (10 s of traffic decided every second, rebuilt offline from the 1 s data by
+`src/scripts/sliding_windows.py`) don't beat plain 10 s windows: the delay comes from the streak rule. Replaying
+live runs, "3 of 4" would tag in 20 s instead of 40 s at ~50 % more false tags (mostly downloads).
 
 ## Current status
 

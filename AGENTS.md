@@ -603,7 +603,10 @@ the counting moved to buffers.
     `--window-seconds`, `deploy_router.sh MODEL_NAME=`; priority minimums scale with the window): offline
     0.964/0.955/0.927/0.837/0.703 at 10/8/4/2/1 s (models `XGBoostModels/<N>s_no_applayer`, capped at
     `--max-rounds 321`; uncapped kept as `*_uncapped` on the Linux box, up to 248 MB). Live: Twitch tagged at 12 s
-    with 2 s windows; Vimeo never tagged at ≤2 s (confidence collapses for bursty segment fetches).
+    with 2 s windows; Vimeo never tagged at ≤2 s (confidence collapses for bursty segment fetches). Sliding windows
+    (`src/scripts/sliding_windows.py`, fit-only model `final_shape_streaming_fitonly.json`) lose to plain 10 s windows
+    at equal delay (overlapping windows aren't independent evidence). Delay is set by the streak rule: replay
+    (`replay_tagging_rules.py`, now with shorter rules) gives 3 of 4 @0.93 = 20 s median, 56 false tags vs 36.
   - `--twitch-quality Q` (160p30 … chunked) sets the Twitch player's remembered quality (localStorage
     `video-quality` on twitch.tv) before loading; `src/live_capture/run_twitch_quality.sh [channel]`
     sweeps 6 qualities. Result (nickeh30): own label `youtube_tcp` at ≤480p (≤1.4 Mbit/s), `twitch` at

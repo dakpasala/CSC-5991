@@ -267,7 +267,8 @@ Trains plain single XGBoost models in minutes. The test sessions are the same as
     into playback since 2026-12-15. Vimeo (unseen) reads as `youtube_tcp` and gets priority at ~50 s.
   - Window size (`live_runs/tests/window_size_results.md`): 10/8/4/2/1 s give 0.964/0.955/0.927/0.837/0.703
     offline; live, short windows speed up priority only for steady streams (Twitch 1080p at 12 s with 2 s), while
-    bursty segment video (Vimeo) is never tagged at ≤2 s. Next: sliding windows.
+    bursty segment video (Vimeo) is never tagged at ≤2 s. Sliding windows don't help; the delay comes from the
+    streak rule ("3 of 4" = 20 s instead of 40 s, ~50 % more false tags, mostly downloads).
   - Bandwidth effect: 3 A/B pairs (YouTube + light traffic, 2 Mbit) showed no consistent benefit (the link
     never filled). With untaggable port-8080 downloads filling 20 Mbit (`run_qos_benefit.sh`), 6 pairs with
     YouTube over QUIC showed no consistent benefit (QUIC re-buffers at 2–6 Mbit/s on its own); Twitch at

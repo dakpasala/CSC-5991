@@ -21,6 +21,8 @@ def truth_for(tag, f):
     g = lambda k, d=None: r[k] if k in r and pd.notna(r[k]) else d
     if (g("windows_with_packets_over_1514B", 0) or 0) > 2:
         return None, "GRO"
+    if (g("window_seconds", 10) or 10) != 10:
+        return None, "not 10 s windows"
     service = tag.split("_")[0]
     second, third = str(g("second_url", "") or ""), str(g("third_url", "") or "")
     tcp_streams = (service == "twitch") + bool(g("disable_quic", False)) + ("twitch" in second) + bool(g("second_disable_quic", False)) \
@@ -114,6 +116,14 @@ rules = {
     "5 of 8 @0.93 + min 0.35 MB": dict(need=5, of=8, conf=0.93, min_bytes=0.35e6),
     "5 of 8 @0.90 + min 0.3 MB": dict(need=5, of=8, conf=0.90, min_bytes=0.3e6),
     "5 of 8 @0.85 + min 0.35 MB": dict(need=5, of=8, conf=0.85, min_bytes=0.35e6),
+    # less evidence (2026-12-16): offline, 2 in a row tags in 20 s with the deployed rule's wrong-label rate
+    "4 of 6 @0.93 + min 0.3 MB": dict(need=4, of=6, conf=0.93, min_bytes=0.3e6),
+    "3 of 4 @0.93 + min 0.3 MB": dict(need=3, of=4, conf=0.93, min_bytes=0.3e6),
+    "3 in a row @0.93 + min 0.3 MB": dict(need=3, of=3, conf=0.93, min_bytes=0.3e6),
+    "2 in a row @0.93 + min 0.3 MB": dict(need=2, of=2, conf=0.93, min_bytes=0.3e6),
+    "2 in a row @0.97 + min 0.3 MB": dict(need=2, of=2, conf=0.97, min_bytes=0.3e6),
+    "2 in a row @0.99 + min 0.3 MB": dict(need=2, of=2, conf=0.99, min_bytes=0.3e6),
+    "3 in a row @0.97 + min 0.3 MB": dict(need=3, of=3, conf=0.97, min_bytes=0.3e6),
 }
 rows = []
 for name, kw in rules.items():

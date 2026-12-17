@@ -51,3 +51,58 @@ windows read `youtube_tcp`, the known low-bitrate Twitch effect, and switched to
   that is the next experiment.
 
 Caveat: one run per cell, and Twitch's starting quality varied between runs.
+
+## Sliding windows, and what really sets the delay (offline + replay, 2026-12-16)
+
+`src/scripts/sliding_windows.py` (Linux box; output `benchmarks/sliding_window_check.csv`,
+`benchmarks/sliding_window_rules.csv`) rebuilds a 10-second window ending at every second of every validation and
+test session from the 1-second dataset, scores it with the 10 s model, and simulates tagging rules on the
+per-second predictions. Rules are chosen on validation with a fit-split-only copy of the model
+(`final_shape_streaming_fitonly.json`, test 0.963) and reported on test.
+
+**The rebuild is exact for counts, bytes, sizes and `frac_udp`, approximate for flow counts and inter-arrival
+max/mean** (the 1 s rows don't record which flows repeat across slices or the gaps across slice boundaries; the
+best variant, chosen on validation, matches those features in only 15–40 % of the real aligned windows). The model
+scores 0.945 on rebuilt aligned windows vs. 0.965 on the real ones (test), so sliding windows start ~2 points
+behind; on the router they would be computed exactly from packets.
+
+Test sessions (3,894), confidence ≥ 0.93; time from session start; "wrong label" = tagged with the wrong service:
+
+| Rule | Priority after (median) | Sessions tagged | Wrong label |
+|---|---:|---:|---:|
+| 10 s windows, 5 of 8 (deployed) | 50 s | 98.6 % | 0.08 % |
+| 10 s windows, 3 in a row | 30 s | 98.7 % | 0.05 % |
+| 10 s windows, 2 in a row | 20 s | 99.8 % | 0.10 % |
+| sliding (10 s every 1 s), 10 in a row | 19 s | 99.7 % | 1.41 % |
+| sliding, 15 in a row | 27 s | 98.5 % | 0.26 % |
+| sliding, 20 in a row | 34 s | 97.8 % | 0.03 % |
+
+- **Sliding windows don't beat plain 10 s windows.** At the same delay they make ~14× more labelling mistakes,
+  because consecutive sliding windows share 90 % of their traffic: ten confident updates in a row are not ten
+  independent pieces of evidence. No sliding rule matched the deployed rule's wrong-label and tag rates on
+  validation.
+- **The ~50 s comes from the rule, not the window.** Offline, "2 windows in a row" tags in 20 s at the deployed
+  rule's error rate, but the offline data holds only video, so it cannot show the cost that matters: non-video
+  connections tagged as video.
+
+That cost comes from the live runs. `src/scripts/replay_tagging_rules.py` replays rules over every live run in git
+history (91 usable runs, 10.8 h, 97 sustained video streams, including the download, idle and light-traffic runs;
+GRO-affected runs and other window lengths excluded). Delay is from the connection's first window; all with
+≥0.3 MB per window and the 25 Mbit/s cap:
+
+| Rule | Streams tagged | Median / p90 delay | False tags (downloads + other) |
+|---|---:|---:|---:|
+| 5 of 8 @0.93 (deployed) | 92 % | 40 / 70 s | 36 (26 + 10) |
+| 4 of 6 @0.93 | 94 % | 30 / 60 s | 50 (32 + 18) |
+| 3 of 4 @0.93 | 96 % | 20 / 47 s | 56 (33 + 23) |
+| 3 in a row @0.93 | 94 % | 20 / 50 s | 54 (33 + 21) |
+| 3 in a row @0.97 | 85 % | 20 / 30 s | 41 (25 + 16) |
+| 2 in a row @0.93 | 99 % | 10 / 30 s | 76 (42 + 34) |
+| 2 in a row @0.99 | 87 % | 10 / 27 s | 46 (24 + 22) |
+
+- **Faster priority is a policy trade-off.** Halving the delay (40 → 20 s) costs ~50 % more false tags, almost all
+  bulk downloads the closed-world model reads as video; "2 in a row" doubles them. "3 of 4 @0.93" is the best
+  faster option here (20 s median, the most streams tagged, 56 vs. 36 false tags).
+- **For the thesis:** detection speed is bounded by how much evidence the rule needs to keep downloads out, not by
+  window length or update rate; a model that recognizes downloads (an open-world "other" class) is what would allow
+  a faster rule.
