@@ -1,0 +1,202 @@
+[window   0 |     0-    2s] youtube_tcp   0.85  |   1668 pkts, udp 0.00 | no video
+      connections in window 0: tcp/443 2.3MB youtube_tcp 0.56
+[window   1 |     2-    4s] youtube_quic  1.00  |      8 pkts, udp 1.00 | no video
+[window   2 |     4-    6s] youtube_tcp   0.54  |      5 pkts, udp 1.00 | no video
+[window   3 |     6-    8s] youtube_tcp   0.98  |   1787 pkts, udp 0.00 | video 0:01, NOT playing, 1280x720
+[window   4 |     8-   10s] youtube_quic  0.67  |      2 pkts, udp 1.00 | no video
+[window   5 |    10-   12s] youtube_tcp   0.54  |      0 pkts, udp - | host rx 0.5 MB | video 0:06, playing, 1280x720
+      connections in window 3: tcp/443 2.4MB youtube_tcp 0.62
+[window   6 |    12-   14s] youtube_tcp   0.59  |   1218 pkts, udp 0.01 | no video
+[window   7 |    14-   16s] youtube_tcp   0.83  |     63 pkts, udp 0.08 | no video
+[window   8 |    16-   18s] youtube_tcp   0.49  |      1 pkts, udp 1.00 | host rx 1.9 MB | video 0:11, playing, 1280x720
+[window   9 |    18-   20s] youtube_tcp   0.81  |   1509 pkts, udp 0.00 | no video
+[window  10 |    20-   22s] youtube_tcp   0.66  |      2 pkts, udp 0.00 | host rx 2.0 MB | video 0:16, playing, 1280x720
+      connections in window 6: tcp/443 1.6MB youtube_tcp 0.96
+      connections in window 7: tcp/22 0.0MB youtube_tcp 0.89
+      connections in window 9: tcp/443 1.9MB youtube_tcp 0.81
+[window  11 |    22-   24s] youtube_quic  1.00  |      8 pkts, udp 1.00 | no video
+[window  12 |    24-   26s] youtube_tcp   0.70  |   1822 pkts, udp 0.00 | no video
+[window  13 |    26-   28s] twitch        0.45  |     22 pkts, udp 0.00 | host rx 2.3 MB | video 0:21, playing, 1280x720
+[window  14 |    28-   30s] youtube_tcp   0.66  |      2 pkts, udp 0.00 | no video
+      connections in window 12: tcp/443 2.5MB youtube_tcp 0.70
+[window  15 |    30-   32s] youtube_tcp   0.81  |   2020 pkts, udp 0.00 | host rx 2.4 MB | video 0:26, playing, 1280x720
+[window  16 |    32-   34s] youtube_tcp   0.54  |      0 pkts, udp - | no video
+[window  17 |    34-   36s] youtube_tcp   0.69  |      1 pkts, udp 0.00 | no video
+[window  18 |    36-   38s] youtube_tcp   0.35  |   1809 pkts, udp 0.01 | host rx 1.6 MB | video 0:31, playing, 1280x720
+[window  19 |    38-   40s] youtube_tcp   0.77  |      4 pkts, udp 0.00 | no video
+[window  20 |    40-   42s] youtube_quic  0.57  |     91 pkts, udp 0.56 | host rx 1.9 MB | video 0:36, playing, 1280x720
+      connections in window 15: tcp/443 2.6MB youtube_tcp 0.69
+      connections in window 18: tcp/443 2.3MB youtube_tcp 0.78
+      connections in window 20: tcp/443 0.0MB netflix 0.79 | udp/443 0.0MB youtube_quic 0.93
+[window  21 |    42-   44s] youtube_tcp   0.72  |    988 pkts, udp 0.01 | no video
+[window  22 |    44-   46s] netflix       0.58  |      8 pkts, udp 0.62 | no video
+[window  23 |    46-   48s] youtube_tcp   0.46  |      3 pkts, udp 1.00 | host rx 0.0 MB | video 0:41, playing, 1280x720
+[window  24 |    48-   50s] youtube_tcp   0.99  |   1012 pkts, udp 0.00 | no video
+[window  25 |    50-   52s] youtube_tcp   0.59  |      7 pkts, udp 1.00 | host rx 2.5 MB | video 0:46, playing, 1280x720
+      connections in window 21: tcp/443 1.3MB youtube_tcp 0.98
+      connections in window 24: tcp/443 1.4MB youtube_tcp 0.96
+[window  26 |    52-   54s] youtube_quic  1.00  |     11 pkts, udp 1.00 | no video
+[window  27 |    54-   56s] youtube_tcp   0.96  |   1260 pkts, udp 0.00 | no video
+[window  28 |    56-   58s] youtube_quic  0.99  |      1 pkts, udp 1.00 | host rx 2.6 MB | video 0:51, playing, 1280x720
+[window  29 |    58-   60s] youtube_tcp   0.54  |      0 pkts, udp - | no video
+[window  30 |    60-   62s] youtube_tcp   0.98  |   1299 pkts, udp 0.00 | host rx 2.3 MB | video 0:56, playing, 1280x720
+      connections in window 27: tcp/443 1.5MB youtube_tcp 0.96
+      connections in window 30: tcp/443 1.7MB youtube_tcp 0.95
+[window  31 |    62-   64s] youtube_quic  1.00  |     10 pkts, udp 1.00 | no video
+[window  32 |    64-   66s] youtube_tcp   0.54  |      0 pkts, udp - | no video
+[window  33 |    66-   68s] youtube_tcp   0.87  |   1494 pkts, udp 0.00 | host rx 1.3 MB | video 1:01, playing, 1280x720
+[window  34 |    68-   70s] youtube_tcp   0.54  |      0 pkts, udp - | no video
+[window  35 |    70-   72s] youtube_tcp   0.54  |      0 pkts, udp - | host rx 1.4 MB | video 1:06, playing, 1280x720
+      connections in window 33: tcp/443 2.1MB youtube_tcp 0.87
+[window  36 |    72-   74s] youtube_tcp   0.90  |   2029 pkts, udp 0.00 | no video
+[window  37 |    74-   76s] youtube_tcp   0.50  |     11 pkts, udp 0.45 | no video
+[window  38 |    76-   78s] youtube_tcp   0.49  |      3 pkts, udp 1.00 | host rx 0.0 MB | video 1:11, playing, 1280x720
+[window  39 |    78-   80s] youtube_tcp   0.98  |   1513 pkts, udp 0.00 | no video
+[window  40 |    80-   82s] youtube_tcp   0.79  |     83 pkts, udp 0.11 | host rx 1.5 MB | video 1:16, playing, 1280x720
+      connections in window 36: tcp/443 2.7MB youtube_tcp 0.57
+      connections in window 39: tcp/443 2.0MB youtube_tcp 0.89
+[window  41 |    82-   84s] youtube_tcp   0.73  |      4 pkts, udp 0.00 | no video
+[window  42 |    84-   86s] youtube_tcp   0.92  |   1580 pkts, udp 0.00 | no video
+[window  43 |    86-   88s] youtube_tcp   0.67  |      2 pkts, udp 0.00 | host rx 1.7 MB | video 1:21, playing, 1280x720
+[window  44 |    88-   90s] youtube_tcp   0.54  |      0 pkts, udp - | no video
+[window  45 |    90-   92s] youtube_tcp   0.89  |   1697 pkts, udp 0.00 | host rx 2.1 MB | video 1:26, playing, 1280x720
+      connections in window 42: tcp/443 2.0MB youtube_tcp 0.92
+      connections in window 45: tcp/443 2.2MB youtube_tcp 0.72
+[window  46 |    92-   94s] youtube_quic  1.00  |     10 pkts, udp 1.00 | no video
+[window  47 |    94-   96s] youtube_tcp   0.54  |      0 pkts, udp - | no video
+[window  48 |    96-   98s] youtube_tcp   0.59  |   1818 pkts, udp 0.01 | host rx 2.7 MB | video 1:31, playing, 1280x720
+[window  49 |    98-  100s] youtube_tcp   0.54  |      0 pkts, udp - | no video
+[window  50 |   100-  102s] netflix       0.65  |     51 pkts, udp 0.35 | host rx 2.1 MB | video 1:37, playing, 1280x720
+[window  51 |   102-  104s] youtube_tcp   0.80  |      ? pkts, udp - | no video
+      connections in window 48: tcp/443 2.4MB youtube_tcp 0.62
+      connections in window 50: tcp/443 0.0MB netflix 0.85
+      connections in window 51: tcp/443 1.7MB youtube_tcp 0.93
+[window  52 |   104-  106s] netflix       0.88  |      4 pkts, udp 0.25 | no video
+[window  53 |   106-  108s] youtube_tcp   0.71  |      3 pkts, udp 0.33 | host rx 0.0 MB | video 1:41, playing, 1280x720
+[window  54 |   108-  110s] youtube_tcp   0.92  |   1772 pkts, udp 0.00 | no video
+[window  55 |   110-  112s] netflix       0.42  |      8 pkts, udp 0.50 | no video
+[window  56 |   112-  114s] youtube_quic  0.99  |     11 pkts, udp 0.82 | host rx 2.0 MB | video 1:47, playing, 1280x720
+      connections in window 54: tcp/443 2.2MB youtube_tcp 0.84
+[window  57 |   114-  116s] youtube_tcp   0.98  |   1213 pkts, udp 0.00 | no video
+[window  58 |   116-  118s] youtube_quic  0.44  |     24 pkts, udp 0.25 | host rx 2.2 MB | video 1:52, playing, 1280x720
+[window  59 |   118-  120s] youtube_tcp   0.55  |      8 pkts, udp 0.50 | no video
+      connections in window 57: tcp/443 1.6MB youtube_tcp 0.94
+[window  60 |   120-  122s] youtube_tcp   0.89  |   1543 pkts, udp 0.01 | no video
+[window  61 |   122-  124s] youtube_tcp   0.54  |      0 pkts, udp - | host rx 2.4 MB | video 1:57, playing, 1280x720
+[window  62 |   124-  126s] youtube_tcp   0.54  |      0 pkts, udp - | no video
+[window  63 |   126-  128s] youtube_tcp   0.99  |   1051 pkts, udp 0.00 | host rx 1.7 MB | video 2:02, playing, 1280x720
+[window  64 |   128-  130s] twitch        0.45  |     28 pkts, udp 0.00 | no video
+[window  65 |   130-  132s] youtube_quic  0.99  |      2 pkts, udp 1.00 | no video
+      connections in window 60: tcp/443 2.0MB youtube_tcp 0.92
+      connections in window 63: tcp/443 1.4MB youtube_tcp 0.97
+      connections in window 64: tcp/443 0.0MB twitch 0.45
+[window  66 |   132-  134s] youtube_tcp   0.95  |   1622 pkts, udp 0.00 | host rx 2.2 MB | video 2:07, playing, 1280x720
+[window  67 |   134-  136s] youtube_tcp   0.85  |     26 pkts, udp 0.00 | no video
+[window  68 |   136-  138s] youtube_tcp   0.96  |     34 pkts, udp 0.03 | host rx 1.6 MB | video 2:12, playing, 1280x720
+[window  69 |   138-  140s] youtube_tcp   0.72  |   1856 pkts, udp 0.00 | no video
+[window  70 |   140-  142s] youtube_tcp   0.91  |     12 pkts, udp 0.00 | no video
+[window  71 |   142-  144s] youtube_quic  0.68  |     26 pkts, udp 0.31 | host rx 0.0 MB | video 2:17, playing, 1280x720
+      connections in window 66: tcp/443 2.2MB youtube_tcp 0.82
+      connections in window 67: tcp/22 0.0MB youtube_tcp 0.72
+      connections in window 68: tcp/22 0.0MB youtube_tcp 0.98
+      connections in window 69: tcp/443 2.5MB youtube_tcp 0.72
+[window  72 |   144-  146s] youtube_tcp   0.91  |   1524 pkts, udp 0.00 | no video
+[window  73 |   146-  148s] youtube_tcp   0.48  |      8 pkts, udp 0.75 | host rx 2.0 MB | video 2:22, playing, 1280x720
+[window  74 |   148-  150s] youtube_quic  0.67  |      2 pkts, udp 1.00 | no video
+[window  75 |   150-  152s] youtube_tcp   0.94  |   2130 pkts, udp 0.00 | no video
+      connections in window 72: tcp/443 2.0MB youtube_tcp 0.91
+      connections in window 75: tcp/443 2.9MB youtube_tcp 0.59
+[window  76 |   152-  154s] youtube_quic  1.00  |      8 pkts, udp 1.00 | host rx 1.4 MB | video 2:27, playing, 1280x720
+[window  77 |   154-  156s] youtube_tcp   0.54  |      0 pkts, udp - | no video
+[window  78 |   156-  158s] youtube_tcp   0.55  |   1367 pkts, udp 0.01 | host rx 2.2 MB | video 2:32, playing, 1280x720
+[window  79 |   158-  160s] youtube_tcp   0.54  |      0 pkts, udp - | no video
+[window  80 |   160-  162s] netflix       0.74  |     48 pkts, udp 0.33 | no video
+[window  81 |   162-  164s] youtube_tcp   0.95  |   1635 pkts, udp 0.01 | host rx 2.5 MB | video 2:37, playing, 1280x720
+      connections in window 78: tcp/443 1.7MB youtube_tcp 0.94
+      connections in window 80: tcp/443 0.0MB netflix 0.83
+      connections in window 81: tcp/443 2.1MB youtube_tcp 0.76
+[window  82 |   164-  166s] youtube_tcp   0.62  |      5 pkts, udp 0.00 | no video
+[window  83 |   166-  168s] youtube_tcp   0.52  |      1 pkts, udp 1.00 | host rx 2.0 MB | video 2:42, playing, 1280x720
+[window  84 |   168-  170s] amazon        0.55  |   2125 pkts, udp 0.00 | no video
+[window  85 |   170-  172s] youtube_quic  1.00  |      8 pkts, udp 1.00 | no video
+[window  86 |   172-  174s] youtube_tcp   0.67  |      2 pkts, udp 0.00 | host rx 0.0 MB | video 2:47, playing, 1280x720
+      connections in window 84: tcp/443 2.6MB amazon 0.55
+[window  87 |   174-  176s] youtube_tcp   0.66  |   1493 pkts, udp 0.00 | no video
+[window  88 |   176-  178s] youtube_quic  0.98  |      2 pkts, udp 0.50 | host rx 2.8 MB | video 2:52, playing, 1280x720
+[window  89 |   178-  180s] youtube_tcp   0.72  |      3 pkts, udp 0.00 | no video
+[window  90 |   180-  182s] youtube_tcp   0.94  |   1648 pkts, udp 0.00 | no video
+[window  91 |   182-  184s] youtube_quic  0.97  |     10 pkts, udp 0.70 | host rx 1.7 MB | video 2:57, playing, 1280x720
+      connections in window 87: tcp/443 1.8MB youtube_tcp 0.66
+      connections in window 90: tcp/443 2.2MB youtube_tcp 0.85
+[window  92 |   184-  186s] youtube_tcp   0.77  |      3 pkts, udp 0.00 | no video
+[window  93 |   186-  188s] youtube_tcp   0.98  |   1427 pkts, udp 0.00 | host rx 2.1 MB | video 3:02, playing, 1280x720
+[window  94 |   188-  190s] youtube_quic  0.67  |      2 pkts, udp 1.00 | no video
+[window  95 |   190-  192s] youtube_quic  0.67  |      2 pkts, udp 1.00 | no video
+[window  96 |   192-  194s] youtube_tcp   0.73  |   1282 pkts, udp 0.01 | host rx 2.6 MB | video 3:07, playing, 1280x720
+      connections in window 93: tcp/443 1.9MB youtube_tcp 0.89
+      connections in window 96: tcp/443 1.7MB youtube_tcp 0.96
+[window  97 |   194-  196s] youtube_tcp   0.72  |      4 pkts, udp 0.00 | no video
+[window  98 |   196-  198s] youtube_tcp   0.52  |      1 pkts, udp 1.00 | host rx 1.8 MB | video 3:12, playing, 1280x720
+[window  99 |   198-  200s] youtube_tcp   0.75  |   2097 pkts, udp 0.00 | no video
+[window 100 |   200-  202s] youtube_tcp   0.67  |      2 pkts, udp 0.00 | no video
+[window 101 |   202-  204s] youtube_quic  1.00  |      9 pkts, udp 1.00 | host rx 0.0 MB | video 3:17, playing, 1280x720
+      connections in window 99: tcp/443 2.8MB youtube_tcp 0.56
+[window 102 |   204-  206s] youtube_tcp   0.83  |   1666 pkts, udp 0.00 | no video
+[window 103 |   206-  208s] youtube_tcp   0.46  |     23 pkts, udp 0.13 | host rx 2.2 MB | video 3:22, playing, 1280x720
+[window 104 |   208-  210s] netflix       0.72  |      3 pkts, udp 0.33 | no video
+[window 105 |   210-  212s] youtube_tcp   0.95  |   1599 pkts, udp 0.00 | no video
+      connections in window 102: tcp/443 2.0MB youtube_tcp 0.83
+      connections in window 105: tcp/443 2.2MB youtube_tcp 0.79
+[window 106 |   212-  214s] youtube_quic  1.00  |      9 pkts, udp 1.00 | host rx 1.9 MB | video 3:27, playing, 1280x720
+[window 107 |   214-  216s] youtube_tcp   0.54  |      0 pkts, udp - | no video
+[window 108 |   216-  218s] twitch        0.76  |   1928 pkts, udp 0.01 | host rx 1.7 MB | video 3:32, playing, 1280x720
+[window 109 |   218-  220s] youtube_quic  0.67  |      2 pkts, udp 1.00 | no video
+[window 110 |   220-  222s] netflix       0.50  |     67 pkts, udp 0.37 | no video
+[window 111 |   222-  224s] youtube_tcp   0.95  |   1407 pkts, udp 0.00 | host rx 2.8 MB | video 3:37, playing, 1280x720
+      connections in window 108: tcp/443 2.5MB youtube_tcp 0.77
+      connections in window 110: tcp/443 0.0MB netflix 0.85
+      connections in window 111: tcp/443 1.9MB youtube_tcp 0.89
+[window 112 |   224-  226s] netflix       0.88  |      4 pkts, udp 0.25 | no video
+[window 113 |   226-  228s] youtube_tcp   0.52  |      1 pkts, udp 1.00 | host rx 2.0 MB | video 3:42, playing, 1280x720
+[window 114 |   228-  230s] youtube_tcp   0.72  |   2133 pkts, udp 0.00 | no video
+[window 115 |   230-  232s] youtube_tcp   0.52  |      5 pkts, udp 0.20 | no video
+[window 116 |   232-  234s] youtube_quic  1.00  |      8 pkts, udp 1.00 | host rx 0.0 MB | video 3:47, playing, 1280x720
+      connections in window 114: tcp/443 2.8MB youtube_tcp 0.72
+[window 117 |   234-  236s] youtube_tcp   0.65  |   1791 pkts, udp 0.00 | no video
+[window 118 |   236-  238s] youtube_quic  0.99  |      1 pkts, udp 1.00 | host rx 2.2 MB | video 3:52, playing, 1280x720
+[window 119 |   238-  240s] youtube_tcp   0.54  |      0 pkts, udp - | no video
+[window 120 |   240-  242s] youtube_tcp   0.98  |   1258 pkts, udp 0.00 | no video
+      connections in window 117: tcp/443 2.4MB youtube_tcp 0.65
+      connections in window 120: tcp/443 1.7MB youtube_tcp 0.96
+[window 121 |   242-  244s] youtube_quic  0.99  |      9 pkts, udp 1.00 | host rx 2.5 MB | video 3:58, playing, 1280x720
+[window 122 |   244-  246s] youtube_tcp   0.54  |      0 pkts, udp - | no video
+[window 123 |   246-  248s] youtube_tcp   0.98  |   1268 pkts, udp 0.00 | no video
+[window 124 |   248-  250s] youtube_tcp   0.77  |      2 pkts, udp 0.00 | host rx 1.9 MB | video 4:03, playing, 1280x720
+[window 125 |   250-  252s] youtube_tcp   0.77  |      4 pkts, udp 0.00 | no video
+[window 126 |   252-  254s] youtube_tcp   0.97  |   1873 pkts, udp 0.00 | host rx 2.8 MB | video 4:08, playing, 1280x720
+      connections in window 123: tcp/443 1.7MB youtube_tcp 0.95
+      connections in window 126: tcp/443 2.3MB youtube_tcp 0.76
+[window 127 |   254-  256s] youtube_tcp   0.80  |      7 pkts, udp 0.00 | no video
+[window 128 |   256-  258s] youtube_tcp   0.68  |     60 pkts, udp 0.10 | no video
+[window 129 |   258-  260s] youtube_tcp   0.98  |   1860 pkts, udp 0.00 | host rx 2.4 MB | video 4:13, playing, 1280x720
+[window 130 |   260-  262s] youtube_quic  0.93  |     12 pkts, udp 0.83 | no video
+[window 131 |   262-  264s] youtube_tcp   0.54  |      0 pkts, udp - | host rx 1.7 MB | video 4:18, playing, 1280x720
+      connections in window 128: tcp/22 0.0MB youtube_tcp 0.84
+      connections in window 129: tcp/443 2.5MB youtube_tcp 0.74
+[window 132 |   264-  266s] youtube_tcp   0.93  |   1351 pkts, udp 0.00 | no video
+[window 133 |   266-  268s] youtube_tcp   0.67  |      2 pkts, udp 0.00 | no video
+[window 134 |   268-  270s] youtube_tcp   0.54  |      0 pkts, udp - | host rx 0.0 MB | video 4:23, playing, 1280x720
+[window 135 |   270-  272s] youtube_tcp   0.94  |   2101 pkts, udp 0.00 | no video
+      connections in window 132: tcp/443 1.8MB youtube_tcp 0.93
+      connections in window 135: tcp/443 2.8MB youtube_tcp 0.59
+[window 136 |   272-  274s] youtube_quic  0.99  |      9 pkts, udp 1.00 | host rx 1.7 MB | video 4:28, playing, 1280x720
+[window 137 |   274-  276s] youtube_tcp   0.54  |      0 pkts, udp - | no video
+[window 138 |   276-  278s] youtube_tcp   0.55  |   1833 pkts, udp 0.01 | no video
+[window 139 |   278-  280s] youtube_tcp   0.54  |      0 pkts, udp - | host rx 2.3 MB | video 4:33, playing, 1280x720
+[window 140 |   280-  282s] netflix       0.84  |     49 pkts, udp 0.35 | no video
+[window 141 |   282-  284s] youtube_tcp   0.67  |   1749 pkts, udp 0.01 | host rx 2.5 MB | video 4:38, playing, 1280x720
+[window 142 |   284-  286s] youtube_tcp   0.56  |      3 pkts, udp 0.00 | no video
+[window 143 |   286-  288s] netflix       0.57  |     44 pkts, udp 0.07 | no video
+      connections in window 138: tcp/443 2.4MB youtube_tcp 0.70
+      connections in window 140: tcp/443 0.0MB netflix 0.92
+      connections in window 141: tcp/443 2.3MB youtube_tcp 0.69
