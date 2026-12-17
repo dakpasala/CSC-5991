@@ -599,6 +599,11 @@ the counting moved to buffers.
     2026-12-15** (most videos and embeds; fresh browser doesn't help), so new YouTube runs need another setup.
     Vimeo (unseen) reads `youtube_tcp` 58/58 and is tagged at ~50 s. A stall on "Something went wrong" now
     restarts a fresh browser; "Proceed" added to the gate buttons.
+  - Window size (2026-12-16, `live_runs/tests/window_size_results.md`, `run_window_size.sh`; eval
+    `--window-seconds`, `deploy_router.sh MODEL_NAME=`; priority minimums scale with the window): offline
+    0.964/0.955/0.927/0.837/0.703 at 10/8/4/2/1 s (models `XGBoostModels/<N>s_no_applayer`, capped at
+    `--max-rounds 321`; uncapped kept as `*_uncapped` on the Linux box, up to 248 MB). Live: Twitch tagged at 12 s
+    with 2 s windows; Vimeo never tagged at ≤2 s (confidence collapses for bursty segment fetches).
   - `--twitch-quality Q` (160p30 … chunked) sets the Twitch player's remembered quality (localStorage
     `video-quality` on twitch.tv) before loading; `src/live_capture/run_twitch_quality.sh [channel]`
     sweeps 6 qualities. Result (nickeh30): own label `youtube_tcp` at ≤480p (≤1.4 Mbit/s), `twitch` at

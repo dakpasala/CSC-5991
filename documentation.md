@@ -1025,6 +1025,13 @@ Full write-up: `live_runs/tests/repeats_and_open_world.md`.
   prioritized within ~50 s. Unseen video gets priority; its label names the closest known service.
   Dailymotion, Kick, the Internet Archive and a long PeerTube talk didn't play in the harness.
 
+### Window size (2026-12-16)
+
+`live_runs/tests/window_size_results.md`. The 28-feature model on 10/8/4/2/1 s windows: offline test accuracy 0.964,
+0.955, 0.927, 0.837, 0.703 (capped at 1,605 trees so they fit the router). Live, 2 s windows tagged Twitch at 1080p
+in 12 s, but bursty segment-based video (Vimeo) lost confidence below ~8 s and was never tagged at 2 s or 1 s.
+8–10 s is the practical floor; sliding windows (10 s of traffic, decided every second) are next.
+
 ## Current status
 
 - **Final model:** `final_shape_streaming`. 28 traffic-shape statistics, 0 buffers, no per-flow
