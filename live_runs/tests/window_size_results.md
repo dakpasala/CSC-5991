@@ -3,8 +3,8 @@
 The 28-feature `final_shape_streaming` model retrained on 8, 4, 2 and 1-second windows (the same 19,468 sessions
 and session split, from `session_statistics_<N>_second_window_no_applayer.csv`), then run live on the router with a
 matching `-window-seconds`. The priority rule is unchanged (5 of the last 8 windows at ≥0.93); its per-window
-minimums (100 packets, 0.3 MB per 10 s) now scale with the window length. Raw runs: git `1939be9`'s parent chain on
-the Linux box / Mac commit after this file's, `live_runs/eval_*_20261216_19[5-9]*`, `eval_*_20261216_2*`.
+minimums (100 packets, 0.3 MB per 10 s) now scale with the window length. Raw runs are in git
+commit `1b30231` (`live_runs/eval_*_20261216_19[5-9]*`, `eval_*_20261216_2*`).
 
 ## Offline (test sessions, chosen on validation)
 
