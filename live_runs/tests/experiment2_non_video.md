@@ -52,15 +52,25 @@ low-bitrate Twitch effect); it was tagged at 60 s regardless.
 
 Two headless browsers with Chromium's fake camera and microphone (`stream_and_check.py --fake-media`) joined
 the same Jitsi room on jitsi.riot.im, peer-to-peer off so the media went through Jitsi's server and crossed the
-router; 5 minutes, 2 runs. (meet.ffmuc.net never started its video in the headless browser; the planned call +
-Twitch run didn't happen: the call failed on ffmuc, and no Twitch channel was live at the rerun, ~3 AM.)
+router; 5 minutes, 3 runs alone, then 1 run of a call next to Twitch (6 min, 2026-12-17 13:46). meet.ffmuc.net
+never started its video in the headless browser, so all calls used jitsi.riot.im.
 
 | Run | Call's connections (UDP to server port 30300) | Label | Windows ≥0.93 | Tagged |
 |---|---|---|---:|---:|
 | 1 | main stream ~0.5 Mbit/s each way, plus short ones at 0.2–0.7 Mbit/s | `youtube_quic` in every window | 94 % (main) | no |
 | 2 | same | `youtube_quic` in every window | 87 % (main) | no |
+| 3 | same | `youtube_quic` (one short connection `youtube_tcp`) | 93 % (main) | no |
 
-- **The model reads a video call as YouTube over QUIC**, confidently: steady two-way UDP with large packets is
+**Call next to Twitch (summit1g, 1080p):**
+
+| Connection | Rate | Label | Tagged |
+|---|---:|---|---|
+| Twitch video (0–160 s) | 8.3 Mbit/s | `twitch` 16/17 | at 60 s ✓ |
+| Twitch video after a reconnect (150 s on) | 5.2 Mbit/s | `youtube_tcp` 15, `twitch` 7 | at 200 s ✓ (~50 s after the reconnect) |
+| Call, two media streams (UDP 30300) | 2.1 Mbit/s each | `youtube_quic` 36/36, confidence 1.00 | no (port) |
+| A small Twitch side connection | 0.35 Mbit/s | `youtube_tcp` 14, `twitch` 4 | at 300 s ✗ (tiny page connection passing the streak, seen before) |
+
+- **The model reads a video call as YouTube over QUIC**, confidently (in all 4 runs): steady two-way UDP with large packets is
   what `youtube_quic` looks like to it. The main call stream also carries ~0.65 MB per window, above the 0.3 MB
   minimum.
 - **It was never tagged only because of the port check** (priority considers ports 443/80 only, and Jitsi's media
