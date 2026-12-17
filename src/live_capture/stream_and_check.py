@@ -608,9 +608,9 @@ class Download(threading.Thread):
     """One competing download that keeps going: if the server refuses or drops
     it (or it stalls for 15 s), it is restarted 2 s later."""
 
-    def __init__(self, url, stop):
+    def __init__(self, url, stop, rate=None):
         super().__init__(daemon=True)
-        self.url, self.stop = url, stop
+        self.url, self.stop, self.rate = url, stop, rate
         self.host = url.split("/")[2].split(":")[0]  # drop a :port (Ookla servers use 8080)
         self.proc, self.starts, self.bytes, self.codes = None, 0, 0, {}
 
@@ -619,6 +619,7 @@ class Download(threading.Thread):
             self.starts += 1
             self.proc = subprocess.Popen(
                 ["curl", "-s", "-o", "/dev/null", "--speed-limit", "1", "--speed-time", "15",
+                 *(["--limit-rate", self.rate] if self.rate else []),
                  "-w", "%{http_code} %{size_download}", self.url],
                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
             out = self.proc.communicate()[0].split()
@@ -974,6 +975,9 @@ def main():
     parser.add_argument("--light-traffic", type=int, default=0, metavar="N",
                         help="N background loops of small requests (web pages, 100-300 KB), each pausing 1-5 s "
                              "between requests; starts --competing-after seconds into playback")
+    parser.add_argument("--download-rate", metavar="RATE",
+                        help="cap each competing download at this rate (curl --limit-rate, bytes/s: e.g. 500K = 4 Mbit/s); "
+                             "a download held at a video-like rate is the hardest non-video case for the classifier")
     parser.add_argument("--competing-after", type=float, default=60, metavar="SECONDS",
                         help="seconds after playback starts before the competing downloads begin")
     parser.add_argument("--competing-url", default=",".join(COMPETING_URLS),
@@ -1123,7 +1127,8 @@ def main():
                     print(f"  starting {args.competing_downloads} competing downloads at {now - router_started:.0f}s "
                           f"({'priority ENFORCED' if args.enforce else 'no enforcement'})")
                     urls = [u for u in args.competing_url.split(",") if u]
-                    competitors.extend(Download(urls[i % len(urls)], dl_stop) for i in range(args.competing_downloads))
+                    competitors.extend(Download(urls[i % len(urls)], dl_stop, args.download_rate)
+                                       for i in range(args.competing_downloads))
                     for d in competitors:
                         d.start()
                     last_dl_status = now
@@ -1352,6 +1357,7 @@ def main():
     for k, v in perf.items():
         print(f"  {k}: {v}")
     summary = {**summary, **perf, **qoe, **conn, "enforce": args.enforce, "competing_downloads": args.competing_downloads,
+               "download_rate": args.download_rate or "",
                "light_traffic": args.light_traffic, "streams": args.streams,
                "twitch_quality": args.twitch_quality or "", "window_seconds": args.window_seconds,
                "behavior": (DEFAULT_BEHAVIOR if args.behavior == "default" else args.behavior) or "",
