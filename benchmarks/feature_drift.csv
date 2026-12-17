@@ -1,0 +1,188 @@
+label,feature,group,live_windows,live_runs,ks_d,noise_floor_d,train_median,live_median
+twitch,num_flows,shape (deployed),1124,29,0.442,0.009,8.0,13.0
+twitch,num_new_flows,shape (deployed),1124,29,0.184,0.005,0.0,0.0
+twitch,num_continuing_flows,shape (deployed),1124,29,0.469,0.008,7.0,12.0
+twitch,frac_udp,shape (deployed),1124,29,0.494,0.01,0.0002121790791427,0.0024610030981312
+twitch,up_packet_count,shape (deployed),1124,29,0.292,0.023,1157.0,1222.0
+twitch,up_byte_count,shape (deployed),1124,29,0.285,0.021,94448.0,111780.5
+twitch,up_throughput_bps,shape (deployed),1124,29,0.285,0.021,75558.4,89424.4
+twitch,up_payload_size_min,shape (deployed),1124,29,0.0,0.0,0.0,0.0
+twitch,up_payload_size_max,shape (deployed),1124,29,0.469,0.006,1188.0,1280.0
+twitch,up_payload_size_mean,shape (deployed),1124,29,0.438,0.023,13.515873015873016,27.910454318877147
+twitch,up_packet_size_min,shape (deployed),1124,29,0.276,0.004,66.0,66.0
+twitch,up_packet_size_max,shape (deployed),1124,29,0.469,0.006,1254.0,1328.5
+twitch,up_packet_size_mean,shape (deployed),1124,29,0.439,0.023,79.99431009957326,93.70035603433851
+twitch,up_interarrival_time_min,shape (deployed),1124,29,0.715,0.017,0.0040531158447265,0.0
+twitch,up_interarrival_time_max,shape (deployed),1124,29,0.746,0.018,1560.020089149475,101.21285915374756
+twitch,up_interarrival_time_mean,shape (deployed),1124,29,0.305,0.024,7.865019930576217,8.093584689251468
+twitch,down_packet_count,shape (deployed),1124,29,0.617,0.024,2421.0,7748.5
+twitch,down_byte_count,shape (deployed),1124,29,0.606,0.022,3609227.5,10679665.5
+twitch,down_throughput_bps,shape (deployed),1124,29,0.606,0.022,2887382.0,8543732.399999999
+twitch,down_payload_size_min,shape (deployed),1124,29,0.05,0.002,0.0,0.0
+twitch,down_payload_size_max,shape (deployed),1124,29,0.02,0.004,1448.0,1448.0
+twitch,down_payload_size_mean,shape (deployed),1124,29,0.68,0.012,1422.5182724252493,1301.4209978409046
+twitch,down_packet_size_min,shape (deployed),1124,29,0.101,0.006,66.0,66.0
+twitch,down_packet_size_max,shape (deployed),1124,29,0.02,0.004,1514.0,1514.0
+twitch,down_packet_size_mean,shape (deployed),1124,29,0.681,0.012,1488.5072744907857,1367.4113441344816
+twitch,down_interarrival_time_min,shape (deployed),1124,29,0.679,0.02,0.002145767211914,0.0095367431640625
+twitch,down_interarrival_time_max,shape (deployed),1124,29,0.744,0.019,1628.4159421920776,101.12416744232178
+twitch,down_interarrival_time_mean,shape (deployed),1124,29,0.611,0.024,3.671566744740759,1.2819688864368897
+twitch,total_packet_count,shape (other),1124,29,0.522,0.024,3672.0,9082.5
+twitch,up_down_packet_ratio,fingerprint,1124,29,0.891,0.024,0.5424579356489225,0.1587703655669936
+youtube_quic,num_flows,shape (deployed),607,23,0.238,0.005,5.0,7.0
+youtube_quic,num_new_flows,shape (deployed),607,23,0.082,0.002,0.0,1.0
+youtube_quic,num_continuing_flows,shape (deployed),607,23,0.276,0.007,4.0,5.0
+youtube_quic,frac_udp,shape (deployed),607,23,0.375,0.005,0.9980643912429907,0.9905511811023622
+youtube_quic,up_packet_count,shape (deployed),607,23,0.504,0.013,700.0,183.0
+youtube_quic,up_byte_count,shape (deployed),607,23,0.421,0.012,60139.0,25856.0
+youtube_quic,up_throughput_bps,shape (deployed),607,23,0.421,0.012,48111.2,20684.8
+youtube_quic,up_retransmission_count,fingerprint,97,7,0.241,0.003,0.0,0.0
+youtube_quic,up_out_of_order_count,fingerprint,97,7,0.001,0.0,0.0,0.0
+youtube_quic,up_syn_count,fingerprint,97,7,0.235,0.004,0.0,0.0
+youtube_quic,up_ack_count,fingerprint,97,7,0.368,0.007,2.0,7.0
+youtube_quic,up_rst_count,fingerprint,97,7,0.015,0.002,0.0,0.0
+youtube_quic,up_psh_count,fingerprint,97,7,0.227,0.005,0.0,0.0
+youtube_quic,up_urg_count,fingerprint,97,7,0.0,0.0,0.0,0.0
+youtube_quic,up_payload_size_min,shape (deployed),607,23,0.302,0.004,0.0,0.0
+youtube_quic,up_payload_size_max,shape (deployed),607,23,0.82,0.01,673.0,1250.0
+youtube_quic,up_payload_size_mean,shape (deployed),607,23,0.461,0.019,45.6010296010296,89.52657004830918
+youtube_quic,up_payload_size_median,shape (other),97,7,0.811,0.016,39.0,33.0
+youtube_quic,up_payload_size_p25,shape (other),97,7,0.76,0.013,39.0,33.0
+youtube_quic,up_payload_size_p75,shape (other),97,7,0.638,0.018,41.0,34.0
+youtube_quic,up_packet_size_min,shape (deployed),607,23,0.579,0.007,64.0,66.0
+youtube_quic,up_packet_size_max,shape (deployed),607,23,0.82,0.01,715.0,1292.0
+youtube_quic,up_packet_size_mean,shape (deployed),607,23,0.489,0.018,87.82716049382717,134.11557788944722
+youtube_quic,up_packet_size_median,shape (other),97,7,0.814,0.017,81.0,75.0
+youtube_quic,up_packet_size_p25,shape (other),97,7,0.776,0.013,81.0,75.0
+youtube_quic,up_packet_size_p75,shape (other),97,7,0.615,0.018,83.0,76.0
+youtube_quic,up_recv_window_min,fingerprint,93,7,0.48,0.018,258.0,543.0
+youtube_quic,up_recv_window_max,fingerprint,93,7,0.315,0.014,4096.0,2048.0
+youtube_quic,up_recv_window_mean,fingerprint,93,7,0.343,0.016,4095.5,1862.0
+youtube_quic,up_recv_window_median,fingerprint,93,7,0.471,0.02,4082.0,646.0
+youtube_quic,up_recv_window_p25,fingerprint,93,7,0.487,0.017,4027.5,612.0
+youtube_quic,up_recv_window_p75,fingerprint,93,7,0.436,0.019,4084.0,700.0
+youtube_quic,up_interarrival_time_min,shape (deployed),607,23,0.801,0.014,0.041961669921875,0.0
+youtube_quic,up_interarrival_time_max,shape (deployed),607,23,0.088,0.012,2683.6594343185425,2594.9950218200684
+youtube_quic,up_interarrival_time_mean,shape (deployed),607,23,0.512,0.012,11.586678258197647,40.2326569235398
+youtube_quic,up_interarrival_time_median,shape (other),97,7,0.371,0.018,1.1965036392211914,2.0151138305664062
+youtube_quic,up_interarrival_time_p25,shape (other),97,7,0.354,0.018,0.8625388145446777,0.7686614990234375
+youtube_quic,up_interarrival_time_p75,shape (other),97,7,0.474,0.02,1.4162063598632812,2.3200511932373047
+youtube_quic,down_packet_count,shape (deployed),607,23,0.244,0.012,1380.0,1081.0
+youtube_quic,down_byte_count,shape (deployed),607,23,0.227,0.013,1893774.0,1372389.0
+youtube_quic,down_throughput_bps,shape (deployed),607,23,0.227,0.013,1515019.2,1097911.2
+youtube_quic,down_retransmission_count,fingerprint,97,7,0.123,0.008,0.0,0.0
+youtube_quic,down_out_of_order_count,fingerprint,97,7,0.002,0.0,0.0,0.0
+youtube_quic,down_syn_count,fingerprint,97,7,0.067,0.002,0.0,0.0
+youtube_quic,down_ack_count,fingerprint,97,7,0.442,0.006,1.0,7.0
+youtube_quic,down_rst_count,fingerprint,97,7,0.055,0.001,0.0,0.0
+youtube_quic,down_psh_count,fingerprint,97,7,0.074,0.005,0.0,0.0
+youtube_quic,down_urg_count,fingerprint,97,7,0.0,0.0,0.0,0.0
+youtube_quic,down_payload_size_min,shape (deployed),607,23,0.48,0.005,6.0,0.0
+youtube_quic,down_payload_size_max,shape (deployed),607,23,0.698,0.008,1350.0,1250.0
+youtube_quic,down_payload_size_mean,shape (deployed),607,23,0.735,0.01,1329.1862705313029,1229.0443181818182
+youtube_quic,down_payload_size_median,shape (other),97,7,0.778,0.007,1350.0,1250.0
+youtube_quic,down_payload_size_p25,shape (other),97,7,0.768,0.007,1350.0,1250.0
+youtube_quic,down_payload_size_p75,shape (other),97,7,0.788,0.006,1350.0,1250.0
+youtube_quic,down_packet_size_min,shape (deployed),607,23,0.606,0.006,60.0,65.0
+youtube_quic,down_packet_size_max,shape (deployed),607,23,0.689,0.007,1392.0,1292.0
+youtube_quic,down_packet_size_mean,shape (deployed),607,23,0.735,0.01,1371.2361158440299,1271.1261363636363
+youtube_quic,down_packet_size_median,shape (other),97,7,0.778,0.007,1392.0,1292.0
+youtube_quic,down_packet_size_p25,shape (other),97,7,0.768,0.008,1392.0,1292.0
+youtube_quic,down_packet_size_p75,shape (other),97,7,0.788,0.006,1392.0,1292.0
+youtube_quic,down_recv_window_min,fingerprint,91,7,0.514,0.016,255.0,482.0
+youtube_quic,down_recv_window_max,fingerprint,91,7,0.394,0.019,1392.0,1862.0
+youtube_quic,down_recv_window_mean,fingerprint,91,7,0.401,0.015,1135.3333333333333,1176.3333333333333
+youtube_quic,down_recv_window_median,fingerprint,91,7,0.52,0.019,258.0,1042.0
+youtube_quic,down_recv_window_p25,fingerprint,91,7,0.504,0.017,256.0,1041.0
+youtube_quic,down_recv_window_p75,fingerprint,91,7,0.519,0.02,278.0,1043.0
+youtube_quic,down_interarrival_time_min,shape (deployed),607,23,0.552,0.018,0.0,0.0095367431640625
+youtube_quic,down_interarrival_time_max,shape (deployed),607,23,0.21,0.007,2551.5661239624023,2913.1221771240234
+youtube_quic,down_interarrival_time_mean,shape (deployed),607,23,0.168,0.008,4.407606018123342,5.794357776288371
+youtube_quic,down_interarrival_time_median,shape (other),97,7,0.556,0.021,0.4913806915283203,0.0116825103759765
+youtube_quic,down_interarrival_time_p25,shape (other),97,7,0.571,0.02,0.2830028533935547,0.0107288360595703
+youtube_quic,down_interarrival_time_p75,shape (other),97,7,0.561,0.022,0.6430149078369141,0.0140666961669921
+youtube_quic,total_packet_count,shape (other),607,23,0.249,0.013,2083.0,1272.0
+youtube_quic,total_byte_count,shape (other),97,7,0.321,0.013,1959445.0,1164245.0
+youtube_quic,total_throughput_bps,shape (other),97,7,0.321,0.013,1567556.0,931396.0
+youtube_quic,total_retransmission_count,fingerprint,97,7,0.214,0.004,0.0,0.0
+youtube_quic,total_out_of_order_count,fingerprint,97,7,0.003,0.0,0.0,0.0
+youtube_quic,total_syn_count,fingerprint,97,7,0.215,0.004,0.0,0.0
+youtube_quic,total_ack_count,fingerprint,97,7,0.407,0.007,3.0,15.0
+youtube_quic,total_rst_count,fingerprint,97,7,0.067,0.001,0.0,0.0
+youtube_quic,total_psh_count,fingerprint,97,7,0.21,0.005,1.0,0.0
+youtube_quic,total_urg_count,fingerprint,97,7,0.0,0.0,0.0,0.0
+youtube_quic,total_payload_size_min,shape (other),97,7,0.297,0.004,0.0,0.0
+youtube_quic,total_payload_size_max,shape (other),97,7,0.699,0.008,1350.0,1280.0
+youtube_quic,total_payload_size_mean,shape (other),97,7,0.886,0.018,892.3102627245094,1064.149802890933
+youtube_quic,total_payload_size_median,shape (other),97,7,0.738,0.008,1350.0,1250.0
+youtube_quic,total_payload_size_p25,shape (other),97,7,0.855,0.011,39.0,1250.0
+youtube_quic,total_payload_size_p75,shape (other),97,7,0.755,0.008,1350.0,1250.0
+youtube_quic,total_packet_size_min,shape (other),97,7,0.639,0.007,60.0,65.0
+youtube_quic,total_packet_size_max,shape (other),97,7,0.544,0.007,1392.0,1322.0
+youtube_quic,total_packet_size_mean,shape (other),97,7,0.899,0.018,934.4084790267898,1106.4021024967149
+youtube_quic,total_packet_size_median,shape (other),97,7,0.738,0.008,1392.0,1292.0
+youtube_quic,total_packet_size_p25,shape (other),97,7,0.861,0.011,81.0,1292.0
+youtube_quic,total_packet_size_p75,shape (other),97,7,0.755,0.008,1392.0,1292.0
+youtube_quic,total_recv_window_min,fingerprint,93,7,0.737,0.005,251.0,482.0
+youtube_quic,total_recv_window_max,fingerprint,93,7,0.309,0.011,6761.0,2048.0
+youtube_quic,total_recv_window_mean,fingerprint,93,7,0.336,0.013,2560.2,1172.0
+youtube_quic,total_recv_window_median,fingerprint,93,7,0.423,0.021,2051.0,1032.0
+youtube_quic,total_recv_window_p25,fingerprint,93,7,0.663,0.009,256.0,543.0
+youtube_quic,total_recv_window_p75,fingerprint,93,7,0.345,0.016,3668.5,1862.0
+youtube_quic,total_interarrival_time_min,shape (other),97,7,0.462,0.009,0.0,0.0
+youtube_quic,total_interarrival_time_max,shape (other),97,7,0.285,0.012,2658.57195854187,2112.926721572876
+youtube_quic,total_interarrival_time_mean,shape (other),97,7,0.365,0.011,3.9481463572816513,7.675610453566133
+youtube_quic,total_interarrival_time_median,shape (other),97,7,0.691,0.018,0.3509521484375,0.0116825103759765
+youtube_quic,total_interarrival_time_p25,shape (other),97,7,0.691,0.015,0.1139640808105468,0.0107288360595703
+youtube_quic,total_interarrival_time_p75,shape (other),97,7,0.755,0.021,0.61798095703125,0.0193715095520019
+youtube_quic,rtt_ms_min,fingerprint,47,7,0.353,0.013,3.3370256423950195,0.3044605255126953
+youtube_quic,rtt_ms_max,fingerprint,47,7,0.188,0.011,69.40507888793945,72.1898078918457
+youtube_quic,rtt_ms_mean,fingerprint,47,7,0.222,0.01,25.164951880772907,25.18920600414276
+youtube_quic,rtt_ms_median,fingerprint,47,7,0.126,0.01,19.019603729248047,13.354659080505373
+youtube_quic,rtt_ms_p25,fingerprint,47,7,0.217,0.016,7.190525531768799,5.825877189636231
+youtube_quic,rtt_ms_p75,fingerprint,47,7,0.184,0.011,33.81219506263733,26.94505453109741
+youtube_quic,up_syn_share,fingerprint,97,7,0.268,0.005,0.0,0.0
+youtube_quic,up_ack_share,fingerprint,97,7,0.52,0.005,0.002680965147453083,0.02857142857142857
+youtube_quic,up_rst_share,fingerprint,97,7,0.012,0.002,0.0,0.0
+youtube_quic,up_psh_share,fingerprint,97,7,0.191,0.005,0.0,0.0
+youtube_quic,up_urg_share,fingerprint,97,7,0.0,0.0,0.0,0.0
+youtube_quic,up_retransmission_share,fingerprint,97,7,0.256,0.002,0.0,0.0
+youtube_quic,up_out_of_order_share,fingerprint,97,7,0.001,0.0,0.0,0.0
+youtube_quic,down_syn_share,fingerprint,97,7,0.054,0.003,0.0,0.0
+youtube_quic,down_ack_share,fingerprint,97,7,0.395,0.005,0.0010351966873706005,0.009779951100244499
+youtube_quic,down_rst_share,fingerprint,97,7,0.065,0.001,0.0,0.0
+youtube_quic,down_psh_share,fingerprint,97,7,0.086,0.005,0.0,0.0
+youtube_quic,down_urg_share,fingerprint,97,7,0.0,0.0,0.0,0.0
+youtube_quic,down_retransmission_share,fingerprint,97,7,0.129,0.008,0.0,0.0
+youtube_quic,down_out_of_order_share,fingerprint,97,7,0.002,0.001,0.0,0.0
+youtube_quic,up_down_packet_ratio,fingerprint,607,23,0.94,0.017,0.5087836718057135,0.1583610188261351
+youtube_tcp,num_flows,shape (deployed),265,8,0.333,0.024,4.0,7.0
+youtube_tcp,num_new_flows,shape (deployed),265,8,0.124,0.016,0.0,0.0
+youtube_tcp,num_continuing_flows,shape (deployed),265,8,0.353,0.023,4.0,6.0
+youtube_tcp,frac_udp,shape (deployed),265,8,0.192,0.014,0.0011771630370806,0.0015600624024961
+youtube_tcp,up_packet_count,shape (deployed),265,8,0.322,0.03,211.0,243.0
+youtube_tcp,up_byte_count,shape (deployed),265,8,0.409,0.03,17266.0,29982.0
+youtube_tcp,up_throughput_bps,shape (deployed),265,8,0.409,0.03,13812.8,23985.6
+youtube_tcp,up_payload_size_min,shape (deployed),265,8,0.045,0.013,0.0,0.0
+youtube_tcp,up_payload_size_max,shape (deployed),265,8,0.969,0.019,1192.0,1400.0
+youtube_tcp,up_payload_size_mean,shape (deployed),265,8,0.48,0.012,13.272727272727272,65.01315789473684
+youtube_tcp,up_packet_size_min,shape (deployed),265,8,0.448,0.013,66.0,66.0
+youtube_tcp,up_packet_size_max,shape (deployed),265,8,0.969,0.019,1252.0,1466.0
+youtube_tcp,up_packet_size_mean,shape (deployed),265,8,0.462,0.019,80.4,130.4078947368421
+youtube_tcp,up_interarrival_time_min,shape (deployed),265,8,0.828,0.016,0.0360012054443359,0.0
+youtube_tcp,up_interarrival_time_max,shape (deployed),265,8,0.2,0.006,2345.417022705078,1812.481164932251
+youtube_tcp,up_interarrival_time_mean,shape (deployed),265,8,0.242,0.012,25.73137623923165,32.3759957855823
+youtube_tcp,down_packet_count,shape (deployed),265,8,0.401,0.032,390.0,915.0
+youtube_tcp,down_byte_count,shape (deployed),265,8,0.392,0.033,565061.0,1312233.0
+youtube_tcp,down_throughput_bps,shape (deployed),265,8,0.392,0.033,452048.8,1049786.4
+youtube_tcp,down_payload_size_min,shape (deployed),265,8,0.186,0.005,0.0,0.0
+youtube_tcp,down_payload_size_max,shape (deployed),265,8,0.686,0.011,1448.0,1400.0
+youtube_tcp,down_payload_size_mean,shape (deployed),265,8,0.521,0.01,1403.4876350295535,1362.6335403726707
+youtube_tcp,down_packet_size_min,shape (deployed),265,8,0.267,0.007,66.0,66.0
+youtube_tcp,down_packet_size_max,shape (deployed),265,8,0.684,0.011,1514.0,1466.0
+youtube_tcp,down_packet_size_mean,shape (deployed),265,8,0.514,0.01,1466.4077144917087,1428.6335403726707
+youtube_tcp,down_interarrival_time_min,shape (deployed),265,8,0.553,0.009,0.005960464477539,0.0104904174804687
+youtube_tcp,down_interarrival_time_max,shape (deployed),265,8,0.202,0.005,2233.286499977112,2305.369138717652
+youtube_tcp,down_interarrival_time_mean,shape (deployed),265,8,0.294,0.006,8.708371856872713,6.910600200776131
+youtube_tcp,total_packet_count,shape (other),265,8,0.366,0.032,604.0,1140.0
+youtube_tcp,up_down_packet_ratio,fingerprint,265,8,0.807,0.017,0.6001675353816349,0.2834890965732087

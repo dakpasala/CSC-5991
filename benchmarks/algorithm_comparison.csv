@@ -1,0 +1,8 @@
+model,settings,val_accuracy,test_accuracy,test_macro_f1,model_mb,fit_seconds,predict_us_per_row_batch,predict_us_single_row,recall_amazon,recall_netflix,recall_twitch,recall_youtube_quic,recall_youtube_tcp
+xgboost,"791 rounds x 5 trees, depth 8",0.9624,0.9632,0.965,69.12,97,73.76,1558.8,0.9604,0.9413,0.9716,0.9638,0.9784
+lightgbm,"68 rounds, 127 leaves",0.9565,0.9582,0.9597,4.72,15,22.18,739.5,0.9529,0.9326,0.9651,0.961,0.9776
+catboost,"1999 rounds, depth 8",0.9563,0.9581,0.9592,24.87,476,4.95,567.0,0.9489,0.935,0.9663,0.9622,0.9747
+random_forest,"200 trees, min 5 samples per leaf",0.9549,0.9568,0.9582,564.54,78,21.36,8120.6,0.9429,0.9328,0.961,0.9576,0.9798
+decision_tree,depth 20 (chosen on val),0.939,0.9392,0.9389,2.13,90,0.12,454.7,0.9202,0.9213,0.9434,0.954,0.9516
+logistic_regression,"multinomial, log1p + standardized",0.7225,0.7238,0.6943,0.0,62,0.4,906.6,0.3772,0.6583,0.7047,0.892,0.8142
+mlp,"2 hidden layers (128, 64), log1p + standardized",0.939,0.9417,0.9413,0.16,170,1.21,982.1,0.9269,0.9211,0.946,0.9516,0.9574
