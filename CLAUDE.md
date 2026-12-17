@@ -262,6 +262,9 @@ Trains plain single XGBoost models in minutes. The test sessions are the same as
     (`src/scripts/replay_tagging_rules.py`) chose "5 of last 8 @0.93, ≥0.3 MB/window", deployed and
     validated on fresh sweeps (6/6 streams, 1 other tag vs 10 for the old rule) and live in a 60-min
     3-stream soak (exactly the 3 streams tagged, no false tags).
+  - Repeats (`live_runs/tests/repeats_and_open_world.md`): Twitch 0.971 ± 0.034 (6 runs), own label
+    0.989; YouTube QUIC own label 1.000 in 11 runs. YouTube blocks the headless signed-out browser ~45 s
+    into playback since 2026-12-15. Vimeo (unseen) reads as `youtube_tcp` and gets priority at ~50 s.
   - Bandwidth effect: 3 A/B pairs (YouTube + light traffic, 2 Mbit) showed no consistent benefit (the link
     never filled). With untaggable port-8080 downloads filling 20 Mbit (`run_qos_benefit.sh`), 6 pairs with
     YouTube over QUIC showed no consistent benefit (QUIC re-buffers at 2–6 Mbit/s on its own); Twitch at

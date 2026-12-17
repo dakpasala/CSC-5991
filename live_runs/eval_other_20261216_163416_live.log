@@ -1,6 +1,0 @@
-[window   0 |     0-   10s] youtube_tcp   0.52  |     48 pkts, udp 0.17 | no video
-[window   1 |    10-   20s] youtube_tcp   0.60  |      7 pkts, udp 0.00 | no video
-[window   2 |    20-   30s] youtube_tcp   0.84  |    112 pkts, udp 0.07 | no video
-[window   3 |    30-   40s] youtube_tcp   0.75  |      2 pkts, udp 1.00 | no video
-[window   4 |    40-   50s] netflix       0.70  |     16 pkts, udp 0.00 | no video
-[window   5 |    50-   60s] youtube_tcp   0.74  |     80 pkts, udp 0.46 | no video

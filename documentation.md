@@ -1009,6 +1009,22 @@ Full write-up: `live_runs/tests/scaling_and_stress_results.md`.
 
 ---
 
+### Repeated runs and the open-world test (2026-12-15/16)
+
+Full write-up: `live_runs/tests/repeats_and_open_world.md`.
+
+| Service | Runs | Whole-window accuracy | The video connection's own label |
+|---|---:|---|---|
+| Twitch | 6 | 0.971 ± 0.034 | 0.989 ± 0.008 |
+| YouTube over QUIC | 11 | 0.862 ± 0.145 (0.946 counting any YouTube label) | 1.000 in all 11 |
+| YouTube over TCP | 4 | 0.900 ± 0.060 | 0.970 ± 0.040 |
+
+- **YouTube now stops playback ~45 s in** for the headless, signed-out test browser (from 2026-12-15, most
+  videos, embeds too), so the YouTube rows combine the clean runs made before that.
+- **Open world:** Vimeo (never seen in training) was labeled `youtube_tcp` in every window of 2 runs and
+  prioritized within ~50 s. Unseen video gets priority; its label names the closest known service.
+  Dailymotion, Kick, the Internet Archive and a long PeerTube talk didn't play in the harness.
+
 ## Current status
 
 - **Final model:** `final_shape_streaming`. 28 traffic-shape statistics, 0 buffers, no per-flow

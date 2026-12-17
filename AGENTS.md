@@ -592,6 +592,13 @@ the counting moved to buffers.
     until 180 s and the player stuck at 720p. A video starved before tagging takes
     minutes to qualify (≥0.3 MB windows). Env vars `COMPETING_AFTER`, `ORDER`, `BEHAVIOR` (passed as
     `--behavior`), `SERVICE` / `VIDEO_URL` / `TWITCH_QUALITY` (a Twitch run); `Download.host` drops `:port`.
+  - Repeats and open world (2026-12-15/16, `live_runs/tests/repeats_and_open_world.md`;
+    `src/live_capture/run_repeats.sh`, `run_open_world.sh`, `--service other` = any URL, no expected label):
+    Twitch 6 runs 0.971 ± 0.034 window, 0.989 ± 0.008 own label; YouTube QUIC 11 clean runs own label 1.000;
+    YouTube TCP 4 runs own 0.970. **YouTube stops playback ~45 s in for the headless signed-out browser since
+    2026-12-15** (most videos and embeds; fresh browser doesn't help), so new YouTube runs need another setup.
+    Vimeo (unseen) reads `youtube_tcp` 58/58 and is tagged at ~50 s. A stall on "Something went wrong" now
+    restarts a fresh browser; "Proceed" added to the gate buttons.
   - `--twitch-quality Q` (160p30 … chunked) sets the Twitch player's remembered quality (localStorage
     `video-quality` on twitch.tv) before loading; `src/live_capture/run_twitch_quality.sh [channel]`
     sweeps 6 qualities. Result (nickeh30): own label `youtube_tcp` at ≤480p (≤1.4 Mbit/s), `twitch` at
