@@ -51,6 +51,7 @@ import (
 	"encoding/csv"
 	"flag"
 	"fmt"
+	"math"
 	"net"
 	"os"
 	"os/signal"
@@ -73,7 +74,7 @@ func main() {
 	portDirection := flag.Bool("port-direction", true, "assign a flow first seen from a service port (<1024) as server->client (core.DirectionByServicePort); false = exact flow_tracker.py rule")
 	excludeOwn := flag.Bool("exclude-own-traffic", false, "drop packets to/from this machine's own IP addresses. Use on a router capturing for its clients: its own ssh/management traffic isn't client traffic (and leaves with GSO, as oversized packets). Leave off when capturing on the client itself, where that traffic IS the client's")
 	priority := flag.Bool("priority", false, "dry-run QoS: print/log which connections a router would prioritize from the labels (needs a Go-native .json -model-dir; changes nothing on the router)")
-	prioMinPackets := flag.Int("priority-min-packets", 100, "-priority: packets a window needs before its label can start priority")
+	prioMinPackets := flag.Int("priority-min-packets", 100, "-priority: packets a window needs before its label can start priority (per 10-second window; scaled to -window-seconds)")
 	// 5 windows at >= 0.93: on the 2026-11-18 QoS runs (2 bulk HTTPS downloads
 	// beside a QUIC video), 3 at 0.9 tagged a download in both runs within ~4
 	// minutes (a download's own label was >= 0.9 in 31-40% of its windows);
@@ -88,7 +89,7 @@ func main() {
 	// ~0.40 MB/window.
 	prioStreak := flag.Int("priority-streak", 5, "-priority-by flow: confident windows (same service, >= -priority-min-confidence) a connection's own label needs among its last -priority-streak-of scored windows before it is tagged (quiet windows don't count)")
 	prioStreakOf := flag.Int("priority-streak-of", 8, "-priority-by flow: the window of recent scored windows -priority-streak counts over; equal to -priority-streak means in a row")
-	prioMinMB := flag.Float64("priority-min-mb", 0.3, "-priority-by flow: a window counts toward the streak only if the connection carried at least this many MB in it (0 = no minimum)")
+	prioMinMB := flag.Float64("priority-min-mb", 0.3, "-priority-by flow: a window counts toward the streak only if the connection carried at least this many MB in it (per 10-second window; scaled to -window-seconds; 0 = no minimum)")
 	prioMinConf := flag.Float64("priority-min-confidence", 0.93, "-priority: confidence a window's label needs before it can start priority")
 	prioIdle := flag.Duration("priority-idle", 2*time.Minute, "-priority: drop a connection's priority after this long with no packets on it")
 	flowIdleEvict := flag.Duration("flow-idle-evict", 10*time.Minute, "forget a flow after this long without packets (0 = never; the batch pipeline never does). Without it the window statistics remember every flow ever seen")
@@ -173,11 +174,16 @@ func main() {
 			fmt.Fprintln(os.Stderr, "error: -priority needs a Go-native XGBoost .json -model-dir")
 			os.Exit(1)
 		}
-		out.prio, err = newPriorityManager(*prioMinPackets, *prioMinConf, *prioIdle, *prioLog)
+		// -priority-min-packets and -priority-min-mb are given per 10-second
+		// window (the length they were tuned on); a shorter window sees
+		// proportionally fewer packets and bytes from the same stream.
+		windowScale := *windowSeconds / 10
+		minPackets := int(math.Max(1, math.Round(float64(*prioMinPackets)*windowScale)))
+		out.prio, err = newPriorityManager(minPackets, *prioMinConf, *prioIdle, *prioLog)
 		if err == nil && *prioBy == "flow" && *prioStreak > 1 {
 			out.prio.streakNeed = *prioStreak
 			out.prio.streakOf = *prioStreakOf
-			out.prio.minWindowBytes = int64(*prioMinMB * 1e6)
+			out.prio.minWindowBytes = int64(*prioMinMB * 1e6 * windowScale)
 		}
 		if err == nil && *prioBy == "flow" && *prioMaxMbps > 0 {
 			out.prio.maxWindowBytes = int64(*prioMaxMbps * 1e6 / 8 * *windowSeconds)
@@ -189,7 +195,7 @@ func main() {
 		out.winBytes = map[core.FlowKey]int64{}
 		switch *prioBy {
 		case "flow":
-			out.flows, err = newFlowScorer(out.labeler.(*inference.Native), *windowSeconds, *prioMinPackets, prioIdle.Seconds(), *flowLog)
+			out.flows, err = newFlowScorer(out.labeler.(*inference.Native), *windowSeconds, minPackets, prioIdle.Seconds(), *flowLog)
 			if err != nil {
 				fmt.Fprintln(os.Stderr, "error opening flow log:", err)
 				os.Exit(1)

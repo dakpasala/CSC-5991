@@ -123,7 +123,8 @@ def ssh(target, command, check=True):
     return result.stdout
 
 
-def start_live_router(target, model, interface, remote_predictions, max_seconds, priority, enforce=False, priority_by="flow"):
+def start_live_router(target, model, interface, remote_predictions, max_seconds, priority, enforce=False, priority_by="flow",
+                      window_seconds=10):
     log = remote_predictions.replace(".csv", ".log")
     stats = remote_predictions.replace(".csv", "_stats.csv")
     perf = remote_predictions.replace(".csv", "_perf.csv")
@@ -143,6 +144,8 @@ def start_live_router(target, model, interface, remote_predictions, max_seconds,
     cmd = (
         f"cd {REMOTE_DIR} && N=$(command -v nohup || true); "
         f"$N ./live-router -interface {shlex.quote(interface)} -model-dir {shlex.quote(model)} "
+        # The model must have been trained on windows of this length.
+        f"-window-seconds {window_seconds:g} "
         f"-predictions-output {shlex.quote(remote_predictions)} -output {shlex.quote(stats)} -perf-output {shlex.quote(perf)} "
         # Router-side safety net: live-router stops itself even if this script
         # dies or the terminal closes. An orphaned instance once ran for ~6h
@@ -938,7 +941,11 @@ def main():
     parser.add_argument("--model", default="model/final_option_c.json", help="model path on the router, relative to /root/csc5991")
     parser.add_argument("--interface", default="lan2")
     parser.add_argument("--warmup-windows", type=int, default=1, help="extra windows skipped after playback starts")
-    parser.add_argument("--min-packets", type=int, default=100, help="packets a window needs to count as active")
+    parser.add_argument("--min-packets", type=int, default=100, help="packets a 10-second window needs to count as active "
+                        "(scaled to the window length with --window-seconds)")
+    parser.add_argument("--window-seconds", type=float, default=10,
+                        help="live-router's window length; --model must be trained on the same length "
+                             "(e.g. final_shape_streaming_2s.json for 2)")
     parser.add_argument("--no-priority", dest="priority", action="store_false",
                         help="with --router: don't run live-router's dry-run priority decisions (-priority)")
     parser.add_argument("--enforce", action="store_true",
@@ -980,6 +987,9 @@ def main():
     parser.add_argument("--rebuild-summary", action="store_true", help="recreate live_runs/eval_summary.csv from every run's saved files, then exit")
     parser.add_argument("--score", metavar="PREDICTIONS_CSV", help="only score an existing predictions file (no browser, no router)")
     args = parser.parse_args()
+    # --min-packets is given per 10-second window; a shorter window sees
+    # proportionally fewer packets from the same traffic.
+    args.min_packets = max(1, round(args.min_packets * args.window_seconds / 10))
 
     if args.rebuild_summary:
         rebuild_summary("live_runs/eval_summary.csv", args.warmup_windows, args.min_packets)
@@ -1014,7 +1024,7 @@ def main():
         # Playback can take up to ~60s to start and stalls can add reloads,
         # so leave generous slack beyond --minutes before the safety net fires.
         pid = start_live_router(args.router, args.model, args.interface, remote_predictions, args.minutes * 60 + 300,
-                                args.priority, args.enforce, args.priority_by)
+                                args.priority, args.enforce, args.priority_by, args.window_seconds)
 
     driver = None
     extras = []  # SecondPlayer per --second-url / --third-url
@@ -1343,7 +1353,7 @@ def main():
         print(f"  {k}: {v}")
     summary = {**summary, **perf, **qoe, **conn, "enforce": args.enforce, "competing_downloads": args.competing_downloads,
                "light_traffic": args.light_traffic, "streams": args.streams,
-               "twitch_quality": args.twitch_quality or "",
+               "twitch_quality": args.twitch_quality or "", "window_seconds": args.window_seconds,
                "behavior": (DEFAULT_BEHAVIOR if args.behavior == "default" else args.behavior) or "",
                # How much the background traffic got done: with priority on a full link it
                # should be lower (the video's packets go first).

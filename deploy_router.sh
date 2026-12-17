@@ -31,6 +31,10 @@ INTERFACE=${INTERFACE:-lan2}
 
 model_dir=$(dirname "$MODEL")
 model_name=$(basename "$MODEL" .json)
+# MODEL_NAME renames the model on the router, e.g. to keep models of several
+# window lengths side by side (all named final_shape_streaming.json locally):
+#   MODEL=XGBoostModels/2s_no_applayer/final_shape_streaming.json MODEL_NAME=final_shape_streaming_2s ./deploy_router.sh
+remote_name=${MODEL_NAME:-$model_name}
 for f in "$MODEL" "$model_dir/classes.json"; do
   [[ -f $f ]] || { echo "missing $f (train a model with: python src/train_xgboost_ablation.py --final ...)" >&2; exit 1; }
 done
@@ -61,8 +65,8 @@ if [[ -n $running ]]; then
   echo "  note: live-router is running on the router (pid $running); it keeps the old binary until restarted"
 fi
 copy build/live-router "$REMOTE_DIR/live-router"
-copy "$MODEL" "$REMOTE_DIR/model/$model_name.json"
-[[ -f $features_json ]] && copy "$features_json" "$REMOTE_DIR/model/$model_name.features.json"
+copy "$MODEL" "$REMOTE_DIR/model/$remote_name.json"
+[[ -f $features_json ]] && copy "$features_json" "$REMOTE_DIR/model/$remote_name.features.json"
 copy "$model_dir/classes.json" "$REMOTE_DIR/model/classes.json"
 copy router/qos.sh "$REMOTE_DIR/qos.sh"   # QoS test setup: sh qos.sh up|down|status
 ssh "${ssh_opts[@]}" "$ROUTER" "chmod +x '$REMOTE_DIR/live-router' && ls -l '$REMOTE_DIR' '$REMOTE_DIR/model'"
@@ -72,7 +76,7 @@ cat <<EOF
 Deployed. To capture and classify live on the router:
 
   ssh $ROUTER
-  cd $REMOTE_DIR && ./live-router -interface $INTERFACE -model-dir model/$model_name.json
+  cd $REMOTE_DIR && ./live-router -interface $INTERFACE -model-dir model/$remote_name.json
 
 Predictions go to $REMOTE_DIR/live_runs/live_predictions_10_second_window_<timestamp>.csv
 (add -output live_runs/stats.csv to also keep the raw window stats). Ctrl+C stops it cleanly.
