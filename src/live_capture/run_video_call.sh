@@ -6,8 +6,10 @@
 # off so the media goes through the server and crosses the router (two
 # browsers on one machine would otherwise talk to each other directly).
 #
-#   call alone on meet.ffmuc.net, call alone on jitsi.riot.im (5 min each),
-#   call + Twitch side by side (6 min): the video should be tagged, the call not.
+#   a call alone on each of HOSTS (5 min each), then a call + Twitch side by
+#   side on the first host (6 min): the video should be tagged, the call not.
+# jitsi.riot.im works headless; meet.ffmuc.net never started its video there
+# (2026-12-17), so it is no longer the default.
 #
 # Unshaped, priority as a dry run. Run on the Linux box from the repo root, in tmux:
 #   bash src/live_capture/run_video_call.sh
@@ -36,7 +38,9 @@ fi
 ssh $ROUTER 'sh /root/csc5991/qos.sh down; sh /root/csc5991/netem.sh down' > /dev/null 2>&1
 
 {
-for host in meet.ffmuc.net jitsi.riot.im; do
+HOSTS=${HOSTS:-"jitsi.riot.im"}
+CALL_HOST=${HOSTS%% *}
+for host in $HOSTS; do
   id=$(date +%s)
   echo "===== video call alone on $host ($(date +%H:%M)) ====="
   python src/live_capture/stream_and_check.py --service other --fake-media --minutes 5 --router $ROUTER --model $MODEL \
@@ -45,9 +49,9 @@ done
 ch=$(pick_channel)
 if [ -n "$ch" ]; then
   id=$(date +%s)
-  echo "===== video call (meet.ffmuc.net) + twitch/$ch ($(date +%H:%M)) ====="
+  echo "===== video call ($CALL_HOST) + twitch/$ch ($(date +%H:%M)) ====="
   python src/live_capture/stream_and_check.py --service twitch --url "https://www.twitch.tv/$ch" --fake-media --minutes 6 \
-    --router $ROUTER --model $MODEL --second-url "$(room meet.ffmuc.net $id a)" --third-url "$(room meet.ffmuc.net $id b)"
+    --router $ROUTER --model $MODEL --second-url "$(room $CALL_HOST $id a)" --third-url "$(room $CALL_HOST $id b)"
 else
   echo "no Twitch channel live; skipping call + Twitch"
 fi
