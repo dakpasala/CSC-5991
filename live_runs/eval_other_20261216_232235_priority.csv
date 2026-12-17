@@ -1,0 +1,3 @@
+time_s,window_index,event,label,confidence,flow_id,protocol,server_port,window_bytes,reason
+53.4,4,on,youtube_tcp,0.9972,5347fa3d,tcp,443,5015472,"connection's own label, 5 of the last 8 windows"
+306.2,,off,youtube_tcp,,5347fa3d,tcp,443,0,connection closed

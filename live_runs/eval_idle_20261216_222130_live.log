@@ -1,0 +1,62 @@
+[window   0 |     0-   10s] youtube_tcp   1.00  |  11982 pkts, udp 0.00 | no video
+      connections in window 0: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 0.82 | tcp/443 5.4MB youtube_tcp 0.92
+[window   1 |    10-   20s] youtube_tcp   0.93  |  11924 pkts, udp 0.00 | no video
+      connections in window 1: tcp/443 5.4MB youtube_tcp 0.80 | tcp/443 5.4MB youtube_tcp 0.69 | tcp/443 5.4MB youtube_tcp 0.97
+[window   2 |    20-   30s] youtube_tcp   0.79  |  12004 pkts, udp 0.00 | no video
+      connections in window 2: tcp/443 5.4MB youtube_tcp 0.74 | tcp/443 5.4MB youtube_tcp 0.98 | tcp/443 5.4MB youtube_tcp 0.74
+[window   3 |    30-   40s] youtube_tcp   0.93  |  11890 pkts, udp 0.00 | no video
+      connections in window 3: tcp/443 5.4MB youtube_tcp 0.80 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 0.80
+[window   4 |    40-   50s] youtube_tcp   0.92  |  11864 pkts, udp 0.00 | no video
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow d473b12c (server port 443), 5.4 MB in window 4, confidence 0.98
+      connections in window 4: tcp/443 5.4MB youtube_tcp 0.75 | tcp/443 5.4MB youtube_tcp 0.79 | tcp/443 5.4MB youtube_tcp 0.98
+[window   5 |    50-   60s] youtube_tcp   0.99  |  11928 pkts, udp 0.00 | no video
+      connections in window 5: tcp/443 5.4MB youtube_tcp 0.80 | tcp/443 5.4MB youtube_tcp 0.84 | tcp/443 5.4MB youtube_tcp 0.98
+[window   6 |    60-   70s] youtube_tcp   0.94  |  11907 pkts, udp 0.00 | no video
+      connections in window 6: tcp/443 5.4MB youtube_tcp 0.80 | tcp/443 5.4MB youtube_tcp 0.80 | tcp/443 5.4MB youtube_tcp 0.98
+[window   7 |    70-   80s] youtube_tcp   0.89  |  11908 pkts, udp 0.00 | no video
+      connections in window 7: tcp/443 5.4MB youtube_tcp 0.79 | tcp/443 5.4MB youtube_tcp 0.98 | tcp/443 5.4MB youtube_tcp 0.72
+[window   8 |    80-   90s] youtube_tcp   0.58  |  11985 pkts, udp 0.00 | no video
+      connections in window 8: tcp/443 5.4MB youtube_tcp 0.79 | tcp/443 5.4MB youtube_tcp 0.98 | tcp/443 5.4MB youtube_tcp 0.76
+[window   9 |    90-  100s] youtube_tcp   1.00  |  11944 pkts, udp 0.00 | no video
+      connections in window 9: tcp/443 5.4MB youtube_tcp 0.85 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 0.81
+[window  10 |   100-  110s] youtube_tcp   0.92  |  11839 pkts, udp 0.00 | no video
+      connections in window 10: tcp/443 5.4MB youtube_tcp 0.84 | tcp/443 5.4MB youtube_tcp 0.59 | tcp/443 5.3MB youtube_tcp 0.98
+[window  11 |   110-  120s] youtube_tcp   0.90  |  11980 pkts, udp 0.00 | no video
+      connections in window 11: tcp/443 5.4MB youtube_tcp 0.98 | tcp/443 5.4MB youtube_tcp 0.84 | tcp/443 5.4MB youtube_tcp 0.79
+[window  12 |   120-  130s] youtube_tcp   1.00  |  11860 pkts, udp 0.00 | no video
+      connections in window 12: tcp/443 5.4MB youtube_tcp 0.76 | tcp/443 5.4MB youtube_tcp 0.83 | tcp/443 5.4MB youtube_tcp 0.99
+[window  13 |   130-  140s] youtube_tcp   0.89  |  11910 pkts, udp 0.00 | no video
+      connections in window 13: tcp/443 5.4MB youtube_tcp 0.82 | tcp/443 5.4MB youtube_tcp 0.78 | tcp/443 5.4MB youtube_tcp 0.97
+[window  14 |   140-  150s] youtube_tcp   0.70  |  12047 pkts, udp 0.00 | no video
+      connections in window 14: tcp/443 5.4MB youtube_tcp 0.98 | tcp/443 5.4MB youtube_tcp 0.80 | tcp/443 5.4MB youtube_tcp 0.81
+[window  15 |   150-  160s] youtube_tcp   0.97  |  11888 pkts, udp 0.00 | no video
+      connections in window 15: tcp/443 5.4MB youtube_tcp 0.79 | tcp/443 5.4MB youtube_tcp 0.84 | tcp/443 5.3MB youtube_tcp 0.99
+[window  16 |   160-  170s] youtube_tcp   0.98  |  11930 pkts, udp 0.00 | no video
+      connections in window 16: tcp/443 5.4MB youtube_tcp 0.83 | tcp/443 5.4MB youtube_tcp 0.97 | tcp/443 5.4MB youtube_tcp 0.76
+[window  17 |   170-  180s] youtube_tcp   0.91  |  11927 pkts, udp 0.00 | no video
+      connections in window 17: tcp/443 5.4MB youtube_tcp 0.80 | tcp/443 5.4MB youtube_tcp 0.70 | tcp/443 5.4MB youtube_tcp 0.99
+[window  18 |   180-  190s] youtube_tcp   0.93  |  11864 pkts, udp 0.00 | no video
+      connections in window 18: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 0.73 | tcp/443 5.4MB youtube_tcp 0.74
+[window  19 |   190-  200s] amazon        0.54  |  11890 pkts, udp 0.00 | no video
+      connections in window 19: tcp/443 5.4MB youtube_tcp 0.80 | tcp/443 5.4MB youtube_tcp 0.73 | tcp/443 5.4MB youtube_tcp 0.99
+[window  20 |   200-  210s] youtube_tcp   0.96  |  11928 pkts, udp 0.00 | no video
+      connections in window 20: tcp/443 5.4MB youtube_tcp 0.78 | tcp/443 5.4MB youtube_tcp 0.72 | tcp/443 5.4MB youtube_tcp 0.98
+[window  21 |   210-  220s] youtube_tcp   0.92  |  11899 pkts, udp 0.00 | no video
+      connections in window 21: tcp/443 5.4MB youtube_tcp 0.97 | tcp/443 5.4MB youtube_tcp 0.78 | tcp/443 5.4MB youtube_tcp 0.72
+[window  22 |   220-  230s] netflix       0.52  |  11854 pkts, udp 0.00 | no video
+      connections in window 22: tcp/443 5.4MB youtube_tcp 0.81 | tcp/443 5.4MB youtube_tcp 0.72 | tcp/443 5.3MB youtube_tcp 0.98
+[window  23 |   230-  240s] youtube_tcp   0.98  |  11916 pkts, udp 0.00 | no video
+      connections in window 23: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 0.73 | tcp/443 5.4MB youtube_tcp 0.80
+[window  24 |   240-  250s] youtube_tcp   1.00  |  11829 pkts, udp 0.00 | no video
+      connections in window 24: tcp/443 5.4MB youtube_tcp 0.72 | tcp/443 5.4MB youtube_tcp 0.81 | tcp/443 5.4MB youtube_tcp 0.97
+[window  25 |   250-  260s] amazon        1.00  |  11879 pkts, udp 0.00 | no video
+      connections in window 25: tcp/443 5.4MB youtube_tcp 0.80 | tcp/443 5.4MB youtube_tcp 0.73 | tcp/443 5.4MB youtube_tcp 0.98
+[window  26 |   260-  270s] youtube_tcp   0.96  |  11959 pkts, udp 0.00 | no video
+      connections in window 26: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 0.73 | tcp/443 5.4MB youtube_tcp 0.80
+[window  27 |   270-  280s] youtube_tcp   0.93  |  11835 pkts, udp 0.00 | no video
+      connections in window 27: tcp/443 5.4MB youtube_tcp 0.72 | tcp/443 5.4MB youtube_tcp 0.78 | tcp/443 5.3MB youtube_tcp 0.99
+[window  28 |   280-  290s] youtube_tcp   0.95  |  11974 pkts, udp 0.00 | no video
+[window  29 |   290-  300s] youtube_tcp   0.81  |   3860 pkts, udp 0.00 | no video
+    ■ PRIORITY OFF [youtube_tcp] tcp flow d473b12c (server port 443): connection closed
+      connections in window 28: tcp/443 5.4MB youtube_tcp 0.98 | tcp/443 5.4MB youtube_tcp 0.80 | tcp/443 5.4MB youtube_tcp 0.73
+      connections in window 29: tcp/443 1.8MB youtube_tcp 1.00 | tcp/443 1.8MB youtube_tcp 1.00 | tcp/443 1.7MB youtube_tcp 1.00

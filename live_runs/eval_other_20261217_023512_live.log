@@ -1,0 +1,11 @@
+[window   0 |     0-   10s] youtube_tcp   0.61  |   3499 pkts, udp 0.48 | no video
+[window   1 |    10-   20s] netflix       0.90  |   2621 pkts, udp 0.00 | no video
+[window   2 |    20-   30s] netflix       0.91  |   5122 pkts, udp 0.00 | no video
+[window   3 |    30-   40s] netflix       0.95  |   3993 pkts, udp 0.00 | no video
+[window   4 |    40-   50s] netflix       0.72  |     14 pkts, udp 0.00 | no video
+[window   5 |    50-   60s] youtube_tcp   0.67  |     84 pkts, udp 0.50 | no video
+[window   6 |    60-   70s] youtube_tcp   0.99  |     25 pkts, udp 0.12 | no video
+      connections in window 0: udp/443 1.9MB youtube_quic 1.00 | tcp/22 0.2MB netflix 0.61 | tcp/22 0.2MB netflix 0.61 | tcp/22 0.1MB netflix 0.62 | tcp/22 0.1MB netflix 0.71 | tcp/22 0.1MB netflix 0.56
+      connections in window 1: tcp/22 0.2MB youtube_tcp 0.55 | tcp/22 0.2MB netflix 0.70 | tcp/22 0.2MB netflix 0.63 | tcp/22 0.2MB netflix 0.64 | tcp/22 0.2MB netflix 0.75 | tcp/22 0.2MB netflix 0.63
+      connections in window 2: tcp/22 1.5MB twitch 0.42 | tcp/22 0.8MB youtube_tcp 0.65 | tcp/22 0.5MB youtube_tcp 0.96 | tcp/22 0.3MB youtube_tcp 0.63 | tcp/22 0.3MB youtube_tcp 0.56 | tcp/22 0.2MB youtube_tcp 0.81
+      connections in window 3: tcp/22 1.3MB youtube_tcp 0.54 | tcp/22 1.1MB netflix 0.43 | tcp/22 0.7MB youtube_tcp 0.82
