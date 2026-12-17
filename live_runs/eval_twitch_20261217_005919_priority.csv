@@ -1,5 +1,0 @@
-time_s,window_index,event,label,confidence,flow_id,protocol,server_port,window_bytes,reason
-50.2,4,on,youtube_tcp,0.9924,45ac0683,tcp,443,5197764,"connection's own label, 5 of the last 8 windows"
-165.3,,off,twitch,,45ac0683,tcp,443,0,connection closed
-220.0,21,on,twitch,0.9940,7313d7c7,tcp,443,10491387,"connection's own label, 5 of the last 8 windows"
-358.3,,off,twitch,,7313d7c7,tcp,443,0,connection closed

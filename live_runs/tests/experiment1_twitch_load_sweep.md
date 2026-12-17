@@ -55,3 +55,5 @@ was tagged for priority at 50–80 s in all 20 runs. Priority-marked traffic per
 
 One run per cell; downloads only from distant servers; Twitch only. A follow-up would use a slower line or
 nearby senders to put the video under real pressure, and repeat the 128–512 levels.
+
+Raw run files (eval_*, logs) are in git commit `48c216c`.

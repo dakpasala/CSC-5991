@@ -53,3 +53,5 @@ connection was tagged in one run (Twitch, +50 ms); `live-router` CPU stayed at 0
   timing (Twitch) degrades on slow or lossy paths, while a mislabel between video services (`twitch` →
   `youtube_tcp`) still leaves priority possible if confidence stays high. Limitation: one run per condition;
   impairment was added only in the download direction.
+
+Raw run files (eval_*, logs) are in git commit `48c216c`.

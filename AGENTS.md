@@ -612,6 +612,13 @@ the counting moved to buffers.
     ground truth (low-quality Twitch stream = busiest TCP connection). `src/scripts/feature_drift.py`: shape
     features drifted too (KS D ~0.45); fingerprints recorded live only in 7 QUIC runs. `src/compare_algorithms.py`:
     XGBoost best (0.963), LightGBM 0.958 at 5 MB, logistic regression 0.72.
+  - Night experiments 2026-12-16/17 (`live_runs/tests/experiment{1,2,3}_*.md`; scripts `run_load_sweep.sh`,
+    `run_rate_limited_downloads.sh`, `run_video_call.sh`, `run_network_impairment.sh`; eval flags `--download-rate`,
+    `--fake-media`; summary `downloads_connected_*`; `router/netem.sh up <delay> <loss>|down` needs kmod-netem,
+    installed 2026-12-16, test runs only, conflicts with qos.sh). Load sweep 0→512 downloads: no priority benefit
+    (Twitch never starved), capture drops ~10 % at 512 where Twitch's label fails. Rate-limited downloads at 1–16
+    Mbit/s read youtube_tcp and get tagged; Jitsi call (jitsi.riot.im works headless) reads youtube_quic, untagged
+    only by port. netem: Vimeo robust; Twitch fails at +100 ms / 5 % loss.
   - `--twitch-quality Q` (160p30 … chunked) sets the Twitch player's remembered quality (localStorage
     `video-quality` on twitch.tv) before loading; `src/live_capture/run_twitch_quality.sh [channel]`
     sweeps 6 qualities. Result (nickeh30): own label `youtube_tcp` at ≤480p (≤1.4 Mbit/s), `twitch` at

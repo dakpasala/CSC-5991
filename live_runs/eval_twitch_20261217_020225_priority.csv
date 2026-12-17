@@ -1,3 +1,0 @@
-time_s,window_index,event,label,confidence,flow_id,protocol,server_port,window_bytes,reason
-60.0,5,on,twitch,0.9961,8bf61d4f,tcp,443,10409884,"connection's own label, 5 of the last 8 windows"
-452.8,,off,twitch,,8bf61d4f,tcp,443,0,connection closed

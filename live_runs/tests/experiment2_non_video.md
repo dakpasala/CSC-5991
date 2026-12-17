@@ -78,3 +78,5 @@ Twitch run didn't happen: the call failed on ffmuc, and no Twitch channel was li
 | Light browsing (8 loops of 100–300 KB requests), idle, internet radio | never tagged | `qos_priority_results.md` runs 4–5 |
 | Unseen video (Vimeo) | labeled `youtube_tcp`, tagged in ~50 s (correct for QoS) | `repeats_and_open_world.md` |
 | No-model baseline (volume only) | 2.4× the false tags at the same floor, or misses low-bitrate video | `baselines_drift_algorithms.md` §1 |
+
+Raw run files (eval_*, logs) are in git commit `48c216c`.

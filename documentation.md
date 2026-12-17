@@ -1046,6 +1046,19 @@ live runs, "3 of 4" would tag in 20 s instead of 40 s at ~70 % more false tags (
 - **Algorithms** (`src/compare_algorithms.py`): XGBoost 0.963, LightGBM 0.958 (5 MB), CatBoost 0.958, random forest
   0.957, neural net 0.942, decision tree 0.939, logistic regression 0.724.
 
+### Night experiments (2026-12-16/17): load sweep, non-video traffic, bad networks
+
+- **Experiment 1, Twitch under load** (`live_runs/tests/experiment1_twitch_load_sweep.md`): 0 → 512 downloads, cake at
+  500 Mbit/s, priority off vs on. Twitch kept ~8 Mbit/s and 1080p either way (priority had nothing to protect).
+  `live-router` levels off at ~1.3 cores with flat memory (~111 MB); capture drops grow with connections (0 % at 8,
+  ~2 % at 64, ~8 % at 256, ~10 % at 512), and at ~10 % Twitch's label slides to `youtube_tcp`.
+- **Experiment 2, non-video traffic** (`live_runs/tests/experiment2_non_video.md`): downloads held at 1–16 Mbit/s are
+  labeled `youtube_tcp` and 12 of 18 got priority (only the 25 Mbit/s cap stops them); a Jitsi video call reads as
+  `youtube_quic` and escaped priority only through the port check (UDP 30300).
+- **Experiment 3, delay and loss** (`live_runs/tests/experiment3_network_impairment.md`, `router/netem.sh`, kmod-netem
+  installed on the router): Vimeo unaffected up to +200 ms and 5 % loss; Twitch lost confidence at +100 ms and 5 %
+  loss (never tagged in those runs).
+
 ## Current status
 
 - **Final model:** `final_shape_streaming`. 28 traffic-shape statistics, 0 buffers, no per-flow

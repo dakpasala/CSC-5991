@@ -272,6 +272,10 @@ Trains plain single XGBoost models in minutes. The test sessions are the same as
   - Baseline/drift/algorithms (`live_runs/tests/baselines_drift_algorithms.md`): a volume-only rule tags 2.4×
     more non-video or misses low-bitrate video; shape features drifted too (KS ~0.45), so the claim is that the
     shape model is robust to drift; XGBoost 0.963 > LightGBM/CatBoost/RF ~0.958 > MLP/tree ~0.94 > logreg 0.72.
+  - Night experiments (`live_runs/tests/experiment{1,2,3}_*.md`): Twitch with 0→512 downloads at 500 Mbit kept
+    1080p with or without priority; capture drops reach ~10 % at 512 downloads and then labels fail. Downloads held
+    at 1–16 Mbit/s are tagged as video (12/18); a Jitsi call reads `youtube_quic` (untagged only by port).
+    `router/netem.sh` (kmod-netem): Twitch fails at +100 ms or 5 % loss, Vimeo robust.
   - Bandwidth effect: 3 A/B pairs (YouTube + light traffic, 2 Mbit) showed no consistent benefit (the link
     never filled). With untaggable port-8080 downloads filling 20 Mbit (`run_qos_benefit.sh`), 6 pairs with
     YouTube over QUIC showed no consistent benefit (QUIC re-buffers at 2–6 Mbit/s on its own); Twitch at
