@@ -17,6 +17,12 @@ MINUTES=${MINUTES:-5}
 TWITCH_CHANNEL=${TWITCH_CHANNEL:-summit1g}
 VIMEO=https://player.vimeo.com/video/1084537?autoplay=1\&muted=1
 CONDITIONS=${CONDITIONS:-"0ms,0% 50ms,0% 100ms,0% 200ms,0% 0ms,1% 0ms,2% 0ms,5%"}
+# Default: Twitch (live channel) and Vimeo. SERVICE=<name> VIDEO_URL=<url> runs only that video instead,
+# e.g. with EVAL_ARGS="--attach 127.0.0.1:9222" for a signed-in service.
+SERVICE=${SERVICE:-}
+VIDEO_URL=${VIDEO_URL:-}
+EVAL_ARGS=${EVAL_ARGS:-}
+LOG=${LOG:-network_impairment}
 
 gro=$(ssh $ROUTER 'ethtool -k eth1 | grep generic-receive; ethtool -k lan2 | grep generic-receive')
 echo "$gro"
@@ -33,6 +39,13 @@ trap 'ssh $ROUTER "sh /root/csc5991/netem.sh down" > /dev/null; echo "netem remo
 for c in $CONDITIONS; do
   delay=${c%,*}; loss=${c#*,}
   ssh $ROUTER "sh /root/csc5991/netem.sh up $delay $loss"
+  if [ -n "$SERVICE" ]; then
+    echo "===== delay $delay loss $loss: $SERVICE ${VIDEO_URL##*/} ($(date +%H:%M)) ====="
+    # shellcheck disable=SC2086
+    python src/live_capture/stream_and_check.py --service "$SERVICE" --url "$VIDEO_URL" $EVAL_ARGS --minutes "$MINUTES" \
+      --router $ROUTER --model $MODEL
+    continue
+  fi
   echo "===== delay $delay loss $loss: twitch/$TWITCH_CHANNEL ($(date +%H:%M)) ====="
   python src/live_capture/stream_and_check.py --service twitch --url "https://www.twitch.tv/$TWITCH_CHANNEL" \
     --minutes "$MINUTES" --router $ROUTER --model $MODEL
@@ -40,4 +53,4 @@ for c in $CONDITIONS; do
   python src/live_capture/stream_and_check.py --service other --url "$VIMEO" --minutes "$MINUTES" --router $ROUTER --model $MODEL
 done
 echo "===== ALL DONE ($(date +%H:%M)) ====="
-} 2>&1 | tee live_runs/network_impairment.log
+} 2>&1 | tee "live_runs/$LOG.log"

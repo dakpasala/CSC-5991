@@ -97,7 +97,7 @@ import pandas as pd
 # Kick, ...), for the open-world test: there is no right label, so accuracy is
 # not scored; what matters is which label each connection gets and whether it
 # is prioritized.
-EXPECTED = {"youtube": "youtube_quic", "twitch": "twitch", "idle": None, "other": None}
+EXPECTED = {"youtube": "youtube_quic", "twitch": "twitch", "netflix": "netflix", "amazon": "amazon", "idle": None, "other": None}
 REMOTE_DIR = "/root/csc5991"
 
 
@@ -191,9 +191,59 @@ def stop_live_router(target, pid):
 # microphone (a moving test pattern and a tone) and allows them without asking,
 # so two browsers can hold a real video call (e.g. a Jitsi room).
 FAKE_MEDIA = False
+# --attach HOST:PORT: drive an already-running, signed-in Google Chrome
+# (started by src/live_capture/signed_in_chrome.sh with remote debugging)
+# instead of launching headless Chromium. Netflix and Prime Video need it
+# (Chromium has no Widevine DRM), and signed-in YouTube isn't stopped the way
+# headless signed-out playback is. Each player gets its own tab, and only that
+# tab is ever closed: the browser and its logins stay up between runs.
+ATTACH = None
+
+
+def _attached_browser(chromedriver):
+    from selenium import webdriver
+    from selenium.common.exceptions import SessionNotCreatedException
+    from selenium.webdriver.chrome.service import Service
+
+    opts = webdriver.ChromeOptions()
+    opts.debugger_address = ATTACH
+    try:
+        driver = webdriver.Chrome(service=Service(chromedriver), options=opts)
+    except SessionNotCreatedException:
+        # The system chromedriver matches Chromium, not necessarily Google
+        # Chrome's version; Selenium Manager fetches a matching one.
+        opts.binary_location = "/usr/bin/google-chrome"
+        driver = webdriver.Chrome(options=opts)
+    driver.switch_to.new_window("tab")
+    driver.execute_cdp_cmd("Network.enable", {})
+    driver.execute_cdp_cmd("Network.setCacheDisabled", {"cacheDisabled": True})
+    driver.execute_cdp_cmd("Network.setBypassServiceWorker", {"bypass": True})
+    return driver
+
+
+def close_browser(driver):
+    """Quit a launched browser; for an attached one, close only this player's
+    tab and stop its chromedriver, leaving Chrome running."""
+    if driver is None:
+        return
+    if not ATTACH:
+        driver.quit()
+        return
+    try:
+        driver.close()
+    except Exception:
+        pass
+    try:
+        driver.service.stop()
+    except Exception:
+        pass
 
 
 def open_browser(disable_quic, chromium, chromedriver):
+    if ATTACH:
+        # QUIC can only be switched when Chrome starts: signed_in_chrome.sh
+        # restarts it with --disable-quic for YouTube-over-TCP runs.
+        return _attached_browser(chromedriver)
     from selenium import webdriver  # noqa: E402 (only needed when actually playing)
     from selenium.webdriver.chrome.service import Service
 
@@ -269,7 +319,12 @@ def set_twitch_quality(driver, quality):
     return False
 
 
-GATE_BUTTON_TEXTS = ("Accept all", "Reject all", "I agree", "Start Watching", "Accept", "Proceed", "Skip", "Skip Ad", "Skip Ads")
+GATE_BUTTON_TEXTS = ("Accept all", "Reject all", "I agree", "Start Watching", "Accept", "Proceed", "Skip", "Skip Ad", "Skip Ads",
+                     # signed-in Netflix / Prime Video: resume prompts and "are you still watching?"
+                     "Continue Watching", "Continue watching", "Resume", "Watch now", "Play", "Play from beginning")
+# Netflix's "Who's watching?" picker and Prime Video's play button aren't <button>s.
+GATE_SELECTORS = ('[data-uia="profile-link"]', "a.profile-link", '[data-automation-id="play-button"]',
+                  '[data-testid="play-button"]', '[data-uia="player-blocked-play"]')
 
 
 def click_through_gates(driver):
@@ -285,6 +340,15 @@ def click_through_gates(driver):
                 return text
             except Exception:
                 pass
+    if ATTACH:  # only the signed-in services use these
+        for css in GATE_SELECTORS:
+            for el in driver.find_elements(By.CSS_SELECTOR, css)[:1]:
+                try:
+                    el.click()
+                    time.sleep(2)
+                    return css
+                except Exception:
+                    pass
     return None
 
 
@@ -711,7 +775,7 @@ class SecondPlayer(threading.Thread):
                         print(f"  {self.name}: too many browser errors, giving up")
                         return
                     try:
-                        self.driver.quit()
+                        close_browser(self.driver)
                     except Exception:
                         pass
                     try:
@@ -748,7 +812,7 @@ class SecondPlayer(threading.Thread):
         self.join(15)
         if self.driver:
             try:
-                self.driver.quit()
+                close_browser(self.driver)
             except Exception:
                 pass
 
@@ -911,7 +975,7 @@ def rebuild_summary(path, warmup_windows, min_packets):
 
     rows = []
     for pred in sorted(glob.glob("live_runs/eval_*.csv")):
-        m = re.fullmatch(r"live_runs/eval_((idle|youtube|twitch|other)(_tcp)?_\d{8}_\d{6})\.csv", pred)
+        m = re.fullmatch(r"live_runs/eval_((idle|youtube|twitch|netflix|amazon|other)(_tcp)?_\d{8}_\d{6})\.csv", pred)
         if not m:
             continue  # _stats/_timeline/_scored/_perf companions, and the summary itself
         tag, service, tcp = m.group(1), m.group(2), bool(m.group(3))
@@ -985,6 +1049,10 @@ def main():
     parser.add_argument("--light-traffic", type=int, default=0, metavar="N",
                         help="N background loops of small requests (web pages, 100-300 KB), each pausing 1-5 s "
                              "between requests; starts --competing-after seconds into playback")
+    parser.add_argument("--attach", metavar="HOST:PORT",
+                        help="drive an already-running signed-in Google Chrome (remote debugging, e.g. 127.0.0.1:9222, "
+                             "started by signed_in_chrome.sh) instead of headless Chromium; needed for netflix/amazon. "
+                             "With --disable-quic, Chrome must have been started with QUIC off")
     parser.add_argument("--fake-media", action="store_true",
                         help="give every browser a fake camera and microphone (for video calls: --service other "
                              "--url <call room> --second-url <same room> makes a two-person call)")
@@ -1004,8 +1072,11 @@ def main():
     parser.add_argument("--rebuild-summary", action="store_true", help="recreate live_runs/eval_summary.csv from every run's saved files, then exit")
     parser.add_argument("--score", metavar="PREDICTIONS_CSV", help="only score an existing predictions file (no browser, no router)")
     args = parser.parse_args()
-    global FAKE_MEDIA
+    global FAKE_MEDIA, ATTACH
     FAKE_MEDIA = args.fake_media
+    ATTACH = args.attach
+    if args.service in ("netflix", "amazon") and not ATTACH:
+        parser.error(f"--service {args.service} needs --attach (a signed-in Google Chrome; Chromium has no DRM)")
     # --min-packets is given per 10-second window; a shorter window sees
     # proportionally fewer packets from the same traffic.
     args.min_packets = max(1, round(args.min_packets * args.window_seconds / 10))
@@ -1164,7 +1235,7 @@ def main():
                         print("  too many browser errors; ending the run early (the router's files are still collected)")
                         break
                     try:
-                        driver.quit()
+                        close_browser(driver)
                     except Exception:
                         pass
                     print(f"  restarting the browser ({browser_errors}/3) ...")
@@ -1205,7 +1276,7 @@ def main():
                         # arrived with almost no network traffic (median 27
                         # packets/window, even after disabling the HTTP cache).
                         try:
-                            driver.quit()
+                            close_browser(driver)
                         except Exception:
                             pass
                         driver = open_browser(args.disable_quic, args.chromium, args.chromedriver)
@@ -1243,7 +1314,7 @@ def main():
                             if errored:
                                 print(f"  player error; restarting in a fresh browser ({reloads}/3) ...")
                                 try:
-                                    driver.quit()
+                                    close_browser(driver)
                                 except Exception:
                                     pass
                                 driver = open_browser(args.disable_quic, args.chromium, args.chromedriver)
@@ -1285,7 +1356,7 @@ def main():
                   f"{player.reloads} reloads, {player.crashes} browser restarts")
         if driver:
             try:
-                driver.quit()
+                close_browser(driver)
             except Exception:
                 pass
         if pid:

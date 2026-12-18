@@ -16,6 +16,8 @@
 # Run on the Linux box from the repo root, in tmux:
 #   bash src/live_capture/run_load_sweep.sh
 # Override: LEVELS="0 64 256" RATE=300Mbit MINUTES=6 TWITCH_CHANNEL=xqc ...
+# Another service (signed-in Chrome, see run_signed_in_experiments.sh):
+#   SERVICE=netflix VIDEO_URL=https://www.netflix.com/watch/<id> EVAL_ARGS="--attach 127.0.0.1:9222" LOG=load_sweep_netflix ...
 # Output: live_runs/load_sweep.log, marking counters in live_runs/load_sweep_counters.txt.
 # Shaping is removed at the end, and on Ctrl+C.
 cd "$(dirname "$0")/../.." || exit 1
@@ -25,6 +27,10 @@ ROUTER=root@192.168.1.1
 RATE=${RATE:-500Mbit}
 MINUTES=${MINUTES:-6}
 LEVELS=${LEVELS:-"0 2 4 8 16 32 64 128 256 512"}
+SERVICE=${SERVICE:-twitch}   # twitch picks a live channel; anything else plays VIDEO_URL
+VIDEO_URL=${VIDEO_URL:-}
+EVAL_ARGS=${EVAL_ARGS:-}     # e.g. --attach 127.0.0.1:9222 --disable-quic
+LOG=${LOG:-load_sweep}
 
 pick_channel() {
   for ch in ${TWITCH_CHANNEL:-} summit1g xqc zackrawrr tfue hasanabi kaicenat jynxzi; do
@@ -54,21 +60,27 @@ for n in $LEVELS; do
   order="A B"; [ $((i % 2)) = 1 ] && order="B A"
   i=$((i + 1))
   for side in $order; do
-    ch=$(pick_channel)
-    if [ -z "$ch" ]; then echo "no Twitch channel live; stopping"; break 2; fi
+    if [ "$SERVICE" = twitch ]; then
+      ch=$(pick_channel)
+      if [ -z "$ch" ]; then echo "no Twitch channel live; stopping"; break 2; fi
+      url="https://www.twitch.tv/$ch"
+    else
+      url=$VIDEO_URL; ch=$SERVICE
+    fi
     ssh $ROUTER "RATE=$RATE sh /root/csc5991/qos.sh up" > /dev/null   # also resets the marking counter
-    echo "===== $n downloads, $side ($([ $side = B ] && echo 'priority ENFORCED' || echo 'no priority')), $RATE, twitch/$ch ($(date +%H:%M)) ====="
+    echo "===== $n downloads, $side ($([ $side = B ] && echo 'priority ENFORCED' || echo 'no priority')), $RATE, $SERVICE ${url##*/} ($(date +%H:%M)) ====="
     extra=()
     [ $side = B ] && extra+=(--enforce)
     [ "$n" -gt 0 ] && extra+=(--competing-downloads "$n" --competing-after 60 --competing-url "$URLS")
-    python src/live_capture/stream_and_check.py --service twitch --url "https://www.twitch.tv/$ch" \
+    # shellcheck disable=SC2086
+    python src/live_capture/stream_and_check.py --service "$SERVICE" --url "$url" $EVAL_ARGS \
       --minutes "$MINUTES" --router $ROUTER --model model/final_shape_streaming.json "${extra[@]}"
     if [ $side = B ]; then
       echo "$(date +%H:%M) $n downloads: $(ssh $ROUTER 'nft list chain inet csc5991 forward_mark' | grep -o 'counter.*')" \
-        | tee -a live_runs/load_sweep_counters.txt
+        | tee -a "live_runs/${LOG}_counters.txt"
     fi
     if ! ssh $ROUTER 'true'; then echo "router unreachable after $n downloads; stopping"; break 2; fi
   done
 done
 echo "===== ALL DONE ($(date +%H:%M)) ====="
-} 2>&1 | tee live_runs/load_sweep.log
+} 2>&1 | tee "live_runs/$LOG.log"

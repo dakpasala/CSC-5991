@@ -20,8 +20,14 @@ MODEL=model/final_shape_streaming.json
 TWITCH_CHANNEL=${TWITCH_CHANNEL:-summit1g}
 VIMEO=https://player.vimeo.com/video/1084537?autoplay=1\&muted=1
 # curl --limit-rate is in bytes/s: 125K = 1 Mbit/s
-RATES=${RATES:-"125K 250K 500K 1M 2M 4M"}
+RATES=${RATES-"125K 250K 500K 1M 2M 4M"}   # RATES="" skips part A
 VIDEO_RATES=${VIDEO_RATES:-"500K 1M"}
+# Part B plays Twitch and Vimeo by default; SERVICE=<name> VIDEO_URL=<url> plays only that video
+# (RATES="" skips part A), e.g. with EVAL_ARGS="--attach 127.0.0.1:9222" for a signed-in service.
+SERVICE=${SERVICE:-}
+VIDEO_URL=${VIDEO_URL:-}
+EVAL_ARGS=${EVAL_ARGS:-}
+LOG=${LOG:-rate_limited_downloads}
 
 gro=$(ssh $ROUTER 'ethtool -k eth1 | grep generic-receive; ethtool -k lan2 | grep generic-receive')
 echo "$gro"
@@ -39,6 +45,13 @@ for rate in $RATES; do
     --competing-downloads 3 --download-rate "$rate" --competing-after 5
 done
 for rate in $VIDEO_RATES; do
+  if [ -n "$SERVICE" ]; then
+    echo "===== part B: $SERVICE ${VIDEO_URL##*/} + 3 downloads at $rate/s ($(date +%H:%M)) ====="
+    # shellcheck disable=SC2086
+    python src/live_capture/stream_and_check.py --service "$SERVICE" --url "$VIDEO_URL" $EVAL_ARGS \
+      --minutes 6 --router $ROUTER --model $MODEL --competing-downloads 3 --download-rate "$rate" --competing-after 60
+    continue
+  fi
   echo "===== part B: twitch/$TWITCH_CHANNEL + 3 downloads at $rate/s ($(date +%H:%M)) ====="
   python src/live_capture/stream_and_check.py --service twitch --url "https://www.twitch.tv/$TWITCH_CHANNEL" \
     --minutes 6 --router $ROUTER --model $MODEL --competing-downloads 3 --download-rate "$rate" --competing-after 60
@@ -47,4 +60,4 @@ for rate in $VIDEO_RATES; do
     --minutes 6 --router $ROUTER --model $MODEL --competing-downloads 3 --download-rate "$rate" --competing-after 60
 done
 echo "===== ALL DONE ($(date +%H:%M)) ====="
-} 2>&1 | tee live_runs/rate_limited_downloads.log
+} 2>&1 | tee "live_runs/$LOG.log"
