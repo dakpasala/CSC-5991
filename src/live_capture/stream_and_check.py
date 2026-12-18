@@ -320,8 +320,11 @@ def set_twitch_quality(driver, quality):
 
 
 GATE_BUTTON_TEXTS = ("Accept all", "Reject all", "I agree", "Start Watching", "Accept", "Proceed", "Skip", "Skip Ad", "Skip Ads",
-                     # signed-in Netflix / Prime Video: resume prompts and "are you still watching?"
-                     "Continue Watching", "Continue watching", "Resume", "Watch now", "Play", "Play from beginning")
+                     # signed-in Netflix / Prime Video. Start-over buttons come before "Resume": the sites
+                     # resume where the last run stopped, so every run would otherwise play later content
+                     # and a 2 h title would end partway through a service's ~3 h of runs.
+                     "Start over", "Play from beginning", "Watch from beginning", "Continue Watching",
+                     "Continue watching", "Watch now", "Play", "Resume")
 # Netflix's "Who's watching?" picker and Prime Video's play button aren't <button>s.
 GATE_SELECTORS = ('[data-uia="profile-link"]', "a.profile-link", '[data-automation-id="play-button"]',
                   '[data-testid="play-button"]', '[data-uia="player-blocked-play"]')

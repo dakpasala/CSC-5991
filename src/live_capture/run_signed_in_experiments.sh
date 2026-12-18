@@ -15,8 +15,8 @@
 #
 # Run on the Linux box from the repo root, in tmux, before or after the
 # professor starts Chrome:
-#   NETFLIX_URL=https://www.netflix.com/watch/<id> AMAZON_URL=https://www.amazon.com/gp/video/detail/<id> \
-#     bash src/live_capture/run_signed_in_experiments.sh
+#   bash src/live_capture/run_signed_in_experiments.sh
+# (NETFLIX_URL / AMAZON_URL / YOUTUBE_URL override the titles.)
 # Output: live_runs/{load_sweep,rate_limited_downloads,network_impairment}_<service>.log and the usual eval_* files.
 cd "$(dirname "$0")/../.." || exit 1
 source .venv/bin/activate
@@ -25,8 +25,9 @@ CTRL=/tmp/csc5991-chrome
 ATTACH=127.0.0.1:9222
 SERVICES=${SERVICES:-"netflix amazon youtube youtube_tcp"}
 # Long titles, so a run never reaches the end of the video.
-NETFLIX_URL=${NETFLIX_URL:-}
-AMAZON_URL=${AMAZON_URL:-}
+# Defaults: originals (always in the US catalog). The Irishman, 3 h 29 min; The Tomorrow War, 2 h 18 min.
+NETFLIX_URL=${NETFLIX_URL:-https://www.netflix.com/watch/80175798}
+AMAZON_URL=${AMAZON_URL:-https://www.primevideo.com/detail/0G4N6KVVTZ7YSPEAZ6UD25DEGI}
 YOUTUBE_URL=${YOUTUBE_URL:-https://www.youtube.com/watch?v=0xhzwDXfLds}
 ROUTER=root@192.168.1.1
 
