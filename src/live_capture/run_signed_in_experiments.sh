@@ -8,8 +8,11 @@
 #   Experiment 1  run_load_sweep.sh              0 -> 512 downloads, priority off/on
 #   Experiment 2  run_rate_limited_downloads.sh  video + 3 downloads at 4 and 8 Mbit/s
 #   Experiment 3  run_network_impairment.sh      7 delay/loss conditions
-# for each of SERVICES (default: netflix amazon youtube youtube_tcp). YouTube over
-# TCP asks signed_in_chrome.sh to restart Chrome with QUIC off. Before the long
+# for each of SERVICES (default: netflix amazon youtube youtube_tcp). For YouTube
+# over TCP, QUIC is blocked at the router (nftables drops forwarded UDP 443, so
+# Chrome falls back to TCP on its own, as on a network that blocks QUIC); the
+# rule is removed afterwards. (Restarting the professor's Chrome with QUIC off
+# doesn't work across users: /tmp refuses writes to another user's file.) Before the long
 # runs, each service gets a 2-minute check that it plays; a service that fails is
 # skipped. Roughly 3.3 h per service.
 #
@@ -33,14 +36,15 @@ ROUTER=root@192.168.1.1
 
 status() { echo "$(date +%H:%M) $*"; echo "$(date +%H:%M) runner: $*" >> "$CTRL/status" 2>/dev/null; }
 
-set_mode() {   # quic | noquic: ask signed_in_chrome.sh to (re)start Chrome that way, and wait for it
-  echo "$1" > "$CTRL/mode"
-  for _ in $(seq 1 60); do
-    [ "$(cat "$CTRL/mode_ok" 2>/dev/null)" = "$1" ] && curl -s "http://$ATTACH/json/version" > /dev/null && return 0
-    sleep 3
-  done
-  return 1
+quic_block() {   # on | off: drop forwarded UDP 443 at the router (test runs only)
+  if [ "$1" = on ]; then
+    ssh $ROUTER 'nft add table inet csc5991_noquic; nft add chain inet csc5991_noquic fwd "{ type filter hook forward priority -10; }"; nft add rule inet csc5991_noquic fwd udp dport 443 drop; nft add rule inet csc5991_noquic fwd udp sport 443 drop'
+  else
+    ssh $ROUTER 'nft delete table inet csc5991_noquic 2>/dev/null; true'
+  fi
 }
+trap 'quic_block off' EXIT
+quic_block off
 
 echo "waiting for the signed-in Chrome (signed_in_chrome.sh) ..."
 until [ -f "$CTRL/ready" ] && curl -s "http://$ATTACH/json/version" > /dev/null; do sleep 10; done
@@ -56,7 +60,7 @@ for svc in $SERVICES; do
     *) status "unknown service $svc, skipped"; continue ;;
   esac
   if [ -z "$url" ]; then status "$svc: no URL given (set ${svc^^}_URL), skipped"; continue; fi
-  if ! set_mode $mode; then status "$svc: Chrome didn't come back with QUIC $mode, skipped"; continue; fi
+  if [ "$mode" = noquic ]; then quic_block on; else quic_block off; fi
   args="--attach $ATTACH $extra"
 
   status "$svc: checking that it plays (2 min)"
@@ -76,7 +80,7 @@ for svc in $SERVICES; do
   status "$svc: done"
 done
 
-set_mode quic > /dev/null
+quic_block off
 ssh $ROUTER 'sh /root/csc5991/qos.sh down; sh /root/csc5991/netem.sh down' > /dev/null 2>&1
 status "all services finished"
 touch "$CTRL/done"

@@ -200,20 +200,37 @@ FAKE_MEDIA = False
 ATTACH = None
 
 
+def _matching_chromedriver():
+    """A chromedriver for the attached Chrome's exact version. The system one
+    (/usr/bin/chromedriver) belongs to Chromium and is often a few versions
+    behind Google Chrome, which chromedriver refuses to drive; the matching
+    build is fetched once from Chrome for Testing into ~/.cache/csc5991."""
+    import io
+    import json
+    import urllib.request
+    import zipfile
+
+    version = json.load(urllib.request.urlopen(f"http://{ATTACH}/json/version", timeout=10))["Browser"].split("/")[1]
+    path = os.path.expanduser(f"~/.cache/csc5991/chromedriver-{version}/chromedriver")
+    if not os.path.isfile(path):
+        url = f"https://storage.googleapis.com/chrome-for-testing-public/{version}/linux64/chromedriver-linux64.zip"
+        print(f"  fetching chromedriver {version} for the attached Chrome ...")
+        data = urllib.request.urlopen(url, timeout=120).read()
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            with open(path, "wb") as f:
+                f.write(z.read("chromedriver-linux64/chromedriver"))
+        os.chmod(path, 0o755)
+    return path
+
+
 def _attached_browser(chromedriver):
     from selenium import webdriver
-    from selenium.common.exceptions import SessionNotCreatedException
     from selenium.webdriver.chrome.service import Service
 
     opts = webdriver.ChromeOptions()
     opts.debugger_address = ATTACH
-    try:
-        driver = webdriver.Chrome(service=Service(chromedriver), options=opts)
-    except SessionNotCreatedException:
-        # The system chromedriver matches Chromium, not necessarily Google
-        # Chrome's version; Selenium Manager fetches a matching one.
-        opts.binary_location = "/usr/bin/google-chrome"
-        driver = webdriver.Chrome(options=opts)
+    driver = webdriver.Chrome(service=Service(_matching_chromedriver()), options=opts)
     driver.switch_to.new_window("tab")
     driver.execute_cdp_cmd("Network.enable", {})
     driver.execute_cdp_cmd("Network.setCacheDisabled", {"cacheDisabled": True})
@@ -241,8 +258,8 @@ def close_browser(driver):
 
 def open_browser(disable_quic, chromium, chromedriver):
     if ATTACH:
-        # QUIC can only be switched when Chrome starts: signed_in_chrome.sh
-        # restarts it with --disable-quic for YouTube-over-TCP runs.
+        # QUIC can only be switched when Chrome starts; for YouTube-over-TCP
+        # runs, run_signed_in_experiments.sh blocks UDP 443 at the router.
         return _attached_browser(chromedriver)
     from selenium import webdriver  # noqa: E402 (only needed when actually playing)
     from selenium.webdriver.chrome.service import Service
@@ -1055,7 +1072,8 @@ def main():
     parser.add_argument("--attach", metavar="HOST:PORT",
                         help="drive an already-running signed-in Google Chrome (remote debugging, e.g. 127.0.0.1:9222, "
                              "started by signed_in_chrome.sh) instead of headless Chromium; needed for netflix/amazon. "
-                             "With --disable-quic, Chrome must have been started with QUIC off")
+                             "With --disable-quic, QUIC must be blocked another way (run_signed_in_experiments.sh "
+                             "drops UDP 443 at the router)")
     parser.add_argument("--fake-media", action="store_true",
                         help="give every browser a fake camera and microphone (for video calls: --service other "
                              "--url <call room> --second-url <same room> makes a two-person call)")
