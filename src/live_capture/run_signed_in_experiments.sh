@@ -14,7 +14,8 @@
 # rule is removed afterwards. (Restarting the professor's Chrome with QUIC off
 # doesn't work across users: /tmp refuses writes to another user's file.) Before the long
 # runs, each service gets a 2-minute check that it plays; a service that fails is
-# skipped. Roughly 3.3 h per service.
+# skipped. Roughly 3.3 h per service. Then experiment 4 (OPEN_WORLD=1): one
+# 10-minute run of each unseen free video service that plays (~2 h).
 #
 # Run on the Linux box from the repo root, in tmux, before or after the
 # professor starts Chrome:
@@ -26,11 +27,16 @@ source .venv/bin/activate
 export PYTHONUNBUFFERED=1
 CTRL=/tmp/csc5991-chrome
 ATTACH=127.0.0.1:9222
-SERVICES=${SERVICES:-"netflix amazon youtube youtube_tcp"}
+# 2026-12-18: netflix and youtube (QUIC) are done; the rerun covers Prime Video
+# (the first link was a non-US version) and YouTube over TCP (the QUIC block had
+# failed), then experiment 4.
+SERVICES=${SERVICES:-"amazon youtube_tcp"}
+OPEN_WORLD=${OPEN_WORLD:-1}   # experiment 4: unseen free video services (0 = skip)
 # Long titles, so a run never reaches the end of the video.
 # Defaults: originals (always in the US catalog). The Irishman, 3 h 29 min; The Tomorrow War, 2 h 18 min.
 NETFLIX_URL=${NETFLIX_URL:-https://www.netflix.com/watch/80175798}
-AMAZON_URL=${AMAZON_URL:-https://www.primevideo.com/detail/0G4N6KVVTZ7YSPEAZ6UD25DEGI}
+# The Tomorrow War has several regional versions; the first one that plays here is used.
+AMAZON_URLS=${AMAZON_URLS:-"https://www.amazon.com/gp/video/detail/0QC50DOPWIGFR8W31ALL8047FK https://www.primevideo.com/detail/0QC50DOPWIGFR8W31ALL8047FK https://www.primevideo.com/dp/amzn1.dv.gti.bdce5aa5-a3a5-498c-84d5-c70d6579f748 https://www.amazon.com/gp/video/detail/0L8V88NU7CFYRKM857QDN2O5B4 https://www.amazon.com/gp/video/detail/0LDJ88I10ZI2Y3RR0BED2V6YQ5"}
 YOUTUBE_URL=${YOUTUBE_URL:-https://www.youtube.com/watch?v=0xhzwDXfLds}
 ROUTER=root@192.168.1.1
 
@@ -57,7 +63,7 @@ status "Chrome is ready: $(curl -s "http://$ATTACH/json/version" | grep -o '"Bro
 for svc in $SERVICES; do
   case $svc in
     netflix)     service=netflix; url=$NETFLIX_URL; mode=quic;   extra="" ;;
-    amazon)      service=amazon;  url=$AMAZON_URL;  mode=quic;   extra="" ;;
+    amazon)      service=amazon;  url=$AMAZON_URLS; mode=quic;   extra="" ;;
     youtube)     service=youtube; url=$YOUTUBE_URL; mode=quic;   extra="" ;;
     youtube_tcp) service=youtube; url=$YOUTUBE_URL; mode=noquic; extra="--disable-quic" ;;
     *) status "unknown service $svc, skipped"; continue ;;
@@ -70,12 +76,15 @@ for svc in $SERVICES; do
   fi
   args="--attach $ATTACH $extra"
 
-  status "$svc: checking that it plays (2 min)"
-  python src/live_capture/stream_and_check.py --service $service --url "$url" $args --minutes 2 \
-    --router $ROUTER --model model/final_shape_streaming.json > "live_runs/check_$svc.log" 2>&1
-  if ! grep -q "^playing at" "live_runs/check_$svc.log"; then
-    status "$svc: did not play (see live_runs/check_$svc.log), skipped"; continue
-  fi
+  played=
+  for candidate in $url; do   # several candidates only for amazon
+    status "$svc: checking that it plays (2 min): $candidate"
+    python src/live_capture/stream_and_check.py --service $service --url "$candidate" $args --minutes 2 \
+      --router $ROUTER --model model/final_shape_streaming.json > "live_runs/check_$svc.log" 2>&1
+    if grep -q "^playing at" "live_runs/check_$svc.log"; then played=$candidate; break; fi
+  done
+  if [ -z "$played" ]; then status "$svc: did not play (see live_runs/check_$svc.log), skipped"; continue; fi
+  url=$played
   if [ "$mode" = noquic ]; then   # make sure the video really came over TCP
     flows=$(ls -t live_runs/eval_youtube_tcp_*_flows.csv | head -1)
     udp=$(awk -F, 'NR==1{for(i=1;i<=NF;i++){if($i=="protocol")p=i; if($i=="bytes")b=i}} NR>1 && $b>=300000 && $p=="udp"{n++} END{print n+0}' "$flows")
@@ -93,6 +102,48 @@ for svc in $SERVICES; do
 done
 
 quic_block off
+
+# ---------------------------------------------------------------- experiment 4
+# Video services the model was never trained on. For each: the first candidate
+# that plays within a 1-minute check gets one 10-minute run (no other load,
+# priority as a dry run). live_runs/open_world_runs.txt maps each run's tag to
+# its service.
+dailymotion_urls() {   # currently popular long Dailymotion videos
+  curl -s --max-time 15 "https://api.dailymotion.com/videos?sort=visited&limit=5&longer_than=15&fields=id" \
+    | grep -o '"id":"[a-z0-9]*"' | cut -d'"' -f4 | sed 's|^|https://www.dailymotion.com/video/|' | tr '\n' ' '
+}
+if [ "$OPEN_WORLD" = 1 ]; then
+  ssh $ROUTER 'sh /root/csc5991/qos.sh down; sh /root/csc5991/netem.sh down' > /dev/null 2>&1
+  OPEN_LIST=(
+    "pluto_tv|https://pluto.tv/us/live-tv"
+    "tubi|https://tubitv.com/live"
+    "plex|https://watch.plex.tv/live-tv"
+    "roku_channel|https://therokuchannel.roku.com/live-tv"
+    "cbs_news|https://www.cbsnews.com/live/"
+    "abc_news|https://abcnews.go.com/Live"
+    "nbc_news|https://www.nbcnews.com/now"
+    "dailymotion|$(dailymotion_urls)"
+    "kick|https://kick.com/xqc https://kick.com/adinross https://kick.com/amouranth https://kick.com/trainwreckstv https://kick.com/hikaru"
+    "vimeo|https://player.vimeo.com/video/1084537?autoplay=1&muted=1"
+    "internet_archive|https://archive.org/details/BigBuckBunny_124"
+  )
+  for entry in "${OPEN_LIST[@]}"; do
+    name=${entry%%|*}; played=
+    for candidate in ${entry#*|}; do
+      status "experiment 4: $name: checking $candidate"
+      python src/live_capture/stream_and_check.py --service other --url "$candidate" --attach $ATTACH --minutes 1 \
+        --router $ROUTER --model model/final_shape_streaming.json > "live_runs/check_open_$name.log" 2>&1
+      if grep -q "^playing at" "live_runs/check_open_$name.log"; then played=$candidate; break; fi
+    done
+    if [ -z "$played" ]; then status "experiment 4: $name: did not play, skipped"; continue; fi
+    status "experiment 4: $name: 10-minute run"
+    python src/live_capture/stream_and_check.py --service other --url "$played" --attach $ATTACH --minutes 10 \
+      --router $ROUTER --model model/final_shape_streaming.json 2>&1 | tee -a live_runs/open_world_signed_in.log
+    tag=$(ls -t live_runs/eval_other_*_stats.csv | head -1 | sed 's|.*/eval_||; s|_stats.csv||')
+    echo "$tag $name $played" >> live_runs/open_world_runs.txt
+  done
+fi
+
 ssh $ROUTER 'sh /root/csc5991/qos.sh down; sh /root/csc5991/netem.sh down' > /dev/null 2>&1
 status "all services finished"
 touch "$CTRL/done"
