@@ -1093,6 +1093,12 @@ def main():
     parser.add_argument("--rebuild-summary", action="store_true", help="recreate live_runs/eval_summary.csv from every run's saved files, then exit")
     parser.add_argument("--score", metavar="PREDICTIONS_CSV", help="only score an existing predictions file (no browser, no router)")
     args = parser.parse_args()
+    # Each competing download holds a few file descriptors (curl's pipes); the
+    # default soft limit of 1,024 let only ~330 of 512 downloads start
+    # ("Too many open files", 2026-12-17/18 load sweeps). Raise it to the hard limit.
+    import resource
+    soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+    resource.setrlimit(resource.RLIMIT_NOFILE, (hard, hard))
     global FAKE_MEDIA, ATTACH
     FAKE_MEDIA = args.fake_media
     ATTACH = args.attach

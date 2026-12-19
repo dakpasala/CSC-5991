@@ -37,8 +37,11 @@ ROUTER=root@192.168.1.1
 status() { echo "$(date +%H:%M) $*"; echo "$(date +%H:%M) runner: $*" >> "$CTRL/status" 2>/dev/null; }
 
 quic_block() {   # on | off: drop forwarded UDP 443 at the router (test runs only)
+  # (The chain must not be called "fwd": that is an nftables keyword, and on
+  # 2026-12-18 the rules silently failed, so the "TCP" runs were QUIC.)
   if [ "$1" = on ]; then
-    ssh $ROUTER 'nft add table inet csc5991_noquic; nft add chain inet csc5991_noquic fwd "{ type filter hook forward priority -10; }"; nft add rule inet csc5991_noquic fwd udp dport 443 drop; nft add rule inet csc5991_noquic fwd udp sport 443 drop'
+    ssh $ROUTER 'nft add table inet csc5991_noquic; nft add chain inet csc5991_noquic block_quic "{ type filter hook forward priority -10; }"; nft add rule inet csc5991_noquic block_quic udp dport 443 drop; nft add rule inet csc5991_noquic block_quic udp sport 443 drop'
+    ssh $ROUTER 'nft list chain inet csc5991_noquic block_quic' | grep -q "udp sport 443 drop"
   else
     ssh $ROUTER 'nft delete table inet csc5991_noquic 2>/dev/null; true'
   fi
@@ -60,7 +63,11 @@ for svc in $SERVICES; do
     *) status "unknown service $svc, skipped"; continue ;;
   esac
   if [ -z "$url" ]; then status "$svc: no URL given (set ${svc^^}_URL), skipped"; continue; fi
-  if [ "$mode" = noquic ]; then quic_block on; else quic_block off; fi
+  if [ "$mode" = noquic ]; then
+    if ! quic_block on; then status "$svc: couldn't block QUIC at the router, skipped"; quic_block off; continue; fi
+  else
+    quic_block off
+  fi
   args="--attach $ATTACH $extra"
 
   status "$svc: checking that it plays (2 min)"
@@ -68,6 +75,11 @@ for svc in $SERVICES; do
     --router $ROUTER --model model/final_shape_streaming.json > "live_runs/check_$svc.log" 2>&1
   if ! grep -q "^playing at" "live_runs/check_$svc.log"; then
     status "$svc: did not play (see live_runs/check_$svc.log), skipped"; continue
+  fi
+  if [ "$mode" = noquic ]; then   # make sure the video really came over TCP
+    flows=$(ls -t live_runs/eval_youtube_tcp_*_flows.csv | head -1)
+    udp=$(awk -F, 'NR==1{for(i=1;i<=NF;i++){if($i=="protocol")p=i; if($i=="bytes")b=i}} NR>1 && $b>=300000 && $p=="udp"{n++} END{print n+0}' "$flows")
+    if [ "$udp" -gt 0 ]; then status "$svc: video still came over QUIC ($udp busy UDP windows), skipped"; continue; fi
   fi
 
   status "$svc: experiment 1 (load sweep, ~2.3 h)"
