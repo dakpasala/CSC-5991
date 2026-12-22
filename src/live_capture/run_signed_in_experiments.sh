@@ -30,7 +30,8 @@ ATTACH=127.0.0.1:9222
 # 2026-12-18: netflix and youtube (QUIC) are done; the rerun covers Prime Video
 # (the first link was a non-US version) and YouTube over TCP (the QUIC block had
 # failed), then experiment 4.
-SERVICES=${SERVICES:-"amazon youtube_tcp"}
+# Prime Video refuses automated playback (2026-12-22: stalled in every run), so it is dropped.
+SERVICES=${SERVICES:-"youtube_tcp"}
 OPEN_WORLD=${OPEN_WORLD:-1}   # experiment 4: unseen free video services (0 = skip)
 # Long titles, so a run never reaches the end of the video.
 # Defaults: originals (always in the US catalog). The Irishman, 3 h 29 min; The Tomorrow War, 2 h 18 min.
