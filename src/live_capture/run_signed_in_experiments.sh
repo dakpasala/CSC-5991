@@ -108,8 +108,8 @@ quic_block off
 # that plays within a 1-minute check gets one 10-minute run (no other load,
 # priority as a dry run). live_runs/open_world_runs.txt maps each run's tag to
 # its service.
-dailymotion_urls() {   # currently popular long Dailymotion videos
-  curl -s --max-time 15 "https://api.dailymotion.com/videos?sort=visited&limit=5&longer_than=15&fields=id" \
+dailymotion_urls() {   # popular long Dailymotion news videos, family filter on (the run shows on the professor's screen)
+  curl -s --max-time 15 "https://api.dailymotion.com/videos?channel=news&family_filter=true&sort=visited&limit=5&longer_than=15&fields=id" \
     | grep -o '"id":"[a-z0-9]*"' | cut -d'"' -f4 | sed 's|^|https://www.dailymotion.com/video/|' | tr '\n' ' '
 }
 if [ "$OPEN_WORLD" = 1 ]; then
@@ -123,7 +123,7 @@ if [ "$OPEN_WORLD" = 1 ]; then
     "abc_news|https://abcnews.go.com/Live"
     "nbc_news|https://www.nbcnews.com/now"
     "dailymotion|$(dailymotion_urls)"
-    "kick|https://kick.com/xqc https://kick.com/adinross https://kick.com/amouranth https://kick.com/trainwreckstv https://kick.com/hikaru"
+    "kick|https://kick.com/xqc https://kick.com/hikaru"   # gaming and chess only
     "vimeo|https://player.vimeo.com/video/1084537?autoplay=1&muted=1"
     "internet_archive|https://archive.org/details/BigBuckBunny_124"
   )
