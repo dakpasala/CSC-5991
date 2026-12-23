@@ -1,0 +1,17 @@
+# shape_streaming minus volume and inter-arrival times: 16 features
+num_flows
+num_new_flows
+num_continuing_flows
+frac_udp
+up_payload_size_min
+up_payload_size_max
+up_payload_size_mean
+up_packet_size_min
+up_packet_size_max
+up_packet_size_mean
+down_payload_size_min
+down_payload_size_max
+down_payload_size_mean
+down_packet_size_min
+down_packet_size_max
+down_packet_size_mean
