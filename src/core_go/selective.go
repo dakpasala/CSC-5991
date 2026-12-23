@@ -51,6 +51,7 @@ var directions = []string{"up", "down", "total"}
 type featureNeeds struct {
 	columns map[string]bool // every computed column, for Values() masking
 	seq     bool            // any retransmission/out-of-order/RTT feature
+	deliv   bool            // any delivery-pattern (Group B) feature
 	dists   map[string]bool // family ("down_payload_size", "rtt_ms") -> needs a full buffer
 }
 
@@ -65,6 +66,9 @@ func parseFeatureNeeds(features []string) (*featureNeeds, error) {
 			return nil, fmt.Errorf("unknown feature %q (not a stats column)", f)
 		}
 		n.columns[f] = true
+		if isDeliveryColumn(f) {
+			n.deliv = true
+		}
 		if strings.HasPrefix(f, "rtt_ms_") || strings.HasSuffix(f, "_retransmission_count") || strings.HasSuffix(f, "_out_of_order_count") {
 			n.seq = true
 		}
@@ -195,6 +199,7 @@ type SelectiveAccumulator struct {
 	flows              map[FlowKey]struct{}
 	dirs               map[string]*dirAcc
 	rtt                *distAcc
+	deliv              *deliveryAcc // nil unless the model uses a delivery feature
 }
 
 // NewAccumulatorFor returns a SelectiveAccumulator for these features, or
@@ -242,6 +247,12 @@ func (a *SelectiveAccumulator) resetWindow() {
 		}
 	}
 	a.rtt = a.newDist("rtt_ms")
+	a.deliv = nil
+	if a.needs.deliv {
+		// windowStart is set per packet in HandlePacket: resetWindow runs
+		// before the window index advances (and StartAt can move it).
+		a.deliv = newDeliveryAcc(0, a.WindowSeconds)
+	}
 }
 
 func (a *SelectiveAccumulator) HandlePacket(p *Packet) []WindowRow {
@@ -266,6 +277,14 @@ func (a *SelectiveAccumulator) HandlePacket(p *Packet) []WindowRow {
 		a.newF++
 	}
 	a.flows[flowKey] = struct{}{}
+	if a.deliv != nil {
+		a.deliv.windowStart = a.T0 + float64(a.currentWindowIndex)*a.WindowSeconds
+		if direction == "down" {
+			a.deliv.addDown(p.Timestamp, p.WireLen)
+		} else {
+			a.deliv.addUp(p.Timestamp, p.PayloadSize)
+		}
+	}
 	for _, d := range []string{direction, "total"} {
 		a.addToDirection(a.dirs[d], p, retrans, ooo)
 	}
@@ -427,6 +446,10 @@ func (a *SelectiveAccumulator) closeWindow() WindowRow {
 	row.RTT = a.rtt.result()
 	row.SegmentSizeBytes = NaNDistribution()
 	row.RequestDurationMs = NaNDistribution()
+	row.Delivery = NaNDelivery()
+	if a.deliv != nil {
+		row.Delivery = a.deliv.result()
+	}
 	a.resetWindow()
 	return row
 }

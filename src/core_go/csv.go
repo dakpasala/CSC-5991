@@ -77,6 +77,7 @@ func CSVHeader() []string {
 	h = append(h, "request_count")
 	h = append(h, distributionHeader("segment_size_bytes")...)
 	h = append(h, distributionHeader("request_duration_ms")...)
+	h = append(h, DeliveryColumns...)
 	return h
 }
 
@@ -95,6 +96,7 @@ func (row WindowRow) Values() []string {
 	v = append(v, formatInt(row.RequestCount))
 	v = append(v, distributionValues(row.SegmentSizeBytes)...)
 	v = append(v, distributionValues(row.RequestDurationMs)...)
+	v = append(v, deliveryValues(row.Delivery)...)
 	if row.only != nil {
 		for i, h := range CSVHeader() {
 			if i >= identityColumns && !row.only[h] {

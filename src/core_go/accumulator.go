@@ -158,6 +158,15 @@ func (a *WindowAccumulator) closeWindow(targetWindowIndex int) WindowRow {
 		packetRecords, flowFirstWindowCount, rttByWindow[targetWindowIndex],
 		targetWindowIndex, a.WindowSeconds, a.Label, a.SessionID,
 	)
+	deliv := newDeliveryAcc(a.T0+float64(targetWindowIndex)*a.WindowSeconds, a.WindowSeconds)
+	for _, entry := range a.windowTagged {
+		if entry.direction == "down" {
+			deliv.addDown(entry.timestamp, entry.wireLen)
+		} else {
+			deliv.addUp(entry.timestamp, entry.payload)
+		}
+	}
+	row.Delivery = deliv.result()
 
 	a.windowTagged = nil
 	return row

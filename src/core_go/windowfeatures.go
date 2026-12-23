@@ -61,9 +61,12 @@ type WindowRow struct {
 	// Application-layer: always zero/NaN on a live capture (no
 	// requests_history.json exists), kept for CSV-schema parity with the
 	// Python live pipeline's output.
-	RequestCount           int
-	SegmentSizeBytes       Distribution
-	RequestDurationMs      Distribution
+	RequestCount      int
+	SegmentSizeBytes  Distribution
+	RequestDurationMs Distribution
+
+	// Delivery-pattern (Group B) features, delivery.go; NaN when not computed.
+	Delivery DeliveryStats
 
 	// only, when non-nil, lists the columns that were actually computed
 	// (SelectiveAccumulator); Values() leaves every other feature column
@@ -72,16 +75,16 @@ type WindowRow struct {
 }
 
 type DirectionStats struct {
-	PacketCount          int
-	ByteCount             int64
-	ThroughputBps         float64
-	RetransmissionCount   int
-	OutOfOrderCount       int
-	FlagCounts            map[string]int // keyed by TCPFlags[i].Name
-	PayloadSize           Distribution
-	PacketSize            Distribution
-	RecvWindow            Distribution
-	InterarrivalTimeMs    Distribution
+	PacketCount         int
+	ByteCount           int64
+	ThroughputBps       float64
+	RetransmissionCount int
+	OutOfOrderCount     int
+	FlagCounts          map[string]int // keyed by TCPFlags[i].Name
+	PayloadSize         Distribution
+	PacketSize          Distribution
+	RecvWindow          Distribution
+	InterarrivalTimeMs  Distribution
 }
 
 // ComputeDirectionStats mirrors _direction_stats(group, prefix, window_seconds).
