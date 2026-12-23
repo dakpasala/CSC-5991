@@ -17,7 +17,7 @@ cd "$(dirname "$0")/../.." || exit 1
 source .venv/bin/activate
 export PYTHONUNBUFFERED=1
 ROUTER=root@192.168.1.1
-MODEL=model/final_shape_streaming.json
+MODEL=${MODEL:-model/final_shape_streaming.json}
 # URL-fragment settings Jitsi reads at load: no pre-join screen, no peer-to-peer.
 CFG='config.prejoinConfig.enabled=false&config.p2p.enabled=false&config.startWithVideoMuted=false&config.startWithAudioMuted=false'
 room() { echo "https://$1/csc5991-call-$2#$CFG&userInfo.displayName=%22$3%22"; }

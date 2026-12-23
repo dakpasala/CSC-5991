@@ -12,7 +12,7 @@ cd "$(dirname "$0")/../.." || exit 1
 source .venv/bin/activate
 export PYTHONUNBUFFERED=1
 ROUTER=root@192.168.1.1
-MODEL=model/final_shape_streaming.json
+MODEL=${MODEL:-model/final_shape_streaming.json}
 MINUTES=${MINUTES:-5}
 TWITCH_CHANNEL=${TWITCH_CHANNEL:-summit1g}
 VIMEO=https://player.vimeo.com/video/1084537?autoplay=1\&muted=1

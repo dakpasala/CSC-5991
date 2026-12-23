@@ -16,12 +16,12 @@ cd "$(dirname "$0")/../.." || exit 1
 source .venv/bin/activate
 export PYTHONUNBUFFERED=1
 ROUTER=root@192.168.1.1
-MODEL=model/final_shape_streaming.json
+MODEL=${MODEL:-model/final_shape_streaming.json}
 TWITCH_CHANNEL=${TWITCH_CHANNEL:-summit1g}
 VIMEO=https://player.vimeo.com/video/1084537?autoplay=1\&muted=1
 # curl --limit-rate is in bytes/s: 125K = 1 Mbit/s
 RATES=${RATES-"125K 250K 500K 1M 2M 4M"}   # RATES="" skips part A
-VIDEO_RATES=${VIDEO_RATES:-"500K 1M"}
+VIDEO_RATES=${VIDEO_RATES-"500K 1M"}   # VIDEO_RATES="" skips part B
 # Part B plays Twitch and Vimeo by default; SERVICE=<name> VIDEO_URL=<url> plays only that video
 # (RATES="" skips part A), e.g. with EVAL_ARGS="--attach 127.0.0.1:9222" for a signed-in service.
 SERVICE=${SERVICE:-}
@@ -60,4 +60,4 @@ for rate in $VIDEO_RATES; do
     --minutes 6 --router $ROUTER --model $MODEL --competing-downloads 3 --download-rate "$rate" --competing-after 60
 done
 echo "===== ALL DONE ($(date +%H:%M)) ====="
-} 2>&1 | tee "live_runs/$LOG.log"
+} 2>&1 | tee -a "live_runs/$LOG.log"

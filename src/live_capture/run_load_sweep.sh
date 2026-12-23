@@ -74,7 +74,7 @@ for n in $LEVELS; do
     [ "$n" -gt 0 ] && extra+=(--competing-downloads "$n" --competing-after 60 --competing-url "$URLS")
     # shellcheck disable=SC2086
     python src/live_capture/stream_and_check.py --service "$SERVICE" --url "$url" $EVAL_ARGS \
-      --minutes "$MINUTES" --router $ROUTER --model model/final_shape_streaming.json "${extra[@]}"
+      --minutes "$MINUTES" --router $ROUTER --model "${MODEL:-model/final_shape_streaming.json}" "${extra[@]}"
     if [ $side = B ]; then
       echo "$(date +%H:%M) $n downloads: $(ssh $ROUTER 'nft list chain inet csc5991 forward_mark' | grep -o 'counter.*')" \
         | tee -a "live_runs/${LOG}_counters.txt"
