@@ -5,6 +5,7 @@ import (
 	"os"
 	"sort"
 	"strconv"
+	"sync"
 
 	core "csc5991/core_go"
 	"csc5991/live_capture_go/inference"
@@ -36,6 +37,14 @@ type flowScorer struct {
 	minPackets int
 	evictAfter float64
 
+	// workers score connections in parallel at each window close (the
+	// model is read-only and every Score call allocates its own buffers).
+	// At heavy load the router scores hundreds of connections per window;
+	// done one after another on the main goroutine, a model of ~4,000 trees
+	// took long enough (~5 ms each) that packets backed up and the capture
+	// missed twice as many as with the 1,605-tree model (2026-12-23).
+	workers int
+
 	accs     map[core.FlowKey]*core.SelectiveAccumulator
 	lastSeen map[core.FlowKey]float64
 	log      *csv.Writer
@@ -50,9 +59,12 @@ type flowResult struct {
 	bytes   int64
 }
 
-func newFlowScorer(native *inference.Native, windowSeconds float64, minPackets int, evictAfter float64, logPath string) (*flowScorer, error) {
+func newFlowScorer(native *inference.Native, windowSeconds float64, minPackets int, evictAfter float64, logPath string, workers int) (*flowScorer, error) {
+	if workers < 1 {
+		workers = 1
+	}
 	f := &flowScorer{
-		native: native, features: native.Features(), ws: windowSeconds, minPackets: minPackets, evictAfter: evictAfter,
+		native: native, features: native.Features(), ws: windowSeconds, minPackets: minPackets, evictAfter: evictAfter, workers: workers,
 		accs: map[core.FlowKey]*core.SelectiveAccumulator{}, lastSeen: map[core.FlowKey]float64{},
 	}
 	if logPath != "" {
@@ -84,20 +96,50 @@ func (f *flowScorer) observe(p *core.Packet, key core.FlowKey, t0 float64) {
 // windowClosed returns every connection's own prediction for window N, for
 // the connections that carried >= minPackets packets in it, heaviest first.
 func (f *flowScorer) windowClosed(window int, now float64) []flowResult {
-	var out []flowResult
+	// 1. Close every connection's window (cheap, sequential: the accumulators
+	//    and maps aren't safe to touch concurrently).
+	type job struct {
+		res    flowResult
+		values []string
+	}
+	var jobs []job
 	for key, acc := range f.accs {
 		for _, row := range acc.AdvanceTo(window + 1) {
 			if row.WindowIndex != window || row.Total.PacketCount < f.minPackets {
 				continue
 			}
-			p := f.native.Score(row.Values())
-			out = append(out, flowResult{key, p.Label, p.Confidence, row.Total.PacketCount, row.Total.ByteCount})
+			jobs = append(jobs, job{flowResult{key: key, packets: row.Total.PacketCount, bytes: row.Total.ByteCount}, row.Values()})
 		}
 		if now-f.lastSeen[key] > f.evictAfter {
 			delete(f.accs, key)
 			delete(f.lastSeen, key)
 		}
 	}
+	// 2. Score them in parallel: the model walk is what takes the time.
+	out := make([]flowResult, len(jobs))
+	next := 0
+	var mu sync.Mutex
+	var wg sync.WaitGroup
+	for w := 0; w < f.workers && w < len(jobs); w++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for {
+				mu.Lock()
+				i := next
+				next++
+				mu.Unlock()
+				if i >= len(jobs) {
+					return
+				}
+				p := f.native.Score(jobs[i].values)
+				r := jobs[i].res
+				r.label, r.conf = p.Label, p.Confidence
+				out[i] = r
+			}
+		}()
+	}
+	wg.Wait()
 	sort.Slice(out, func(i, j int) bool { return out[i].bytes > out[j].bytes })
 	if f.log != nil {
 		for _, r := range out {

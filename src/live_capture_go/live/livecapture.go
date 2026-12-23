@@ -55,6 +55,7 @@ import (
 	"net"
 	"os"
 	"os/signal"
+	"runtime"
 	"syscall"
 	"time"
 
@@ -98,6 +99,7 @@ func main() {
 	prioBy := flag.String("priority-by", "flow", `-priority: "flow" tags connections by their own label (each connection scored on its own packets); "window" tags the heaviest connections of a window by the window's label`)
 	flowLog := flag.String("flow-log", "", "-priority-by flow: also write every scored connection's own label per window to this CSV (no IP addresses)")
 	prioLog := flag.String("priority-log", "", "-priority: also write on/off events to this CSV (no IP addresses: flow hash, protocol, server port)")
+	scoreWorkers := flag.Int("score-workers", runtime.NumCPU()-1, "-priority-by flow: goroutines scoring connections in parallel at each window close (default: cores - 1, leaving one for capture)")
 	pcapOut := flag.String("pcap-output", "", "also record the classified packets (after -exclude-own-traffic) to this pcap, headers only (see -pcap-snaplen), for testing later models offline")
 	pcapSnap := flag.Int("pcap-snaplen", 96, "-pcap-output: bytes kept per packet (Ethernet+IP+TCP/UDP headers fit in 96; payload content is cut)")
 	maxDuration := flag.Duration("max-duration", 0, "stop by itself after this long (e.g. 10m), exactly as on Ctrl+C; 0 = run until stopped. A safety net for unattended runs: the router has no swap, and the accumulator's flow history only grows")
@@ -197,7 +199,7 @@ func main() {
 		out.winBytes = map[core.FlowKey]int64{}
 		switch *prioBy {
 		case "flow":
-			out.flows, err = newFlowScorer(out.labeler.(*inference.Native), *windowSeconds, minPackets, prioIdle.Seconds(), *flowLog)
+			out.flows, err = newFlowScorer(out.labeler.(*inference.Native), *windowSeconds, minPackets, prioIdle.Seconds(), *flowLog, *scoreWorkers)
 			if err != nil {
 				fmt.Fprintln(os.Stderr, "error opening flow log:", err)
 				os.Exit(1)

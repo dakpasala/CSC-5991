@@ -155,7 +155,7 @@ func TestFlowScorerOnRecordedSession(t *testing.T) {
 		if main == nil {
 			t0 = p.Timestamp
 			main, _ = core.NewAccumulatorFor(native.Features(), t0, 10, "s", "")
-			fs, _ = newFlowScorer(native, 10, 100, 120, "")
+			fs, _ = newFlowScorer(native, 10, 100, 120, "", 4)
 		}
 		closed(main.HandlePacket(p))
 		fs.observe(p, core.FlowKeyOf(p), t0)
