@@ -47,9 +47,10 @@ was tagged for priority at 50–80 s in all 20 runs. Priority-marked traffic per
   missing packets distort the statistics (gaps between packets, counts, burst shape). Priority still reached the
   video, since the tag was given before the load and a `youtube_tcp` label is still video.
 - **Also at the limit:** the total throughput fell from ~480 to ~370 Mbit/s past 64 downloads, and only ~310 of
-  512 downloads ever connected (the speed-test servers cap connections per client, and the test machine itself
-  was strained: its playback-quality polls thinned out from 128 downloads on). So 512 is where the test setup,
-  not only the router, reached its end.
+  512 downloads ever started: the test machine's default limit of 1,024 open files per process stopped the rest
+  ("Too many open files" in the log for both 512 runs; fixed 2026-12-18 by raising the limit), and its
+  playback-quality polls thinned out from 128 downloads on. So 512 is where the test setup, not only the router,
+  reached its end; the 512 level is really ~310 concurrent downloads.
 
 ## Limitations
 

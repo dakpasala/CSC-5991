@@ -1,0 +1,10 @@
+time_s,window_index,event,label,confidence,flow_id,protocol,server_port,window_bytes,reason
+80.0,7,on,youtube_tcp,0.9561,56ab0218,tcp,443,920116,"connection's own label, 5 of the last 8 windows"
+120.0,11,on,youtube_tcp,0.9938,ec39323b,tcp,443,11052830,"connection's own label, 5 of the last 8 windows"
+120.0,11,on,youtube_tcp,0.9972,46588785,tcp,443,11006614,"connection's own label, 5 of the last 8 windows"
+120.0,11,on,youtube_tcp,0.9955,3edabcac,tcp,443,10993966,"connection's own label, 5 of the last 8 windows"
+246.9,,off,youtube_tcp,,56ab0218,tcp,443,0,connection closed
+270.0,26,on,youtube_tcp,0.9962,027c7950,tcp,443,769138,"connection's own label, 5 of the last 8 windows"
+367.4,,off,youtube_tcp,,ec39323b,tcp,443,0,connection closed
+367.4,,off,youtube_tcp,,3edabcac,tcp,443,0,connection closed
+367.4,,off,youtube_tcp,,46588785,tcp,443,0,connection closed

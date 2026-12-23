@@ -1,0 +1,6 @@
+[window   0 |     0-   10s] twitch        0.80 ✗ |   3321 pkts, udp 0.01 | video not loaded
+[window   1 |    10-   20s] twitch        0.94 ✗ |   3229 pkts, udp 0.01 | video not loaded
+[window   2 |    20-   30s] twitch        0.89 ✗ |   3772 pkts, udp 0.00 | video not loaded
+      connections in window 0: tcp/22000 0.6MB youtube_tcp 0.98 | tcp/443 0.5MB youtube_tcp 1.00 | tcp/443 0.5MB youtube_tcp 0.99 | tcp/443 0.5MB youtube_tcp 1.00 | tcp/443 0.5MB youtube_tcp 0.99 | tcp/443 0.5MB youtube_tcp 1.00 (+2 more)
+      connections in window 1: tcp/22000 0.7MB youtube_tcp 0.79 | tcp/443 0.5MB youtube_tcp 0.99 | tcp/443 0.5MB youtube_tcp 0.99 | tcp/443 0.5MB youtube_tcp 1.00 | tcp/443 0.5MB youtube_tcp 0.99 | tcp/443 0.5MB youtube_tcp 1.00 (+3 more)
+      connections in window 2: tcp/22000 3.1MB netflix 0.93 | tcp/443 0.5MB youtube_tcp 1.00 | tcp/443 0.5MB youtube_tcp 0.99 | tcp/443 0.5MB youtube_tcp 0.99 | tcp/443 0.2MB youtube_tcp 0.97 | tcp/443 0.1MB netflix 0.77

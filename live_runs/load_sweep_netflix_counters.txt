@@ -1,0 +1,10 @@
+11:47 0 downloads: counter packets 9475 bytes 14174504
+11:53 2 downloads: counter packets 14374 bytes 21524008
+12:12 4 downloads: counter packets 7141 bytes 10685650
+12:18 8 downloads: counter packets 6828 bytes 10216271
+12:37 16 downloads: counter packets 8364 bytes 12507536
+12:43 32 downloads: counter packets 0 bytes 0
+13:02 64 downloads: counter packets 23537 bytes 35235493
+13:09 128 downloads: counter packets 11912 bytes 17816615
+13:29 256 downloads: counter packets 19729 bytes 29513509
+13:38 512 downloads: counter packets 31403 bytes 46994371

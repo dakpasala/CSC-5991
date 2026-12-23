@@ -1,0 +1,12 @@
+time_s,window_index,event,label,confidence,flow_id,protocol,server_port,window_bytes,reason
+50.0,4,on,netflix,0.9962,872f2bc1,tcp,443,302534,"connection's own label, 5 of the last 8 windows"
+60.0,5,on,youtube_quic,0.9968,8185f697,udp,443,304172,"connection's own label, 5 of the last 8 windows"
+80.1,7,on,netflix,0.9998,a3b1962c,tcp,443,12838514,"connection's own label, 5 of the last 8 windows"
+80.1,7,on,netflix,0.9711,8410e201,tcp,443,2617443,"connection's own label, 5 of the last 8 windows"
+150.0,14,on,netflix,0.9813,d9f509ac,tcp,443,11381504,"connection's own label, 5 of the last 8 windows"
+277.2,,off,netflix,,d9f509ac,tcp,443,0,connection closed
+410.0,40,on,netflix,0.9991,a32c92b8,tcp,443,4342037,"connection's own label, 5 of the last 8 windows"
+448.4,,off,netflix,,a32c92b8,tcp,443,0,connection closed
+520.1,51,on,netflix,0.9718,6e8ebbb0,tcp,443,8110354,"connection's own label, 5 of the last 8 windows"
+528.9,,off,netflix,,6e8ebbb0,tcp,443,0,connection closed
+600.0,59,on,netflix,0.9954,d0abd992,tcp,443,6893536,"connection's own label, 5 of the last 8 windows"

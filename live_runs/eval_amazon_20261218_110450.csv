@@ -1,0 +1,4 @@
+window_index,window_start_s,window_end_s,predicted_label,confidence,prob_amazon,prob_netflix,prob_twitch,prob_youtube_quic,prob_youtube_tcp
+0,0.0,10.0,youtube_quic,0.9931,0.0000,0.0066,0.0000,0.9931,0.0002
+1,10.0,20.0,netflix,0.8537,0.0020,0.8537,0.1318,0.0009,0.0117
+2,20.0,30.0,twitch,0.5224,0.0063,0.2276,0.5224,0.0000,0.2436

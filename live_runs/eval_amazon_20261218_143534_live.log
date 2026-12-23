@@ -1,0 +1,7 @@
+[window   0 |     0-   10s] netflix       0.99 ✗ |   4935 pkts, udp 0.11 | video not loaded
+[window   1 |    10-   20s] netflix       0.77 ✗ |    204 pkts, udp 0.48 | video not loaded
+[window   2 |    20-   30s] netflix       0.85 ✗ |     50 pkts, udp 0.04 | video not loaded
+[window   3 |    30-   40s] youtube_tcp   0.76 ✗ |     59 pkts, udp 0.17 | video not loaded
+[window   4 |    40-   50s] youtube_tcp   0.94 ✗ |     84 pkts, udp 0.00 | video not loaded
+[window   5 |    50-   60s] netflix       0.53 ✗ |    107 pkts, udp 0.07 | video not loaded
+      connections in window 0: tcp/443 4.8MB youtube_tcp 0.98 | udp/443 0.7MB youtube_tcp 0.58 | tcp/443 0.1MB netflix 0.63

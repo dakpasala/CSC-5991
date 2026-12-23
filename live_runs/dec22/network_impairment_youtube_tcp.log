@@ -1,0 +1,955 @@
+qdisc netem 8014: root refcnt 2 limit 10000 seed 16797465710012680451
+===== delay 0ms loss 0%: youtube watch?v=0xhzwDXfLds (15:17) =====
+starting live-router on root@192.168.1.1 (model/final_shape_streaming.json, lan2) ...
+live per-window predictions below (✓/✗ = matches the expected label; running count is over playing windows)
+opening https://www.youtube.com/watch?v=0xhzwDXfLds in headless Chromium (QUIC disabled) ...
+playing at 854x480, 9s after live-router started
+[window   0 |     0-   10s] youtube_tcp   0.99 ✓ |    509 pkts, udp 0.01 | video 21:49, NOT playing, 854x480
+      connections in window 0: tcp/443 0.6MB youtube_tcp 1.00
+[window   1 |    10-   20s] youtube_tcp   0.77 ✓ |   1407 pkts, udp 0.00 | host rx 0.6 MB | video 22:00, playing, 854x480 | running 1/1 playing windows correct
+      connections in window 1: tcp/443 1.8MB youtube_tcp 1.00
+[window   2 |    20-   30s] youtube_tcp   0.69 ✓ |    812 pkts, udp 0.07 | host rx 1.8 MB | video 22:10, playing, 854x480 | running 2/2 playing windows correct
+      connections in window 2: tcp/443 0.9MB youtube_tcp 0.96
+[window   3 |    30-   40s] twitch        0.70 ✗ |   1434 pkts, udp 0.01 | host rx 0.9 MB | video 22:20, playing, 854x480 | running 2/3 playing windows correct
+      connections in window 3: tcp/443 1.6MB youtube_tcp 0.99
+[window   4 |    40-   50s] twitch        0.73 ✗ |   1624 pkts, udp 0.00 | host rx 1.7 MB | video 22:30, playing, 854x480 | running 2/4 playing windows correct
+      connections in window 4: tcp/443 1.8MB youtube_tcp 0.97
+[window   5 |    50-   60s] netflix       0.43 ✗ |    931 pkts, udp 0.00 | host rx 2.0 MB | video 22:40, playing, 854x480 | running 2/5 playing windows correct
+      connections in window 5: tcp/443 1.1MB youtube_tcp 0.99
+[window   6 |    60-   70s] youtube_tcp   0.63 ✓ |   1265 pkts, udp 0.05 | host rx 0.9 MB | video 22:50, playing, 854x480 | running 3/6 playing windows correct
+      connections in window 6: tcp/443 1.5MB youtube_tcp 0.99
+[window   7 |    70-   80s] youtube_tcp   1.00 ✓ |   1159 pkts, udp 0.00 | host rx 1.5 MB | video 23:00, playing, 854x480 | running 4/7 playing windows correct
+[window   8 |    80-   90s] youtube_tcp   0.96 ✓ |    560 pkts, udp 0.00 | host rx 1.5 MB | video 23:10, playing, 854x480 | running 5/8 playing windows correct
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow 83bad059 (server port 443), 0.7 MB in window 8, confidence 0.95
+      connections in window 7: tcp/443 1.5MB youtube_tcp 1.00
+      connections in window 8: tcp/443 0.7MB youtube_tcp 0.95
+[window   9 |    90-  100s] youtube_tcp   0.94 ✓ |   1617 pkts, udp 0.03 | host rx 0.7 MB | video 23:20, playing, 854x480 | running 6/9 playing windows correct
+      connections in window 9: tcp/443 2.0MB youtube_tcp 1.00
+[window  10 |   100-  110s] youtube_tcp   0.97 ✓ |    728 pkts, udp 0.00 | host rx 2.0 MB | video 23:30, playing, 854x480 | running 7/10 playing windows correct
+      connections in window 10: tcp/443 0.9MB youtube_tcp 0.99
+[window  11 |   110-  120s] youtube_tcp   0.94 ✓ |    843 pkts, udp 0.00 | host rx 1.4 MB | video 23:40, playing, 854x480 | running 8/11 playing windows correct
+      connections in window 11: tcp/443 0.9MB youtube_tcp 0.99
+[window  12 |   120-  130s] youtube_tcp   0.75 ✓ |    768 pkts, udp 0.00 | host rx 0.5 MB | video 23:50, playing, 854x480 | running 9/12 playing windows correct
+      connections in window 12: tcp/443 0.9MB youtube_tcp 0.99
+      connections in window 13: tcp/443 0.5MB youtube_tcp 1.00
+[window  13 |   130-  140s] youtube_tcp   0.72 ✓ |    559 pkts, udp 0.09 | host rx 0.9 MB | video 24:00, playing, 854x480 | running 10/13 playing windows correct
+[window  14 |   140-  150s] youtube_tcp   0.97 ✓ |    738 pkts, udp 0.01 | host rx 0.5 MB | video 24:10, playing, 854x480 | running 11/14 playing windows correct
+      connections in window 14: tcp/443 0.9MB youtube_tcp 0.99
+[window  15 |   150-  160s] youtube_tcp   0.80 ✓ |    723 pkts, udp 0.00 | host rx 0.9 MB | video 24:21, playing, 854x480 | running 12/15 playing windows correct
+      connections in window 15: tcp/443 0.7MB youtube_tcp 0.94
+[window  16 |   160-  170s] youtube_tcp   0.66 ✓ |    499 pkts, udp 0.11 | host rx 0.8 MB | video 24:31, playing, 854x480 | running 13/16 playing windows correct
+      connections in window 16: tcp/443 0.6MB youtube_tcp 1.00
+[window  17 |   170-  180s] youtube_tcp   0.98 ✓ |    456 pkts, udp 0.00 | host rx 0.7 MB | video 24:41, playing, 854x480 | running 14/17 playing windows correct
+      connections in window 17: tcp/443 0.5MB youtube_tcp 1.00
+[window  18 |   180-  190s] youtube_tcp   0.90 ✓ |    621 pkts, udp 0.00 | host rx 0.4 MB | video 24:51, playing, 854x480 | running 15/18 playing windows correct
+      connections in window 18: tcp/443 0.7MB youtube_tcp 0.99
+[window  19 |   190-  200s] youtube_tcp   0.89 ✓ |    607 pkts, udp 0.00 | host rx 0.7 MB | video 25:01, playing, 854x480 | running 16/19 playing windows correct
+      connections in window 19: tcp/443 0.8MB youtube_tcp 0.97
+[window  20 |   200-  210s] youtube_tcp   0.52 ✓ |    719 pkts, udp 0.07 | host rx 0.7 MB | video 25:11, playing, 854x480 | running 17/20 playing windows correct
+      connections in window 20: tcp/443 0.8MB youtube_tcp 0.91
+[window  21 |   210-  220s] youtube_tcp   0.95 ✓ |    728 pkts, udp 0.00 | host rx 0.4 MB | video 25:16, playing, 854x480 | running 18/21 playing windows correct
+      connections in window 21: tcp/443 0.9MB youtube_tcp 0.98
+[window  22 |   220-  230s] youtube_tcp   0.93 ✓ |    686 pkts, udp 0.00 | host rx 0.8 MB | video 25:26, playing, 854x480 | running 19/22 playing windows correct
+      connections in window 22: tcp/443 0.9MB youtube_tcp 0.98
+[window  23 |   230-  240s] youtube_tcp   0.91 ✓ |    852 pkts, udp 0.06 | host rx 1.0 MB | video 25:36, playing, 854x480 | running 20/23 playing windows correct
+      connections in window 23: tcp/443 1.0MB youtube_tcp 1.00
+[window  24 |   240-  250s] youtube_tcp   0.91 ✓ |    451 pkts, udp 0.00 | host rx 0.7 MB | video 25:46, playing, 854x480 | running 21/24 playing windows correct
+      connections in window 24: tcp/443 0.5MB youtube_tcp 1.00
+[window  25 |   250-  260s] youtube_tcp   0.85 ✓ |    711 pkts, udp 0.00 | host rx 1.1 MB | video 25:56, playing, 854x480 | running 22/25 playing windows correct
+      connections in window 25: tcp/443 0.9MB youtube_tcp 0.88
+[window  26 |   260-  270s] youtube_tcp   0.98 ✓ |   1840 pkts, udp 0.00 | host rx 0.9 MB | video 26:06, playing, 854x480 | running 23/26 playing windows correct
+      connections in window 26: tcp/443 0.7MB youtube_tcp 1.00 | tcp/22 0.3MB netflix 0.65 | tcp/22 0.2MB netflix 0.70 | tcp/22 0.2MB netflix 0.61
+[window  27 |   270-  280s] youtube_tcp   0.88 ✓ |   2712 pkts, udp 0.03 | host rx 0.4 MB | video 26:16, playing, 854x480 | running 24/27 playing windows correct
+      connections in window 27: tcp/443 0.4MB youtube_tcp 0.99 | tcp/22 0.3MB netflix 0.67 | tcp/22 0.3MB netflix 0.53 | tcp/22 0.3MB netflix 0.54 | tcp/22 0.3MB netflix 0.51 | tcp/22 0.1MB youtube_tcp 0.70
+[window  28 |   280-  290s] youtube_tcp   0.88 ✓ |   2834 pkts, udp 0.00 | host rx 0.8 MB | video 26:27, playing, 854x480 | running 25/28 playing windows correct
+      connections in window 28: tcp/443 0.5MB youtube_tcp 0.99 | tcp/22 0.3MB youtube_tcp 0.58 | tcp/22 0.3MB youtube_tcp 0.52 | tcp/22 0.3MB netflix 0.56 | tcp/22 0.3MB youtube_tcp 0.48 | tcp/22 0.1MB netflix 0.79
+stopping live-router ...
+[window  29 |   290-  300s] youtube_tcp   0.87 ✓ |   3496 pkts, udp 0.00 | host rx 0.6 MB | video 26:37, playing, 854x480 | running 26/29 playing windows correct
+[window  30 |   300-  310s] youtube_tcp   0.78 ✓ |   1067 pkts, udp 0.00 | host rx 0.5 MB | video 26:47, playing, 854x480 | running 27/30 playing windows correct
+      connections in window 29: tcp/443 0.5MB youtube_tcp 0.99 | tcp/22 0.4MB youtube_tcp 0.73 | tcp/22 0.4MB youtube_tcp 0.79 | tcp/22 0.4MB youtube_tcp 0.66 | tcp/22 0.4MB youtube_tcp 0.73 | tcp/22 0.2MB youtube_tcp 0.97
+      connections in window 30: tcp/22 0.5MB youtube_tcp 0.98 | tcp/22 0.2MB netflix 0.62
+live per-window log -> live_runs/eval_youtube_tcp_20261222_151722_live.log
+copied live_runs/eval_youtube_tcp_20261222_151722.csv
+copied live_runs/eval_youtube_tcp_20261222_151722_stats.csv
+copied live_runs/eval_youtube_tcp_20261222_151722_perf.csv
+copied live_runs/eval_youtube_tcp_20261222_151722_priority.csv
+copied live_runs/eval_youtube_tcp_20261222_151722_flows.csv
+timeline -> live_runs/eval_youtube_tcp_20261222_151722_timeline.csv
+
+result:
+  windows_total: 31
+  windows_scored: 28
+  majority_label: youtube_tcp
+  mean_confidence: 0.8344
+  label_counts: youtube_tcp=25; twitch=2; netflix=1
+  expected_label: youtube_tcp
+  window_accuracy: 0.8929
+  mean_confidence_correct: 0.8604
+  mean_confidence_wrong: 0.6175
+  any_youtube_accuracy: 0.8929
+  active_windows: 28 of 28 (>= 100 packets)
+  active_label_counts: youtube_tcp=25; twitch=2; netflix=1
+  active_window_accuracy: 0.8929
+  active_any_youtube_accuracy: 0.8929
+  windows_with_packets_over_1514B: 0
+  playing_windows: 28 of 28 (video advancing during the window)
+  playing_label_counts: youtube_tcp=25; twitch=2; netflix=1
+  playing_window_accuracy: 0.8929
+  playing_any_youtube_accuracy: 0.8929
+
+video quality:
+  qoe_polls: 60
+  qoe_not_playing_s: 5.1
+  qoe_buffer_ahead_mean_s: 103.1
+  qoe_buffer_ahead_min_s: 19.3
+  qoe_height_mean: 480.0
+  qoe_height_counts: 480p=60
+
+each busy connection's OWN label (connection-windows with >= 0.5 MB):
+  conn_tcp_windows: 27
+  conn_tcp_expected: youtube_tcp
+  conn_tcp_accuracy: 1.0
+  conn_tcp_confident_93: 0.9259
+  conn_tcp_labels: youtube_tcp=27
+  priority_tags: 1
+  priority_tag_times_s: 90
+  priority_tag_labels: youtube_tcp=1
+
+router resource use (live-router process):
+  cpu_percent_mean: 0.67
+  cpu_percent_max: 2.78
+  window_close_ms_mean: 0.102
+  window_close_ms_max: 0.159
+  packet_handling_us_per_packet: 2.779
+  heap_alloc_mb_max: 22.85
+  max_rss_mb: 111.42
+  packets_retained_end: 0
+  flows_retained_end: 118
+  rss_mb_end: 37.94
+  inference_us_mean: 1957.8
+  inference_us_max: 2301.9
+  capture_drops_total: 0
+  capture_drop_pct: 0.0
+  capture_drop_pct_worst_window: 0.0
+  windows_with_drops: 0
+per-window scoring -> live_runs/eval_youtube_tcp_20261222_151722_scored.csv
+summary appended -> live_runs/eval_summary.csv
+qdisc netem 8014: root refcnt 2 limit 10000 delay 50ms seed 16797465710012680451
+===== delay 50ms loss 0%: youtube watch?v=0xhzwDXfLds (15:22) =====
+starting live-router on root@192.168.1.1 (model/final_shape_streaming.json, lan2) ...
+live per-window predictions below (✓/✗ = matches the expected label; running count is over playing windows)
+opening https://www.youtube.com/watch?v=0xhzwDXfLds in headless Chromium (QUIC disabled) ...
+playing at 854x480, 16s after live-router started
+[window   0 |     0-   10s] netflix       0.98 ✗ |   8310 pkts, udp 0.00 | video not loaded
+      connections in window 0: tcp/443 3.2MB netflix 0.50 | tcp/443 2.8MB youtube_tcp 1.00 | tcp/22 0.9MB netflix 0.86 | tcp/443 0.8MB youtube_tcp 0.99 | tcp/443 0.3MB youtube_tcp 1.00 | tcp/22 0.1MB netflix 0.95
+[window   1 |    10-   20s] twitch        0.87 ✗ |   3243 pkts, udp 0.00 | video 26:40, NOT playing, 854x480
+[window   2 |    20-   30s] twitch        0.99 ✗ |      ? pkts, udp - | host rx 2.3 MB | video 26:50, playing, 854x480 | running 0/1 playing windows correct
+      connections in window 1: tcp/22 1.7MB netflix 0.83 | tcp/443 1.1MB youtube_tcp 0.97 | tcp/22 0.2MB netflix 0.90
+      connections in window 2: tcp/22 1.9MB netflix 0.60 | tcp/443 1.3MB youtube_tcp 0.94 | tcp/22 0.3MB netflix 0.81
+[window   3 |    30-   40s] twitch        0.74 ✗ |   2299 pkts, udp 0.02 | host rx 1.4 MB | video 27:01, playing, 854x480 | running 0/2 playing windows correct
+      connections in window 3: tcp/443 1.9MB youtube_tcp 0.99 | tcp/22 0.3MB netflix 0.81 | tcp/22 0.2MB netflix 0.87
+[window   4 |    40-   50s] youtube_tcp   0.69 ✓ |      ? pkts, udp - | host rx 2.0 MB | video 27:11, playing, 854x480 | running 1/3 playing windows correct
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow 83bad059 (server port 443), 1.5 MB in window 4, confidence 1.00
+      connections in window 4: tcp/443 1.5MB youtube_tcp 1.00 | tcp/22 0.4MB netflix 0.79 | tcp/22 0.1MB netflix 0.74
+[window   5 |    50-   60s] youtube_tcp   0.76 ✓ |    711 pkts, udp 0.00 | host rx 1.5 MB | video 27:22, playing, 854x480 | running 2/4 playing windows correct
+      connections in window 5: tcp/443 0.8MB youtube_tcp 0.96
+[window   6 |    60-   70s] youtube_tcp   0.93 ✓ |   1008 pkts, udp 0.03 | host rx 0.8 MB | video 27:32, playing, 854x480 | running 3/5 playing windows correct
+      connections in window 6: tcp/443 1.2MB youtube_tcp 0.99
+[window   7 |    70-   80s] youtube_tcp   0.98 ✓ |   1079 pkts, udp 0.01 | host rx 1.2 MB | video 27:43, playing, 854x480 | running 4/6 playing windows correct
+      connections in window 7: tcp/443 1.4MB youtube_tcp 1.00
+[window   8 |    80-   90s] youtube_tcp   0.99 ✓ |    517 pkts, udp 0.01 | host rx 1.4 MB | video 27:53, playing, 854x480 | running 5/7 playing windows correct
+      connections in window 8: tcp/443 0.6MB youtube_tcp 0.98
+[window   9 |    90-  100s] youtube_tcp   0.92 ✓ |   1343 pkts, udp 0.00 | host rx 1.5 MB | video 28:03, playing, 854x480 | running 6/8 playing windows correct
+      connections in window 9: tcp/443 1.7MB youtube_tcp 1.00
+[window  10 |   100-  110s] youtube_tcp   0.82 ✓ |    807 pkts, udp 0.05 | host rx 0.0 MB | video 28:09, playing, 854x480 | running 7/9 playing windows correct
+      connections in window 10: tcp/443 1.0MB youtube_tcp 0.99
+[window  11 |   110-  120s] twitch        0.64 ✗ |    368 pkts, udp 0.00 | host rx 1.9 MB | video 28:19, playing, 854x480 | running 7/10 playing windows correct
+      connections in window 11: tcp/443 0.4MB youtube_tcp 0.94
+[window  12 |   120-  130s] youtube_tcp   0.74 ✓ |    650 pkts, udp 0.01 | host rx 0.4 MB | video 28:30, playing, 854x480 | running 8/11 playing windows correct
+      connections in window 12: tcp/443 0.8MB youtube_tcp 0.89
+[window  13 |   130-  140s] youtube_tcp   0.73 ✓ |    811 pkts, udp 0.04 | host rx 0.8 MB | video 28:40, playing, 854x480 | running 9/12 playing windows correct
+      connections in window 13: tcp/443 1.0MB youtube_tcp 1.00
+[window  14 |   140-  150s] youtube_tcp   0.86 ✓ |    514 pkts, udp 0.00 | host rx 1.0 MB | video 28:51, playing, 854x480 | running 10/13 playing windows correct
+      connections in window 14: tcp/443 0.6MB youtube_tcp 1.00
+[window  15 |   150-  160s] youtube_tcp   1.00 ✓ |    455 pkts, udp 0.00 | host rx 0.6 MB | video 29:01, playing, 854x480 | running 11/14 playing windows correct
+      connections in window 15: tcp/443 0.6MB youtube_tcp 0.99
+[window  16 |   160-  170s] youtube_tcp   0.90 ✓ |    655 pkts, udp 0.00 | host rx 0.6 MB | video 29:12, playing, 854x480 | running 12/15 playing windows correct
+      connections in window 16: tcp/443 0.8MB youtube_tcp 0.96
+[window  17 |   170-  180s] youtube_tcp   0.96 ✓ |    744 pkts, udp 0.04 | host rx 0.8 MB | video 29:22, playing, 854x480 | running 13/16 playing windows correct
+      connections in window 17: tcp/443 0.9MB youtube_tcp 0.97
+[window  18 |   180-  190s] youtube_tcp   0.88 ✓ |    552 pkts, udp 0.00 | host rx 0.9 MB | video 29:33, playing, 854x480 | running 14/17 playing windows correct
+      connections in window 18: tcp/443 0.6MB youtube_tcp 1.00
+[window  19 |   190-  200s] youtube_tcp   0.99 ✓ |    751 pkts, udp 0.00 | host rx 0.6 MB | video 29:43, playing, 854x480 | running 15/18 playing windows correct
+      connections in window 19: tcp/443 1.0MB youtube_tcp 0.99
+[window  20 |   200-  210s] youtube_tcp   0.83 ✓ |    506 pkts, udp 0.07 | host rx 0.9 MB | video 29:54, playing, 854x480 | running 16/19 playing windows correct
+      connections in window 20: tcp/443 0.5MB youtube_tcp 0.99
+[window  21 |   210-  220s] youtube_tcp   0.91 ✓ |    938 pkts, udp 0.00 | host rx 0.5 MB | video 29:59, playing, 854x480 | running 17/20 playing windows correct
+      connections in window 21: tcp/443 1.2MB youtube_tcp 0.99
+[window  22 |   220-  230s] youtube_tcp   0.96 ✓ |    543 pkts, udp 0.00 | host rx 1.2 MB | video 30:09, playing, 854x480 | running 18/21 playing windows correct
+      connections in window 22: tcp/443 0.6MB youtube_tcp 0.99
+[window  23 |   230-  240s] youtube_tcp   0.70 ✓ |   1037 pkts, udp 0.00 | host rx 0.5 MB | video 30:20, playing, 854x480 | running 19/22 playing windows correct
+      connections in window 23: tcp/443 0.6MB youtube_tcp 1.00 | tcp/443 0.6MB youtube_tcp 1.00
+      connections in window 24: tcp/443 0.5MB youtube_tcp 1.00
+[window  24 |   240-  250s] youtube_tcp   0.71 ✓ |    521 pkts, udp 0.07 | host rx 1.4 MB | video 30:30, playing, 854x480 | running 20/23 playing windows correct
+[window  25 |   250-  260s] youtube_tcp   0.70 ✓ |    353 pkts, udp 0.00 | host rx 0.5 MB | video 30:41, playing, 854x480 | running 21/24 playing windows correct
+[window  26 |   260-  270s] youtube_tcp   0.94 ✓ |    802 pkts, udp 0.01 | host rx 0.4 MB | video 30:51, playing, 854x480 | running 22/25 playing windows correct
+      connections in window 25: tcp/443 0.4MB youtube_tcp 0.97
+      connections in window 26: tcp/443 1.0MB youtube_tcp 0.98
+[window  27 |   270-  280s] youtube_tcp   0.85 ✓ |    688 pkts, udp 0.05 | host rx 1.0 MB | video 31:02, playing, 854x480 | running 23/26 playing windows correct
+      connections in window 27: tcp/443 0.8MB youtube_tcp 0.96
+[window  28 |   280-  290s] youtube_tcp   0.94 ✓ |    785 pkts, udp 0.00 | host rx 0.8 MB | video 31:12, playing, 854x480 | running 24/27 playing windows correct
+      connections in window 28: tcp/443 1.0MB youtube_tcp 0.99
+[window  29 |   290-  300s] youtube_tcp   0.90 ✓ |    864 pkts, udp 0.00 | host rx 1.0 MB | video 31:23, playing, 854x480 | running 25/28 playing windows correct
+      connections in window 29: tcp/443 1.1MB youtube_tcp 0.99
+stopping live-router ...
+[window  30 |   300-  310s] youtube_tcp   0.96 ✓ |    606 pkts, udp 0.00 | host rx 1.1 MB | video 31:33, playing, 854x480 | running 26/29 playing windows correct
+[window  31 |   310-  320s] youtube_tcp   0.96 ✓ |     57 pkts, udp 0.02 | host rx 0.6 MB | video 31:38, playing, 854x480 | running 27/30 playing windows correct
+      connections in window 30: tcp/443 0.6MB youtube_tcp 1.00
+live per-window log -> live_runs/eval_youtube_tcp_20261222_152235_live.log
+copied live_runs/eval_youtube_tcp_20261222_152235.csv
+copied live_runs/eval_youtube_tcp_20261222_152235_stats.csv
+copied live_runs/eval_youtube_tcp_20261222_152235_perf.csv
+copied live_runs/eval_youtube_tcp_20261222_152235_priority.csv
+copied live_runs/eval_youtube_tcp_20261222_152235_flows.csv
+timeline -> live_runs/eval_youtube_tcp_20261222_152235_timeline.csv
+
+result:
+  windows_total: 32
+  windows_scored: 28
+  majority_label: youtube_tcp
+  mean_confidence: 0.8535
+  label_counts: youtube_tcp=26; twitch=2
+  expected_label: youtube_tcp
+  window_accuracy: 0.9286
+  mean_confidence_correct: 0.8663
+  mean_confidence_wrong: 0.6871
+  any_youtube_accuracy: 0.9286
+  active_windows: 28 of 28 (>= 100 packets)
+  active_label_counts: youtube_tcp=26; twitch=2
+  active_window_accuracy: 0.9286
+  active_any_youtube_accuracy: 0.9286
+  windows_with_packets_over_1514B: 0
+  playing_windows: 28 of 28 (video advancing during the window)
+  playing_label_counts: youtube_tcp=26; twitch=2
+  playing_window_accuracy: 0.9286
+  playing_any_youtube_accuracy: 0.9286
+
+video quality:
+  qoe_polls: 58
+  qoe_not_playing_s: 5.5
+  qoe_buffer_ahead_mean_s: 104.1
+  qoe_buffer_ahead_min_s: 14.6
+  qoe_height_mean: 480.0
+  qoe_height_counts: 480p=58
+
+each busy connection's OWN label (connection-windows with >= 0.5 MB):
+  conn_tcp_windows: 34
+  conn_tcp_expected: youtube_tcp
+  conn_tcp_accuracy: 0.8824
+  conn_tcp_confident_93: 0.8529
+  conn_tcp_labels: youtube_tcp=30; netflix=4
+  priority_tags: 1
+  priority_tag_times_s: 51
+  priority_tag_labels: youtube_tcp=1
+
+router resource use (live-router process):
+  cpu_percent_mean: 0.51
+  cpu_percent_max: 1.75
+  window_close_ms_mean: 0.096
+  window_close_ms_max: 0.154
+  packet_handling_us_per_packet: 3.114
+  heap_alloc_mb_max: 22.6
+  max_rss_mb: 111.42
+  packets_retained_end: 0
+  flows_retained_end: 80
+  rss_mb_end: 37.58
+  inference_us_mean: 1934.6
+  inference_us_max: 2063.4
+  capture_drops_total: 0
+  capture_drop_pct: 0.0
+  capture_drop_pct_worst_window: 0.0
+  windows_with_drops: 0
+per-window scoring -> live_runs/eval_youtube_tcp_20261222_152235_scored.csv
+summary appended -> live_runs/eval_summary.csv
+qdisc netem 8014: root refcnt 2 limit 10000 delay 100ms seed 16797465710012680451
+===== delay 100ms loss 0%: youtube watch?v=0xhzwDXfLds (15:27) =====
+starting live-router on root@192.168.1.1 (model/final_shape_streaming.json, lan2) ...
+live per-window predictions below (✓/✗ = matches the expected label; running count is over playing windows)
+opening https://www.youtube.com/watch?v=0xhzwDXfLds in headless Chromium (QUIC disabled) ...
+playing at 854x480, 9s after live-router started
+[window   0 |     0-   10s] netflix       0.80 ✗ |   1515 pkts, udp 0.01 | video 31:26, NOT playing, 854x480
+      connections in window 0: tcp/443 1.8MB youtube_tcp 1.00
+[window   1 |    10-   20s] youtube_tcp   0.85 ✓ |   1138 pkts, udp 0.03 | host rx 1.0 MB | video 31:32, playing, 854x480 | running 1/1 playing windows correct
+      connections in window 1: tcp/443 1.3MB youtube_tcp 0.96
+[window   2 |    20-   30s] netflix       0.93 ✗ |    631 pkts, udp 0.01 | host rx 2.1 MB | video 31:43, playing, 854x480 | running 1/2 playing windows correct
+      connections in window 2: tcp/443 0.7MB youtube_tcp 0.96
+[window   3 |    30-   40s] youtube_tcp   0.98 ✓ |   1024 pkts, udp 0.01 | host rx 0.7 MB | video 31:54, playing, 854x480 | running 2/3 playing windows correct
+      connections in window 3: tcp/443 1.3MB youtube_tcp 0.97
+[window   4 |    40-   50s] youtube_tcp   0.98 ✓ |   1845 pkts, udp 0.00 | host rx 1.3 MB | video 32:05, playing, 854x480 | running 3/4 playing windows correct
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow 83bad059 (server port 443), 2.4 MB in window 4, confidence 1.00
+      connections in window 4: tcp/443 2.4MB youtube_tcp 1.00
+[window   5 |    50-   60s] youtube_tcp   0.95 ✓ |    830 pkts, udp 0.00 | host rx 2.4 MB | video 32:16, playing, 854x480 | running 4/5 playing windows correct
+      connections in window 5: tcp/443 1.1MB youtube_tcp 0.97
+[window   6 |    60-   70s] youtube_tcp   0.91 ✓ |   2000 pkts, udp 0.02 | host rx 2.2 MB | video 32:27, playing, 854x480 | running 5/6 playing windows correct
+      connections in window 6: tcp/443 2.4MB youtube_tcp 1.00
+[window   7 |    70-   80s] youtube_tcp   0.97 ✓ |    654 pkts, udp 0.00 | host rx 0.1 MB | video 32:32, playing, 854x480 | running 6/7 playing windows correct
+      connections in window 7: tcp/443 0.8MB youtube_tcp 0.97
+[window   8 |    80-   90s] youtube_tcp   1.00 ✓ |   1548 pkts, udp 0.00 | host rx 2.1 MB | video 32:43, playing, 854x480 | running 7/8 playing windows correct
+      connections in window 8: tcp/443 2.1MB youtube_tcp 1.00
+      connections in window 9: tcp/443 1.9MB youtube_tcp 1.00
+[window   9 |    90-  100s] youtube_tcp   0.82 ✓ |   1452 pkts, udp 0.02 | host rx 2.1 MB | video 32:53, playing, 854x480 | running 8/9 playing windows correct
+[window  10 |   100-  110s] youtube_tcp   0.96 ✓ |    638 pkts, udp 0.01 | host rx 1.8 MB | video 33:04, playing, 854x480 | running 9/10 playing windows correct
+      connections in window 10: tcp/443 0.8MB youtube_tcp 0.98
+[window  11 |   110-  120s] youtube_tcp   0.98 ✓ |    758 pkts, udp 0.00 | host rx 0.8 MB | video 33:15, playing, 854x480 | running 10/11 playing windows correct
+      connections in window 11: tcp/443 0.9MB youtube_tcp 0.97
+[window  12 |   120-  130s] youtube_tcp   0.80 ✓ |    909 pkts, udp 0.00 | host rx 0.9 MB | video 33:26, playing, 854x480 | running 11/12 playing windows correct
+      connections in window 12: tcp/443 1.1MB youtube_tcp 0.91
+[window  13 |   130-  140s] youtube_tcp   0.92 ✓ |    907 pkts, udp 0.04 | host rx 1.1 MB | video 33:37, playing, 854x480 | running 12/13 playing windows correct
+      connections in window 13: tcp/443 1.1MB youtube_tcp 0.97
+[window  14 |   140-  150s] youtube_tcp   0.65 ✓ |    288 pkts, udp 0.00 | host rx 0.5 MB | video 33:43, playing, 854x480 | running 13/14 playing windows correct
+      connections in window 14: tcp/443 0.3MB youtube_tcp 0.97
+[window  15 |   150-  160s] youtube_tcp   0.98 ✓ |    775 pkts, udp 0.00 | host rx 0.9 MB | video 33:54, playing, 854x480 | running 14/15 playing windows correct
+      connections in window 15: tcp/443 1.0MB youtube_tcp 0.95
+[window  16 |   160-  170s] youtube_tcp   0.87 ✓ |    752 pkts, udp 0.05 | host rx 1.0 MB | video 34:05, playing, 854x480 | running 15/16 playing windows correct
+      connections in window 16: tcp/443 0.9MB youtube_tcp 0.92
+[window  17 |   170-  180s] youtube_tcp   1.00 ✓ |    741 pkts, udp 0.00 | host rx 0.9 MB | video 34:15, playing, 854x480 | running 16/17 playing windows correct
+      connections in window 17: tcp/443 1.0MB youtube_tcp 1.00
+[window  18 |   180-  190s] youtube_tcp   0.52 ✓ |    386 pkts, udp 0.01 | host rx 1.0 MB | video 34:26, playing, 854x480 | running 17/18 playing windows correct
+      connections in window 18: tcp/443 0.3MB youtube_tcp 0.94
+[window  19 |   190-  200s] youtube_tcp   0.92 ✓ |    650 pkts, udp 0.00 | host rx 0.3 MB | video 34:31, playing, 854x480 | running 18/19 playing windows correct
+      connections in window 19: tcp/443 0.8MB youtube_tcp 0.92
+[window  20 |   200-  210s] youtube_tcp   0.93 ✓ |    895 pkts, udp 0.04 | host rx 0.8 MB | video 34:42, playing, 854x480 | running 19/20 playing windows correct
+      connections in window 20: tcp/443 1.1MB youtube_tcp 0.98
+      connections in window 21: tcp/443 0.2MB youtube_tcp 0.92
+[window  21 |   210-  220s] youtube_tcp   0.89 ✓ |    233 pkts, udp 0.00 | host rx 1.1 MB | video 34:53, playing, 854x480 | running 20/21 playing windows correct
+[window  22 |   220-  230s] youtube_tcp   0.95 ✓ |    895 pkts, udp 0.00 | host rx 0.2 MB | video 35:04, playing, 854x480 | running 21/22 playing windows correct
+      connections in window 22: tcp/443 1.1MB youtube_tcp 0.98
+[window  23 |   230-  240s] youtube_tcp   0.93 ✓ |    768 pkts, udp 0.04 | host rx 1.1 MB | video 35:15, playing, 854x480 | running 22/23 playing windows correct
+      connections in window 23: tcp/443 0.9MB youtube_tcp 0.99
+[window  24 |   240-  250s] youtube_tcp   0.93 ✓ |    523 pkts, udp 0.02 | host rx 0.9 MB | video 35:26, playing, 854x480 | running 23/24 playing windows correct
+      connections in window 24: tcp/443 0.4MB youtube_tcp 0.98
+[window  25 |   250-  260s] youtube_tcp   0.95 ✓ |    805 pkts, udp 0.00 | host rx 1.0 MB | video 35:37, playing, 854x480 | running 24/25 playing windows correct
+      connections in window 25: tcp/443 1.0MB youtube_tcp 0.97
+[window  26 |   260-  270s] youtube_tcp   0.99 ✓ |    448 pkts, udp 0.00 | host rx 0.5 MB | video 35:42, playing, 854x480 | running 25/26 playing windows correct
+      connections in window 26: tcp/443 0.6MB youtube_tcp 0.99
+[window  27 |   270-  280s] youtube_tcp   0.98 ✓ |    787 pkts, udp 0.05 | host rx 0.6 MB | video 35:53, playing, 854x480 | running 26/27 playing windows correct
+      connections in window 27: tcp/443 0.9MB youtube_tcp 0.93
+[window  28 |   280-  290s] youtube_tcp   0.98 ✓ |    861 pkts, udp 0.00 | host rx 0.9 MB | video 36:04, playing, 854x480 | running 27/28 playing windows correct
+      connections in window 28: tcp/443 1.1MB youtube_tcp 0.98
+stopping live-router ...
+[window  29 |   290-  300s] youtube_tcp   0.99 ✓ |    902 pkts, udp 0.00 | host rx 1.1 MB | video 36:15, playing, 854x480 | running 28/29 playing windows correct
+[window  30 |   300-  310s] netflix       0.77 ✗ |    441 pkts, udp 0.06 | host rx 1.2 MB | video 36:26, playing, 854x480 | running 28/30 playing windows correct
+      connections in window 29: tcp/443 1.2MB youtube_tcp 0.97
+      connections in window 30: tcp/443 0.3MB youtube_tcp 0.98
+live per-window log -> live_runs/eval_youtube_tcp_20261222_152757_live.log
+copied live_runs/eval_youtube_tcp_20261222_152757.csv
+copied live_runs/eval_youtube_tcp_20261222_152757_stats.csv
+copied live_runs/eval_youtube_tcp_20261222_152757_perf.csv
+copied live_runs/eval_youtube_tcp_20261222_152757_priority.csv
+copied live_runs/eval_youtube_tcp_20261222_152757_flows.csv
+timeline -> live_runs/eval_youtube_tcp_20261222_152757_timeline.csv
+
+result:
+  windows_total: 31
+  windows_scored: 28
+  majority_label: youtube_tcp
+  mean_confidence: 0.916
+  label_counts: youtube_tcp=27; netflix=1
+  expected_label: youtube_tcp
+  window_accuracy: 0.9643
+  mean_confidence_correct: 0.9154
+  mean_confidence_wrong: 0.9321
+  any_youtube_accuracy: 0.9643
+  active_windows: 28 of 28 (>= 100 packets)
+  active_label_counts: youtube_tcp=27; netflix=1
+  active_window_accuracy: 0.9643
+  active_any_youtube_accuracy: 0.9643
+  windows_with_packets_over_1514B: 0
+  playing_windows: 28 of 28 (video advancing during the window)
+  playing_label_counts: youtube_tcp=27; netflix=1
+  playing_window_accuracy: 0.9643
+  playing_any_youtube_accuracy: 0.9643
+
+video quality:
+  qoe_polls: 56
+  qoe_not_playing_s: 5.9
+  qoe_buffer_ahead_mean_s: 103.2
+  qoe_buffer_ahead_min_s: 16.8
+  qoe_height_mean: 480.0
+  qoe_height_counts: 480p=56
+
+each busy connection's OWN label (connection-windows with >= 0.5 MB):
+  conn_tcp_windows: 26
+  conn_tcp_expected: youtube_tcp
+  conn_tcp_accuracy: 1.0
+  conn_tcp_confident_93: 0.8846
+  conn_tcp_labels: youtube_tcp=26
+  priority_tags: 1
+  priority_tag_times_s: 50
+  priority_tag_labels: youtube_tcp=1
+
+router resource use (live-router process):
+  cpu_percent_mean: 0.45
+  cpu_percent_max: 0.96
+  window_close_ms_mean: 0.099
+  window_close_ms_max: 0.132
+  packet_handling_us_per_packet: 3.226
+  heap_alloc_mb_max: 22.61
+  max_rss_mb: 111.54
+  packets_retained_end: 0
+  flows_retained_end: 77
+  rss_mb_end: 38.73
+  inference_us_mean: 1934.9
+  inference_us_max: 2066.4
+  capture_drops_total: 0
+  capture_drop_pct: 0.0
+  capture_drop_pct_worst_window: 0.0
+  windows_with_drops: 0
+per-window scoring -> live_runs/eval_youtube_tcp_20261222_152757_scored.csv
+summary appended -> live_runs/eval_summary.csv
+qdisc netem 8014: root refcnt 2 limit 10000 delay 200ms seed 16797465710012680451
+===== delay 200ms loss 0%: youtube watch?v=0xhzwDXfLds (15:33) =====
+starting live-router on root@192.168.1.1 (model/final_shape_streaming.json, lan2) ...
+live per-window predictions below (✓/✗ = matches the expected label; running count is over playing windows)
+opening https://www.youtube.com/watch?v=0xhzwDXfLds in headless Chromium (QUIC disabled) ...
+playing at 854x480, 11s after live-router started
+[window   0 |     0-   10s] youtube_tcp   1.00 ✓ |   2189 pkts, udp 0.00 | video not loaded
+      connections in window 0: tcp/443 1.6MB youtube_tcp 1.00 | tcp/443 0.3MB youtube_tcp 0.99 | tcp/443 0.2MB youtube_tcp 0.78 | tcp/443 0.1MB youtube_tcp 0.98
+[window   1 |    10-   20s] youtube_tcp   0.82 ✓ |    710 pkts, udp 0.01 | video 36:22, playing, 854x480 | running 1/1 playing windows correct
+      connections in window 1: tcp/443 0.8MB youtube_tcp 0.97
+[window   2 |    20-   30s] youtube_tcp   0.94 ✓ |   1159 pkts, udp 0.03 | host rx 1.3 MB | video 36:34, playing, 854x480 | running 2/2 playing windows correct
+      connections in window 2: tcp/443 1.5MB youtube_tcp 0.99
+[window   3 |    30-   40s] youtube_tcp   0.99 ✓ |   1470 pkts, udp 0.01 | host rx 0.9 MB | video 36:39, playing, 854x480 | running 3/3 playing windows correct
+[window   4 |    40-   50s] youtube_tcp   0.98 ✓ |   1706 pkts, udp 0.00 | host rx 1.9 MB | video 36:50, playing, 854x480 | running 4/4 playing windows correct
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow 83bad059 (server port 443), 2.1 MB in window 4, confidence 0.99
+      connections in window 3: tcp/443 1.9MB youtube_tcp 1.00
+      connections in window 4: tcp/443 2.1MB youtube_tcp 0.99
+[window   5 |    50-   60s] youtube_tcp   0.96 ✓ |   1227 pkts, udp 0.03 | host rx 2.1 MB | video 37:02, playing, 854x480 | running 5/5 playing windows correct
+      connections in window 5: tcp/443 1.6MB youtube_tcp 0.99
+[window   6 |    60-   70s] youtube_tcp   0.98 ✓ |   1050 pkts, udp 0.01 | host rx 1.6 MB | video 37:14, playing, 854x480 | running 6/6 playing windows correct
+      connections in window 6: tcp/443 1.3MB youtube_tcp 1.00
+[window   7 |    70-   80s] youtube_tcp   0.95 ✓ |    549 pkts, udp 0.01 | host rx 0.8 MB | video 37:20, playing, 854x480 | running 7/7 playing windows correct
+      connections in window 7: tcp/443 0.7MB youtube_tcp 0.98
+[window   8 |    80-   90s] youtube_tcp   0.98 ✓ |    787 pkts, udp 0.00 | host rx 1.2 MB | video 37:32, playing, 854x480 | running 8/8 playing windows correct
+      connections in window 8: tcp/443 1.0MB youtube_tcp 0.95
+[window   9 |    90-  100s] youtube_tcp   0.88 ✓ |   1337 pkts, udp 0.03 | host rx 2.0 MB | video 37:44, playing, 854x480 | running 9/9 playing windows correct
+      connections in window 9: tcp/443 1.7MB youtube_tcp 1.00
+[window  10 |   100-  110s] youtube_tcp   0.77 ✓ |   1048 pkts, udp 0.01 | host rx 0.7 MB | video 37:49, playing, 854x480 | running 10/10 playing windows correct
+[window  11 |   110-  120s] youtube_tcp   0.72 ✓ |      ? pkts, udp - | host rx 1.3 MB | video 38:00, playing, 854x480 | running 11/11 playing windows correct
+      connections in window 10: tcp/443 1.2MB youtube_tcp 0.96
+      connections in window 11: tcp/443 0.4MB youtube_tcp 0.97
+[window  12 |   120-  130s] youtube_tcp   0.94 ✓ |    681 pkts, udp 0.06 | host rx 0.4 MB | video 38:12, playing, 854x480 | running 12/12 playing windows correct
+      connections in window 12: tcp/443 0.7MB youtube_tcp 0.94
+[window  13 |   130-  140s] youtube_tcp   0.78 ✓ |    668 pkts, udp 0.00 | host rx 1.2 MB | video 38:24, playing, 854x480 | running 13/13 playing windows correct
+      connections in window 13: tcp/443 0.8MB youtube_tcp 0.94
+[window  14 |   140-  150s] youtube_tcp   0.80 ✓ |    821 pkts, udp 0.00 | host rx 0.3 MB | video 38:30, playing, 854x480 | running 14/14 playing windows correct
+      connections in window 14: tcp/443 1.1MB youtube_tcp 0.94
+[window  15 |   150-  160s] youtube_tcp   0.71 ✓ |    393 pkts, udp 0.01 | host rx 1.1 MB | video 38:42, playing, 854x480 | running 15/15 playing windows correct
+      connections in window 15: tcp/443 0.5MB youtube_tcp 0.98
+[window  16 |   160-  170s] youtube_tcp   0.63 ✓ |    492 pkts, udp 0.09 | host rx 0.8 MB | video 38:54, playing, 854x480 | running 16/16 playing windows correct
+      connections in window 16: tcp/443 0.5MB youtube_tcp 0.98
+[window  17 |   170-  180s] youtube_tcp   0.98 ✓ |    475 pkts, udp 0.00 | host rx 0.1 MB | video 38:59, playing, 854x480 | running 17/17 playing windows correct
+[window  18 |   180-  190s] youtube_tcp   0.98 ✓ |      ? pkts, udp - | host rx 0.6 MB | video 39:10, playing, 854x480 | running 18/18 playing windows correct
+      connections in window 17: tcp/443 0.6MB youtube_tcp 1.00
+      connections in window 18: tcp/443 0.5MB youtube_tcp 1.00
+[window  19 |   190-  200s] youtube_tcp   0.50 ✓ |    457 pkts, udp 0.09 | host rx 0.5 MB | video 39:22, playing, 854x480 | running 19/19 playing windows correct
+      connections in window 19: tcp/443 0.5MB youtube_tcp 0.99
+[window  20 |   200-  210s] youtube_tcp   0.99 ✓ |    489 pkts, udp 0.00 | host rx 0.5 MB | video 39:34, playing, 854x480 | running 20/20 playing windows correct
+      connections in window 20: tcp/443 0.6MB youtube_tcp 0.99
+[window  21 |   210-  220s] youtube_tcp   0.97 ✓ |    412 pkts, udp 0.00 | host rx 0.6 MB | video 39:40, playing, 854x480 | running 21/21 playing windows correct
+      connections in window 21: tcp/443 0.5MB youtube_tcp 1.00
+[window  22 |   220-  230s] youtube_tcp   0.95 ✓ |    441 pkts, udp 0.02 | host rx 0.5 MB | video 39:52, playing, 854x480 | running 22/22 playing windows correct
+      connections in window 22: tcp/443 0.5MB youtube_tcp 0.99
+[window  23 |   230-  240s] youtube_tcp   0.54 ✓ |    485 pkts, udp 0.13 | host rx 0.6 MB | video 40:04, playing, 854x480 | running 23/23 playing windows correct
+      connections in window 23: tcp/443 0.5MB youtube_tcp 1.00
+      connections in window 24: tcp/443 0.5MB youtube_tcp 1.00
+[window  24 |   240-  250s] youtube_tcp   0.98 ✓ |    503 pkts, udp 0.01 | host rx 0.0 MB | video 40:09, playing, 854x480 | running 24/24 playing windows correct
+[window  25 |   250-  260s] youtube_tcp   0.96 ✓ |    564 pkts, udp 0.00 | host rx 0.9 MB | video 40:21, playing, 854x480 | running 25/25 playing windows correct
+      connections in window 25: tcp/443 0.6MB youtube_tcp 0.99
+[window  26 |   260-  270s] youtube_tcp   0.97 ✓ |    716 pkts, udp 0.06 | host rx 0.9 MB | video 40:32, playing, 854x480 | running 26/26 playing windows correct
+      connections in window 26: tcp/443 0.8MB youtube_tcp 0.98
+[window  27 |   270-  280s] youtube_tcp   0.95 ✓ |    853 pkts, udp 0.00 | host rx 0.5 MB | video 40:44, playing, 854x480 | running 27/27 playing windows correct
+      connections in window 27: tcp/443 1.1MB youtube_tcp 0.94
+[window  28 |   280-  290s] youtube_tcp   0.84 ✓ |    785 pkts, udp 0.00 | host rx 1.1 MB | video 40:51, playing, 854x480 | running 28/28 playing windows correct
+      connections in window 28: tcp/443 0.9MB youtube_tcp 0.93
+stopping live-router ...
+[window  29 |   290-  300s] youtube_tcp   0.92 ✓ |    775 pkts, udp 0.00 | host rx 0.9 MB | video 41:02, playing, 854x480 | running 29/29 playing windows correct
+[window  30 |   300-  310s] netflix       0.65 ✗ |    680 pkts, udp 0.04 | host rx 0.9 MB | video 41:14, playing, 854x480 | running 29/30 playing windows correct
+      connections in window 29: tcp/443 0.9MB youtube_tcp 0.96
+      connections in window 30: tcp/443 0.7MB youtube_tcp 0.98
+live per-window log -> live_runs/eval_youtube_tcp_20261222_153315_live.log
+copied live_runs/eval_youtube_tcp_20261222_153315.csv
+copied live_runs/eval_youtube_tcp_20261222_153315_stats.csv
+copied live_runs/eval_youtube_tcp_20261222_153315_perf.csv
+copied live_runs/eval_youtube_tcp_20261222_153315_priority.csv
+copied live_runs/eval_youtube_tcp_20261222_153315_flows.csv
+timeline -> live_runs/eval_youtube_tcp_20261222_153315_timeline.csv
+
+result:
+  windows_total: 31
+  windows_scored: 27
+  majority_label: youtube_tcp
+  mean_confidence: 0.8738
+  label_counts: youtube_tcp=27
+  expected_label: youtube_tcp
+  window_accuracy: 1.0
+  mean_confidence_correct: 0.8738
+  mean_confidence_wrong: None
+  any_youtube_accuracy: 1.0
+  active_windows: 27 of 27 (>= 100 packets)
+  active_label_counts: youtube_tcp=27
+  active_window_accuracy: 1.0
+  active_any_youtube_accuracy: 1.0
+  windows_with_packets_over_1514B: 0
+  playing_windows: 27 of 27 (video advancing during the window)
+  playing_label_counts: youtube_tcp=27
+  playing_window_accuracy: 1.0
+  playing_any_youtube_accuracy: 1.0
+
+video quality:
+  qoe_polls: 52
+  qoe_not_playing_s: 6.7
+  qoe_buffer_ahead_mean_s: 103.2
+  qoe_buffer_ahead_min_s: 24.2
+  qoe_height_mean: 480.0
+  qoe_height_counts: 480p=52
+
+each busy connection's OWN label (connection-windows with >= 0.5 MB):
+  conn_tcp_windows: 25
+  conn_tcp_expected: youtube_tcp
+  conn_tcp_accuracy: 1.0
+  conn_tcp_confident_93: 1.0
+  conn_tcp_labels: youtube_tcp=25
+  priority_tags: 1
+  priority_tag_times_s: 50
+  priority_tag_labels: youtube_tcp=1
+
+router resource use (live-router process):
+  cpu_percent_mean: 0.44
+  cpu_percent_max: 0.75
+  window_close_ms_mean: 0.102
+  window_close_ms_max: 0.144
+  packet_handling_us_per_packet: 3.522
+  heap_alloc_mb_max: 22.66
+  max_rss_mb: 111.54
+  packets_retained_end: 0
+  flows_retained_end: 88
+  rss_mb_end: 36.86
+  inference_us_mean: 1929.6
+  inference_us_max: 1980.7
+  capture_drops_total: 0
+  capture_drop_pct: 0.0
+  capture_drop_pct_worst_window: 0.0
+  windows_with_drops: 0
+per-window scoring -> live_runs/eval_youtube_tcp_20261222_153315_scored.csv
+summary appended -> live_runs/eval_summary.csv
+qdisc netem 8014: root refcnt 2 limit 10000 loss 1% seed 16797465710012680451
+===== delay 0ms loss 1%: youtube watch?v=0xhzwDXfLds (15:38) =====
+starting live-router on root@192.168.1.1 (model/final_shape_streaming.json, lan2) ...
+live per-window predictions below (✓/✗ = matches the expected label; running count is over playing windows)
+opening https://www.youtube.com/watch?v=0xhzwDXfLds in headless Chromium (QUIC disabled) ...
+playing at 854x480, 9s after live-router started
+[window   0 |     0-   10s] youtube_tcp   0.88 ✓ |    964 pkts, udp 0.00 | video 41:03, NOT playing, 854x480
+      connections in window 0: tcp/443 1.1MB youtube_tcp 0.99
+[window   1 |    10-   20s] twitch        0.93 ✗ |   1023 pkts, udp 0.00 | host rx 0.7 MB | video 41:13, playing, 854x480 | running 0/1 playing windows correct
+      connections in window 1: tcp/443 1.3MB youtube_tcp 0.99
+[window   2 |    20-   30s] youtube_tcp   0.95 ✓ |    654 pkts, udp 0.01 | host rx 1.6 MB | video 41:23, playing, 854x480 | running 1/2 playing windows correct
+      connections in window 2: tcp/443 0.8MB youtube_tcp 0.97
+[window   3 |    30-   40s] youtube_tcp   0.88 ✓ |   1461 pkts, udp 0.00 | host rx 1.0 MB | video 41:33, playing, 854x480 | running 2/3 playing windows correct
+      connections in window 3: tcp/443 1.8MB youtube_tcp 1.00
+[window   4 |    40-   50s] youtube_tcp   0.97 ✓ |   1413 pkts, udp 0.02 | host rx 1.4 MB | video 41:43, playing, 854x480 | running 3/4 playing windows correct
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow 83bad059 (server port 443), 1.8 MB in window 4, confidence 0.98
+      connections in window 4: tcp/443 1.8MB youtube_tcp 0.98
+[window   5 |    50-   60s] netflix       0.45 ✗ |   1091 pkts, udp 0.01 | host rx 1.9 MB | video 41:53, playing, 854x480 | running 3/5 playing windows correct
+      connections in window 5: tcp/443 1.3MB youtube_tcp 0.99
+[window   6 |    60-   70s] youtube_tcp   1.00 ✓ |   1624 pkts, udp 0.02 | host rx 1.9 MB | video 42:03, playing, 854x480 | running 4/6 playing windows correct
+      connections in window 6: tcp/443 2.1MB youtube_tcp 1.00
+[window   7 |    70-   80s] youtube_tcp   0.77 ✓ |   1156 pkts, udp 0.01 | host rx 1.3 MB | video 42:13, playing, 854x480 | running 5/7 playing windows correct
+      connections in window 7: tcp/443 1.5MB youtube_tcp 0.97
+[window   8 |    80-   90s] youtube_tcp   0.96 ✓ |   1443 pkts, udp 0.00 | host rx 1.6 MB | video 42:23, playing, 854x480 | running 6/8 playing windows correct
+      connections in window 8: tcp/443 1.9MB youtube_tcp 1.00
+[window   9 |    90-  100s] youtube_tcp   0.98 ✓ |    825 pkts, udp 0.01 | host rx 2.2 MB | video 42:33, playing, 854x480 | running 7/9 playing windows correct
+      connections in window 9: tcp/443 1.1MB youtube_tcp 0.98
+[window  10 |   100-  110s] youtube_tcp   0.85 ✓ |    897 pkts, udp 0.00 | host rx 1.8 MB | video 42:43, playing, 854x480 | running 8/10 playing windows correct
+      connections in window 10: tcp/443 1.0MB youtube_tcp 0.99
+[window  11 |   110-  120s] youtube_tcp   0.92 ✓ |    809 pkts, udp 0.05 | host rx 0.4 MB | video 42:54, playing, 854x480 | running 9/11 playing windows correct
+      connections in window 11: tcp/443 0.9MB youtube_tcp 1.00
+[window  12 |   120-  130s] youtube_tcp   0.96 ✓ |    613 pkts, udp 0.00 | host rx 0.6 MB | video 43:04, playing, 854x480 | running 10/12 playing windows correct
+      connections in window 12: tcp/443 0.8MB youtube_tcp 0.99
+[window  13 |   130-  140s] youtube_tcp   0.86 ✓ |    460 pkts, udp 0.00 | host rx 0.6 MB | video 43:09, playing, 854x480 | running 11/13 playing windows correct
+      connections in window 13: tcp/443 0.5MB youtube_tcp 1.00
+[window  14 |   140-  150s] youtube_tcp   0.91 ✓ |    779 pkts, udp 0.04 | host rx 1.1 MB | video 43:19, playing, 854x480 | running 12/14 playing windows correct
+      connections in window 14: tcp/443 1.0MB youtube_tcp 0.99
+[window  15 |   150-  160s] youtube_tcp   0.94 ✓ |    924 pkts, udp 0.00 | host rx 0.5 MB | video 43:29, playing, 854x480 | running 13/15 playing windows correct
+      connections in window 15: tcp/443 1.2MB youtube_tcp 0.99
+[window  16 |   160-  170s] youtube_tcp   0.99 ✓ |    494 pkts, udp 0.00 | host rx 1.0 MB | video 43:39, playing, 854x480 | running 14/16 playing windows correct
+      connections in window 16: tcp/443 0.5MB youtube_tcp 1.00
+[window  17 |   170-  180s] youtube_tcp   0.77 ✓ |    525 pkts, udp 0.00 | host rx 1.2 MB | video 43:49, playing, 854x480 | running 15/17 playing windows correct
+      connections in window 17: tcp/443 0.6MB youtube_tcp 1.00
+[window  18 |   180-  190s] youtube_tcp   0.79 ✓ |    697 pkts, udp 0.05 | host rx 0.5 MB | video 43:59, playing, 854x480 | running 16/18 playing windows correct
+      connections in window 18: tcp/443 0.8MB youtube_tcp 0.98
+[window  19 |   190-  200s] twitch        0.54 ✗ |    413 pkts, udp 0.03 | host rx 0.6 MB | video 44:09, playing, 854x480 | running 16/19 playing windows correct
+      connections in window 19: tcp/443 0.2MB youtube_tcp 0.99
+[window  20 |   200-  210s] youtube_tcp   0.68 ✓ |    660 pkts, udp 0.02 | host rx 0.8 MB | video 44:19, playing, 854x480 | running 17/20 playing windows correct
+      connections in window 20: tcp/443 0.8MB youtube_tcp 0.98
+[window  21 |   210-  220s] youtube_tcp   0.67 ✓ |    615 pkts, udp 0.06 | host rx 0.3 MB | video 44:30, playing, 854x480 | running 18/21 playing windows correct
+      connections in window 21: tcp/443 0.7MB youtube_tcp 1.00
+[window  22 |   220-  230s] youtube_tcp   0.95 ✓ |   1175 pkts, udp 0.00 | host rx 0.7 MB | video 44:40, playing, 854x480 | running 19/22 playing windows correct
+      connections in window 22: tcp/443 1.4MB youtube_tcp 0.98
+[window  23 |   230-  240s] twitch        0.58 ✗ |    453 pkts, udp 0.00 | host rx 0.7 MB | video 44:50, playing, 854x480 | running 19/23 playing windows correct
+      connections in window 23: tcp/443 0.4MB youtube_tcp 0.99
+[window  24 |   240-  250s] youtube_tcp   0.91 ✓ |    744 pkts, udp 0.00 | host rx 1.4 MB | video 45:00, playing, 854x480 | running 20/24 playing windows correct
+      connections in window 24: tcp/443 0.9MB youtube_tcp 1.00
+[window  25 |   250-  260s] youtube_tcp   0.63 ✓ |    498 pkts, udp 0.07 | host rx 0.5 MB | video 45:10, playing, 854x480 | running 21/25 playing windows correct
+      connections in window 25: tcp/443 0.5MB youtube_tcp 1.00
+[window  26 |   260-  270s] youtube_tcp   0.86 ✓ |    744 pkts, udp 0.00 | host rx 0.9 MB | video 45:20, playing, 854x480 | running 22/26 playing windows correct
+      connections in window 26: tcp/443 0.9MB youtube_tcp 0.98
+[window  27 |   270-  280s] youtube_tcp   0.94 ✓ |    516 pkts, udp 0.00 | host rx 0.6 MB | video 45:30, playing, 854x480 | running 23/27 playing windows correct
+      connections in window 27: tcp/443 0.6MB youtube_tcp 1.00
+stopping live-router ...
+[window  28 |   280-  290s] youtube_tcp   0.47 ✓ |    491 pkts, udp 0.07 | host rx 0.9 MB | video 45:40, playing, 854x480 | running 24/28 playing windows correct
+[window  29 |   290-  300s] youtube_tcp   0.49 ✓ |    313 pkts, udp 0.01 | host rx 0.6 MB | video 45:50, playing, 854x480 | running 25/29 playing windows correct
+      connections in window 28: tcp/443 0.4MB youtube_tcp 0.99
+      connections in window 29: tcp/443 0.3MB youtube_tcp 0.94
+live per-window log -> live_runs/eval_youtube_tcp_20261222_153836_live.log
+copied live_runs/eval_youtube_tcp_20261222_153836.csv
+copied live_runs/eval_youtube_tcp_20261222_153836_stats.csv
+copied live_runs/eval_youtube_tcp_20261222_153836_perf.csv
+copied live_runs/eval_youtube_tcp_20261222_153836_priority.csv
+copied live_runs/eval_youtube_tcp_20261222_153836_flows.csv
+timeline -> live_runs/eval_youtube_tcp_20261222_153836_timeline.csv
+
+result:
+  windows_total: 30
+  windows_scored: 27
+  majority_label: youtube_tcp
+  mean_confidence: 0.8215
+  label_counts: youtube_tcp=24; twitch=2; netflix=1
+  expected_label: youtube_tcp
+  window_accuracy: 0.8889
+  mean_confidence_correct: 0.8588
+  mean_confidence_wrong: 0.5228
+  any_youtube_accuracy: 0.8889
+  active_windows: 27 of 27 (>= 100 packets)
+  active_label_counts: youtube_tcp=24; twitch=2; netflix=1
+  active_window_accuracy: 0.8889
+  active_any_youtube_accuracy: 0.8889
+  windows_with_packets_over_1514B: 0
+  playing_windows: 27 of 27 (video advancing during the window)
+  playing_label_counts: youtube_tcp=24; twitch=2; netflix=1
+  playing_window_accuracy: 0.8889
+  playing_any_youtube_accuracy: 0.8889
+
+video quality:
+  qoe_polls: 60
+  qoe_not_playing_s: 5.0
+  qoe_buffer_ahead_mean_s: 103.1
+  qoe_buffer_ahead_min_s: 16.8
+  qoe_height_mean: 480.0
+  qoe_height_counts: 480p=60
+
+each busy connection's OWN label (connection-windows with >= 0.5 MB):
+  conn_tcp_windows: 25
+  conn_tcp_expected: youtube_tcp
+  conn_tcp_accuracy: 1.0
+  conn_tcp_confident_93: 1.0
+  conn_tcp_labels: youtube_tcp=25
+  priority_tags: 1
+  priority_tag_times_s: 50
+  priority_tag_labels: youtube_tcp=1
+
+router resource use (live-router process):
+  cpu_percent_mean: 0.41
+  cpu_percent_max: 0.76
+  window_close_ms_mean: 0.096
+  window_close_ms_max: 0.144
+  packet_handling_us_per_packet: 2.749
+  heap_alloc_mb_max: 21.61
+  max_rss_mb: 111.42
+  packets_retained_end: 0
+  flows_retained_end: 78
+  rss_mb_end: 37.53
+  inference_us_mean: 1935.5
+  inference_us_max: 2069.6
+  capture_drops_total: 0
+  capture_drop_pct: 0.0
+  capture_drop_pct_worst_window: 0.0
+  windows_with_drops: 0
+per-window scoring -> live_runs/eval_youtube_tcp_20261222_153836_scored.csv
+summary appended -> live_runs/eval_summary.csv
+qdisc netem 8014: root refcnt 2 limit 10000 loss 2% seed 16797465710012680451
+===== delay 0ms loss 2%: youtube watch?v=0xhzwDXfLds (15:43) =====
+starting live-router on root@192.168.1.1 (model/final_shape_streaming.json, lan2) ...
+live per-window predictions below (✓/✗ = matches the expected label; running count is over playing windows)
+opening https://www.youtube.com/watch?v=0xhzwDXfLds in headless Chromium (QUIC disabled) ...
+playing at 854x480, 9s after live-router started
+[window   0 |     0-   10s] youtube_tcp   0.99 ✓ |    923 pkts, udp 0.01 | video 45:49, NOT playing, 854x480
+      connections in window 0: tcp/443 0.9MB youtube_tcp 0.98 | tcp/443 0.1MB youtube_tcp 0.88
+[window   1 |    10-   20s] amazon        0.38 ✗ |   1465 pkts, udp 0.02 | host rx 1.7 MB | video 45:59, playing, 854x480 | running 0/1 playing windows correct
+      connections in window 1: tcp/443 1.7MB youtube_tcp 1.00
+[window   2 |    20-   30s] youtube_tcp   0.71 ✓ |    939 pkts, udp 0.01 | host rx 0.9 MB | video 46:09, playing, 854x480 | running 1/2 playing windows correct
+      connections in window 2: tcp/443 1.2MB youtube_tcp 0.96
+[window   3 |    30-   40s] youtube_tcp   0.62 ✓ |   1656 pkts, udp 0.00 | host rx 2.4 MB | video 46:19, playing, 854x480 | running 2/3 playing windows correct
+      connections in window 3: tcp/443 2.1MB youtube_tcp 1.00
+[window   4 |    40-   50s] youtube_tcp   0.93 ✓ |   1232 pkts, udp 0.02 | host rx 0.9 MB | video 46:29, playing, 854x480 | running 3/4 playing windows correct
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow 83bad059 (server port 443), 1.5 MB in window 4, confidence 0.98
+      connections in window 4: tcp/443 1.5MB youtube_tcp 0.98
+[window   5 |    50-   60s] twitch        0.52 ✗ |    885 pkts, udp 0.01 | host rx 1.9 MB | video 46:39, playing, 854x480 | running 3/5 playing windows correct
+      connections in window 5: tcp/443 1.0MB youtube_tcp 0.95
+[window   6 |    60-   70s] youtube_tcp   0.83 ✓ |   1532 pkts, udp 0.00 | host rx 1.4 MB | video 46:49, playing, 854x480 | running 4/6 playing windows correct
+      connections in window 6: tcp/443 1.8MB youtube_tcp 1.00
+[window   7 |    70-   80s] youtube_tcp   0.73 ✓ |   1235 pkts, udp 0.00 | host rx 1.0 MB | video 46:59, playing, 854x480 | running 5/7 playing windows correct
+      connections in window 7: tcp/443 1.4MB youtube_tcp 0.89
+[window   8 |    80-   90s] youtube_tcp   0.80 ✓ |   1377 pkts, udp 0.02 | host rx 2.3 MB | video 47:09, playing, 854x480 | running 6/8 playing windows correct
+      connections in window 8: tcp/443 1.7MB youtube_tcp 1.00
+[window   9 |    90-  100s] youtube_tcp   0.59 ✓ |   1091 pkts, udp 0.02 | host rx 1.2 MB | video 47:20, playing, 854x480 | running 7/9 playing windows correct
+      connections in window 9: tcp/443 1.3MB youtube_tcp 0.98
+[window  10 |   100-  110s] youtube_tcp   0.53 ✓ |   1253 pkts, udp 0.00 | host rx 1.8 MB | video 47:30, playing, 854x480 | running 8/10 playing windows correct
+      connections in window 10: tcp/443 1.4MB youtube_tcp 0.83
+[window  11 |   110-  120s] youtube_tcp   0.83 ✓ |    765 pkts, udp 0.03 | host rx 1.0 MB | video 47:40, playing, 854x480 | running 9/11 playing windows correct
+      connections in window 11: tcp/443 0.8MB youtube_tcp 0.92
+[window  12 |   120-  130s] youtube_tcp   0.89 ✓ |   1113 pkts, udp 0.01 | host rx 0.9 MB | video 47:50, playing, 854x480 | running 10/12 playing windows correct
+      connections in window 12: tcp/443 1.3MB youtube_tcp 0.82
+[window  13 |   130-  140s] youtube_tcp   0.59 ✓ |    549 pkts, udp 0.01 | host rx 0.6 MB | video 47:55, playing, 854x480 | running 11/13 playing windows correct
+      connections in window 13: tcp/443 0.6MB youtube_tcp 1.00
+[window  14 |   140-  150s] twitch        0.51 ✗ |    455 pkts, udp 0.00 | host rx 0.2 MB | video 48:05, playing, 854x480 | running 11/14 playing windows correct
+      connections in window 14: tcp/443 0.5MB youtube_tcp 0.99
+[window  15 |   150-  160s] youtube_tcp   0.48 ✓ |    649 pkts, udp 0.03 | host rx 0.6 MB | video 48:15, playing, 854x480 | running 12/15 playing windows correct
+      connections in window 15: tcp/443 0.7MB youtube_tcp 0.99
+[window  16 |   160-  170s] youtube_tcp   0.77 ✓ |   1034 pkts, udp 0.01 | host rx 0.9 MB | video 48:25, playing, 854x480 | running 13/16 playing windows correct
+      connections in window 16: tcp/443 1.1MB youtube_tcp 0.94
+[window  17 |   170-  180s] twitch        0.67 ✗ |    817 pkts, udp 0.00 | host rx 1.1 MB | video 48:35, playing, 854x480 | running 13/17 playing windows correct
+      connections in window 17: tcp/443 0.9MB youtube_tcp 0.65
+[window  18 |   180-  190s] youtube_tcp   0.83 ✓ |    817 pkts, udp 0.03 | host rx 0.9 MB | video 48:45, playing, 854x480 | running 14/18 playing windows correct
+      connections in window 18: tcp/443 0.8MB youtube_tcp 0.97
+[window  19 |   190-  200s] youtube_tcp   0.63 ✓ |    937 pkts, udp 0.02 | host rx 0.8 MB | video 48:55, playing, 854x480 | running 15/19 playing windows correct
+      connections in window 19: tcp/443 0.9MB youtube_tcp 0.96
+[window  20 |   200-  210s] twitch        0.75 ✗ |    386 pkts, udp 0.02 | host rx 0.5 MB | video 49:05, playing, 854x480 | running 15/20 playing windows correct
+      connections in window 20: tcp/443 0.4MB youtube_tcp 0.96
+[window  21 |   210-  220s] twitch        0.72 ✗ |    825 pkts, udp 0.00 | host rx 0.9 MB | video 49:15, playing, 854x480 | running 15/21 playing windows correct
+      connections in window 21: tcp/443 0.9MB youtube_tcp 0.88
+[window  22 |   220-  230s] youtube_tcp   0.62 ✓ |   1213 pkts, udp 0.02 | host rx 0.9 MB | video 49:26, playing, 854x480 | running 16/22 playing windows correct
+      connections in window 22: tcp/443 1.2MB youtube_tcp 0.50
+[window  23 |   230-  240s] netflix       0.47 ✗ |    504 pkts, udp 0.04 | host rx 1.2 MB | video 49:36, playing, 854x480 | running 16/23 playing windows correct
+      connections in window 23: tcp/443 0.4MB youtube_tcp 0.82
+[window  24 |   240-  250s] twitch        0.46 ✗ |   1041 pkts, udp 0.00 | host rx 0.4 MB | video 49:46, playing, 854x480 | running 16/24 playing windows correct
+    ■ PRIORITY OFF [youtube_tcp] tcp flow 83bad059 (server port 443): connection closed
+      connections in window 24: tcp/443 1.0MB youtube_tcp 0.54
+[window  25 |   250-  260s] netflix       0.42 ✗ |    839 pkts, udp 0.03 | host rx 1.0 MB | video 49:56, playing, 854x480 | running 16/25 playing windows correct
+      connections in window 25: tcp/443 0.8MB youtube_tcp 0.98
+[window  26 |   260-  270s] twitch        0.79 ✗ |    334 pkts, udp 0.04 | host rx 0.8 MB | video 50:06, playing, 854x480 | running 16/26 playing windows correct
+      connections in window 26: tcp/443 0.3MB youtube_tcp 0.98
+[window  27 |   270-  280s] twitch        0.57 ✗ |   1113 pkts, udp 0.00 | host rx 0.3 MB | video 50:16, playing, 854x480 | running 16/27 playing windows correct
+      connections in window 27: tcp/443 1.3MB youtube_tcp 0.94
+[window  28 |   280-  290s] youtube_tcp   0.98 ✓ |    447 pkts, udp 0.01 | host rx 1.3 MB | video 50:26, playing, 854x480 | running 17/28 playing windows correct
+      connections in window 28: tcp/443 0.4MB youtube_tcp 0.99
+stopping live-router ...
+[window  29 |   290-  300s] youtube_tcp   0.70 ✓ |   1246 pkts, udp 0.02 | host rx 0.4 MB | video 50:36, playing, 854x480 | running 18/29 playing windows correct
+[window  30 |   300-  310s] youtube_tcp   0.77 ✓ |    467 pkts, udp 0.03 | host rx 1.5 MB | video 50:46, playing, 854x480 | running 19/30 playing windows correct
+      connections in window 29: tcp/443 1.5MB youtube_tcp 0.92
+      connections in window 30: tcp/443 0.5MB youtube_tcp 1.00
+live per-window log -> live_runs/eval_youtube_tcp_20261222_154349_live.log
+copied live_runs/eval_youtube_tcp_20261222_154349.csv
+copied live_runs/eval_youtube_tcp_20261222_154349_stats.csv
+copied live_runs/eval_youtube_tcp_20261222_154349_perf.csv
+copied live_runs/eval_youtube_tcp_20261222_154349_priority.csv
+copied live_runs/eval_youtube_tcp_20261222_154349_flows.csv
+timeline -> live_runs/eval_youtube_tcp_20261222_154349_timeline.csv
+
+result:
+  windows_total: 31
+  windows_scored: 28
+  majority_label: youtube_tcp
+  mean_confidence: 0.6765
+  label_counts: youtube_tcp=18; twitch=8; netflix=2
+  expected_label: youtube_tcp
+  window_accuracy: 0.6429
+  mean_confidence_correct: 0.7254
+  mean_confidence_wrong: 0.5884
+  any_youtube_accuracy: 0.6429
+  active_windows: 28 of 28 (>= 100 packets)
+  active_label_counts: youtube_tcp=18; twitch=8; netflix=2
+  active_window_accuracy: 0.6429
+  active_any_youtube_accuracy: 0.6429
+  windows_with_packets_over_1514B: 0
+  playing_windows: 28 of 28 (video advancing during the window)
+  playing_label_counts: youtube_tcp=18; twitch=8; netflix=2
+  playing_window_accuracy: 0.6429
+  playing_any_youtube_accuracy: 0.6429
+
+video quality:
+  qoe_polls: 60
+  qoe_not_playing_s: 5.1
+  qoe_buffer_ahead_mean_s: 102.7
+  qoe_buffer_ahead_min_s: 14.8
+  qoe_height_mean: 480.0
+  qoe_height_counts: 480p=60
+
+each busy connection's OWN label (connection-windows with >= 0.5 MB):
+  conn_tcp_windows: 25
+  conn_tcp_expected: youtube_tcp
+  conn_tcp_accuracy: 1.0
+  conn_tcp_confident_93: 0.64
+  conn_tcp_labels: youtube_tcp=25
+  priority_tags: 1
+  priority_tag_times_s: 51
+  priority_tag_labels: youtube_tcp=1
+
+router resource use (live-router process):
+  cpu_percent_mean: 0.48
+  cpu_percent_max: 0.8
+  window_close_ms_mean: 0.097
+  window_close_ms_max: 0.183
+  packet_handling_us_per_packet: 2.886
+  heap_alloc_mb_max: 22.37
+  max_rss_mb: 111.54
+  packets_retained_end: 0
+  flows_retained_end: 84
+  rss_mb_end: 37.38
+  inference_us_mean: 1933.2
+  inference_us_max: 2026.4
+  capture_drops_total: 0
+  capture_drop_pct: 0.0
+  capture_drop_pct_worst_window: 0.0
+  windows_with_drops: 0
+per-window scoring -> live_runs/eval_youtube_tcp_20261222_154349_scored.csv
+summary appended -> live_runs/eval_summary.csv
+qdisc netem 8014: root refcnt 2 limit 10000 loss 5% seed 16797465710012680451
+===== delay 0ms loss 5%: youtube watch?v=0xhzwDXfLds (15:49) =====
+starting live-router on root@192.168.1.1 (model/final_shape_streaming.json, lan2) ...
+live per-window predictions below (✓/✗ = matches the expected label; running count is over playing windows)
+opening https://www.youtube.com/watch?v=0xhzwDXfLds in headless Chromium (QUIC disabled) ...
+playing at 854x480, 17s after live-router started
+[window   0 |     0-   10s] youtube_tcp   0.85 ✓ |   5995 pkts, udp 0.01 | video not loaded
+      connections in window 0: tcp/443 2.8MB youtube_tcp 1.00 | tcp/443 2.4MB youtube_tcp 0.82 | tcp/443 0.8MB youtube_tcp 1.00 | tcp/443 0.4MB youtube_tcp 0.98
+[window   1 |    10-   20s] youtube_tcp   0.95 ✓ |   1685 pkts, udp 0.00 | video 50:38, NOT playing, 854x480
+      connections in window 1: tcp/443 1.8MB youtube_tcp 0.99
+[window   2 |    20-   30s] youtube_tcp   0.82 ✓ |   1789 pkts, udp 0.00 | host rx 1.8 MB | video 50:49, playing, 854x480 | running 1/1 playing windows correct
+      connections in window 2: tcp/443 1.9MB youtube_tcp 0.99
+[window   3 |    30-   40s] youtube_tcp   0.74 ✓ |    925 pkts, udp 0.00 | host rx 1.9 MB | video 50:59, playing, 854x480 | running 2/2 playing windows correct
+      connections in window 3: tcp/443 0.8MB youtube_tcp 0.98
+[window   4 |    40-   50s] youtube_tcp   0.83 ✓ |   1793 pkts, udp 0.00 | host rx 0.8 MB | video 51:09, playing, 854x480 | running 3/3 playing windows correct
+[window   5 |    50-   60s] twitch        0.48 ✗ |   1415 pkts, udp 0.02 | host rx 1.7 MB | video 51:19, playing, 854x480 | running 3/4 playing windows correct
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow b9b27a21 (server port 443), 1.7 MB in window 4, confidence 0.96
+      connections in window 4: tcp/443 1.7MB youtube_tcp 0.96
+      connections in window 5: tcp/443 1.2MB youtube_tcp 0.91
+[window   6 |    60-   70s] youtube_tcp   0.48 ✓ |   2646 pkts, udp 0.00 | host rx 1.3 MB | video 51:29, playing, 854x480 | running 4/5 playing windows correct
+      connections in window 6: tcp/443 2.5MB youtube_tcp 0.88
+[window   7 |    70-   80s] youtube_tcp   0.54 ✓ |   1847 pkts, udp 0.00 | host rx 2.4 MB | video 51:39, playing, 854x480 | running 5/6 playing windows correct
+[window   8 |    80-   90s] netflix       0.70 ✗ |   1601 pkts, udp 0.01 | host rx 1.7 MB | video 51:49, playing, 854x480 | running 5/7 playing windows correct
+      connections in window 7: tcp/443 1.8MB youtube_tcp 0.86
+      connections in window 8: tcp/443 1.6MB netflix 0.69
+[window   9 |    90-  100s] youtube_tcp   0.91 ✓ |    847 pkts, udp 0.00 | host rx 1.6 MB | video 51:59, playing, 854x480 | running 6/8 playing windows correct
+[window  10 |   100-  110s] youtube_tcp   0.60 ✓ |   1476 pkts, udp 0.00 | host rx 0.7 MB | video 52:09, playing, 854x480 | running 7/9 playing windows correct
+      connections in window 9: tcp/443 0.7MB youtube_tcp 0.85
+      connections in window 10: tcp/443 1.5MB youtube_tcp 0.67
+[window  11 |   110-  120s] twitch        0.58 ✗ |    928 pkts, udp 0.00 | host rx 1.4 MB | video 52:19, playing, 854x480 | running 7/10 playing windows correct
+      connections in window 11: tcp/443 0.8MB youtube_tcp 0.66
+[window  12 |   120-  130s] youtube_tcp   0.56 ✓ |   1089 pkts, udp 0.02 | host rx 0.8 MB | video 52:30, playing, 854x480 | running 8/11 playing windows correct
+[window  13 |   130-  140s] twitch        0.66 ✗ |    714 pkts, udp 0.00 | host rx 0.9 MB | video 52:40, playing, 854x480 | running 8/12 playing windows correct
+      connections in window 12: tcp/443 0.9MB youtube_tcp 0.77
+      connections in window 13: tcp/443 0.7MB youtube_tcp 0.59
+[window  14 |   140-  150s] youtube_tcp   0.85 ✓ |    974 pkts, udp 0.00 | host rx 1.1 MB | video 52:50, playing, 854x480 | running 9/13 playing windows correct
+      connections in window 14: tcp/443 0.9MB youtube_tcp 0.98
+[window  15 |   150-  160s] youtube_tcp   0.62 ✓ |      ? pkts, udp - | host rx 0.4 MB | video 53:00, playing, 854x480 | running 10/14 playing windows correct
+      connections in window 15: tcp/443 0.7MB youtube_tcp 0.90
+[window  16 |   160-  170s] youtube_tcp   0.78 ✓ |    530 pkts, udp 0.01 | host rx 0.7 MB | video 53:10, playing, 854x480 | running 11/15 playing windows correct
+      connections in window 16: tcp/443 0.5MB youtube_tcp 1.00
+[window  17 |   170-  180s] youtube_tcp   0.74 ✓ |    689 pkts, udp 0.01 | host rx 0.7 MB | video 53:20, playing, 854x480 | running 12/16 playing windows correct
+      connections in window 17: tcp/443 0.6MB youtube_tcp 0.99
+[window  18 |   180-  190s] youtube_tcp   0.67 ✓ |    845 pkts, udp 0.02 | host rx 0.4 MB | video 53:30, playing, 854x480 | running 13/17 playing windows correct
+      connections in window 18: tcp/443 0.7MB youtube_tcp 0.97
+[window  19 |   190-  200s] youtube_tcp   0.82 ✓ |    751 pkts, udp 0.06 | host rx 0.7 MB | video 53:41, playing, 854x480 | running 14/18 playing windows correct
+      connections in window 19: tcp/443 0.6MB youtube_tcp 0.93
+[window  20 |   200-  210s] youtube_tcp   0.58 ✓ |    761 pkts, udp 0.00 | host rx 0.8 MB | video 53:51, playing, 854x480 | running 15/19 playing windows correct
+      connections in window 20: tcp/443 0.7MB youtube_tcp 0.99
+[window  21 |   210-  220s] youtube_tcp   0.61 ✓ |    625 pkts, udp 0.00 | host rx 0.5 MB | video 54:01, playing, 854x480 | running 16/20 playing windows correct
+      connections in window 21: tcp/443 0.5MB youtube_tcp 0.78
+[window  22 |   220-  230s] youtube_tcp   0.86 ✓ |    901 pkts, udp 0.03 | host rx 0.5 MB | video 54:11, playing, 854x480 | running 17/21 playing windows correct
+      connections in window 22: tcp/443 0.8MB netflix 0.78
+[window  23 |   230-  240s] twitch        0.93 ✗ |    475 pkts, udp 0.00 | host rx 0.8 MB | video 54:21, playing, 854x480 | running 17/22 playing windows correct
+      connections in window 23: tcp/443 0.3MB youtube_tcp 0.55
+[window  24 |   240-  250s] youtube_tcp   0.51 ✓ |   1207 pkts, udp 0.00 | host rx 0.9 MB | video 54:31, playing, 854x480 | running 18/23 playing windows correct
+      connections in window 24: tcp/443 1.1MB youtube_tcp 0.87
+[window  25 |   250-  260s] twitch        0.66 ✗ |    993 pkts, udp 0.00 | host rx 0.6 MB | video 54:41, playing, 854x480 | running 18/24 playing windows correct
+      connections in window 25: tcp/443 0.9MB netflix 0.81
+[window  26 |   260-  270s] youtube_tcp   0.70 ✓ |    850 pkts, udp 0.04 | host rx 0.9 MB | video 54:52, playing, 854x480 | running 19/25 playing windows correct
+      connections in window 26: tcp/443 0.8MB youtube_tcp 0.69
+[window  27 |   270-  280s] youtube_tcp   0.74 ✓ |    732 pkts, udp 0.01 | host rx 0.8 MB | video 54:57, playing, 854x480 | running 20/26 playing windows correct
+      connections in window 27: tcp/443 0.6MB youtube_tcp 0.98
+[window  28 |   280-  290s] youtube_tcp   0.50 ✓ |    885 pkts, udp 0.00 | host rx 0.6 MB | video 55:07, playing, 854x480 | running 21/27 playing windows correct
+      connections in window 28: tcp/443 0.9MB youtube_tcp 0.97
+[window  29 |   290-  300s] youtube_tcp   0.86 ✓ |    887 pkts, udp 0.04 | host rx 0.8 MB | video 55:17, playing, 854x480 | running 22/28 playing windows correct
+      connections in window 29: tcp/443 0.8MB youtube_tcp 0.96
+stopping live-router ...
+[window  30 |   300-  310s] twitch        0.57 ✗ |    614 pkts, udp 0.00 | host rx 0.5 MB | video 55:27, playing, 854x480 | running 22/29 playing windows correct
+[window  31 |   310-  320s] youtube_tcp   0.82 ✓ |    222 pkts, udp 0.01 | host rx 0.7 MB | video 55:37, playing, 854x480 | running 23/30 playing windows correct
+      connections in window 30: tcp/443 0.5MB youtube_tcp 0.98
+      connections in window 31: tcp/443 0.1MB youtube_tcp 0.83
+live per-window log -> live_runs/eval_youtube_tcp_20261222_154903_live.log
+copied live_runs/eval_youtube_tcp_20261222_154903.csv
+copied live_runs/eval_youtube_tcp_20261222_154903_stats.csv
+copied live_runs/eval_youtube_tcp_20261222_154903_perf.csv
+copied live_runs/eval_youtube_tcp_20261222_154903_priority.csv
+copied live_runs/eval_youtube_tcp_20261222_154903_flows.csv
+timeline -> live_runs/eval_youtube_tcp_20261222_154903_timeline.csv
+
+result:
+  windows_total: 32
+  windows_scored: 28
+  majority_label: youtube_tcp
+  mean_confidence: 0.6815
+  label_counts: youtube_tcp=21; twitch=6; netflix=1
+  expected_label: youtube_tcp
+  window_accuracy: 0.75
+  mean_confidence_correct: 0.6905
+  mean_confidence_wrong: 0.6543
+  any_youtube_accuracy: 0.75
+  active_windows: 28 of 28 (>= 100 packets)
+  active_label_counts: youtube_tcp=21; twitch=6; netflix=1
+  active_window_accuracy: 0.75
+  active_any_youtube_accuracy: 0.75
+  windows_with_packets_over_1514B: 0
+  playing_windows: 28 of 28 (video advancing during the window)
+  playing_label_counts: youtube_tcp=21; twitch=6; netflix=1
+  playing_window_accuracy: 0.75
+  playing_any_youtube_accuracy: 0.75
+
+video quality:
+  qoe_polls: 60
+  qoe_not_playing_s: 5.1
+  qoe_buffer_ahead_mean_s: 104.4
+  qoe_buffer_ahead_min_s: 20.3
+  qoe_height_mean: 480.0
+  qoe_height_counts: 480p=60
+
+each busy connection's OWN label (connection-windows with >= 0.5 MB):
+  conn_tcp_windows: 32
+  conn_tcp_expected: youtube_tcp
+  conn_tcp_accuracy: 0.9062
+  conn_tcp_confident_93: 0.4688
+  conn_tcp_labels: youtube_tcp=29; netflix=3
+  priority_tags: 1
+  priority_tag_times_s: 51
+  priority_tag_labels: youtube_tcp=1
+
+router resource use (live-router process):
+  cpu_percent_mean: 0.6
+  cpu_percent_max: 1.03
+  window_close_ms_mean: 0.099
+  window_close_ms_max: 0.157
+  packet_handling_us_per_packet: 2.655
+  heap_alloc_mb_max: 22.14
+  max_rss_mb: 111.67
+  packets_retained_end: 0
+  flows_retained_end: 81
+  rss_mb_end: 38.05
+  inference_us_mean: 1941.3
+  inference_us_max: 2033.8
+  capture_drops_total: 0
+  capture_drop_pct: 0.0
+  capture_drop_pct_worst_window: 0.0
+  windows_with_drops: 0
+per-window scoring -> live_runs/eval_youtube_tcp_20261222_154903_scored.csv
+summary appended -> live_runs/eval_summary.csv
+===== ALL DONE (15:54) =====

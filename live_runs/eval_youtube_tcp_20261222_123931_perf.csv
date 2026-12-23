@@ -1,0 +1,4 @@
+window_index,packets_in_window,packet_handling_us,window_close_ms,inference_us,cpu_percent,heap_alloc_mb,heap_sys_mb,rss_mb,max_rss_mb,flows_retained,packets_retained,capture_packets,capture_drops
+0,3321,8441.2,0.065,2076.4,1.40,14.74,115.38,28.08,111.42,29,0,3489,0
+1,3229,8811.3,0.126,1989.7,1.48,19.76,115.38,33.24,111.42,46,0,3376,0
+2,3772,7969.0,0.061,1943.8,2.22,12.70,115.38,36.16,111.42,53,0,3847,0

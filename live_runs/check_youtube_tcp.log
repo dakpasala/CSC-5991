@@ -1,0 +1,94 @@
+starting live-router on root@192.168.1.1 (model/final_shape_streaming.json, lan2) ...
+live per-window predictions below (✓/✗ = matches the expected label; running count is over playing windows)
+opening https://www.youtube.com/watch?v=0xhzwDXfLds in headless Chromium (QUIC disabled) ...
+playing at 854x480, 8s after live-router started
+[window   0 |     0-   10s] youtube_quic  1.00 ✗ |    989 pkts, udp 0.96 | video 54:56, NOT playing, 854x480
+      connections in window 0: udp/443 1.1MB youtube_quic 1.00
+[window   1 |    10-   20s] youtube_quic  1.00 ✗ |   1411 pkts, udp 0.93 | host rx 1.1 MB | video 55:06, playing, 854x480 | running 0/1 playing windows correct
+      connections in window 1: udp/443 1.5MB youtube_quic 1.00
+[window   2 |    20-   30s] youtube_quic  1.00 ✗ |    866 pkts, udp 0.95 | host rx 1.5 MB | video 55:17, playing, 854x480 | running 0/2 playing windows correct
+      connections in window 2: udp/443 0.9MB youtube_quic 1.00
+[window   3 |    30-   40s] youtube_quic  1.00 ✗ |   1168 pkts, udp 0.96 | host rx 0.9 MB | video 55:27, playing, 854x480 | running 0/3 playing windows correct
+      connections in window 3: udp/443 1.3MB youtube_quic 1.00
+[window   4 |    40-   50s] youtube_quic  1.00 ✗ |   1589 pkts, udp 0.97 | host rx 1.8 MB | video 55:37, playing, 854x480 | running 0/4 playing windows correct
+    ▶ PRIORITY ON  [youtube_quic] udp flow 40e799aa (server port 443), 1.8 MB in window 4, confidence 1.00
+      connections in window 4: udp/443 1.8MB youtube_quic 1.00
+[window   5 |    50-   60s] youtube_quic  0.97 ✗ |   1521 pkts, udp 0.97 | host rx 1.3 MB | video 55:47, playing, 854x480 | running 0/5 playing windows correct
+      connections in window 5: udp/443 1.7MB youtube_quic 1.00
+[window   6 |    60-   70s] youtube_quic  1.00 ✗ |   1143 pkts, udp 0.97 | host rx 1.7 MB | video 55:57, playing, 854x480 | running 0/6 playing windows correct
+      connections in window 6: udp/443 1.3MB youtube_quic 1.00
+[window   7 |    70-   80s] youtube_quic  1.00 ✗ |    655 pkts, udp 0.82 | host rx 1.9 MB | video 56:07, playing, 854x480 | running 0/7 playing windows correct
+      connections in window 7: udp/443 0.6MB youtube_quic 1.00
+[window   8 |    80-   90s] youtube_quic  1.00 ✗ |   1723 pkts, udp 0.97 | host rx 1.2 MB | video 56:17, playing, 854x480 | running 0/8 playing windows correct
+      connections in window 8: udp/443 1.9MB youtube_quic 1.00
+[window   9 |    90-  100s] youtube_quic  1.00 ✗ |    789 pkts, udp 0.95 | host rx 0.8 MB | video 56:27, playing, 854x480 | running 0/9 playing windows correct
+      connections in window 9: udp/443 0.9MB youtube_quic 1.00
+[window  10 |   100-  110s] youtube_quic  1.00 ✗ |   1973 pkts, udp 0.98 | host rx 2.1 MB | video 56:37, playing, 854x480 | running 0/10 playing windows correct
+      connections in window 10: udp/443 2.2MB youtube_quic 1.00
+stopping live-router ...
+[window  11 |   110-  120s] youtube_quic  1.00 ✗ |    503 pkts, udp 0.91 | host rx 1.0 MB | video 56:47, playing, 854x480 | running 0/11 playing windows correct
+[window  12 |   120-  130s] youtube_quic  1.00 ✗ |    578 pkts, udp 0.99 | host rx 0.4 MB | video 56:52, playing, 854x480 | running 0/12 playing windows correct
+      connections in window 11: udp/443 0.4MB youtube_quic 1.00
+      connections in window 12: udp/443 0.6MB youtube_quic 1.00
+live per-window log -> live_runs/eval_youtube_tcp_20261218_174103_live.log
+copied live_runs/eval_youtube_tcp_20261218_174103.csv
+copied live_runs/eval_youtube_tcp_20261218_174103_stats.csv
+copied live_runs/eval_youtube_tcp_20261218_174103_perf.csv
+copied live_runs/eval_youtube_tcp_20261218_174103_priority.csv
+copied live_runs/eval_youtube_tcp_20261218_174103_flows.csv
+timeline -> live_runs/eval_youtube_tcp_20261218_174103_timeline.csv
+
+result:
+  windows_total: 13
+  windows_scored: 10
+  majority_label: youtube_quic
+  mean_confidence: 0.9961
+  label_counts: youtube_quic=10
+  expected_label: youtube_tcp
+  window_accuracy: 0.0
+  mean_confidence_correct: None
+  mean_confidence_wrong: 0.9961
+  any_youtube_accuracy: 1.0
+  active_windows: 10 of 10 (>= 100 packets)
+  active_label_counts: youtube_quic=10
+  active_window_accuracy: 0.0
+  active_any_youtube_accuracy: 1.0
+  windows_with_packets_over_1514B: 0
+  playing_windows: 10 of 10 (video advancing during the window)
+  playing_label_counts: youtube_quic=10
+  playing_window_accuracy: 0.0
+  playing_any_youtube_accuracy: 1.0
+
+video quality:
+  qoe_polls: 24
+  qoe_not_playing_s: 5.1
+  qoe_buffer_ahead_mean_s: 75.6
+  qoe_buffer_ahead_min_s: 18.0
+  qoe_height_mean: 480.0
+  qoe_height_counts: 480p=24
+
+each busy connection's OWN label (connection-windows with >= 0.5 MB):
+  conn_tcp_windows: 0
+  priority_tags: 1
+  priority_tag_times_s: 50
+  priority_tag_labels: youtube_quic=1
+
+router resource use (live-router process):
+  cpu_percent_mean: 0.51
+  cpu_percent_max: 1.07
+  window_close_ms_mean: 0.097
+  window_close_ms_max: 0.149
+  packet_handling_us_per_packet: 2.38
+  heap_alloc_mb_max: 21.56
+  max_rss_mb: 111.54
+  packets_retained_end: 0
+  flows_retained_end: 28
+  rss_mb_end: 37.66
+  inference_us_mean: 1944.7
+  inference_us_max: 2057.9
+  capture_drops_total: 0
+  capture_drop_pct: 0.0
+  capture_drop_pct_worst_window: 0.0
+  windows_with_drops: 0
+per-window scoring -> live_runs/eval_youtube_tcp_20261218_174103_scored.csv
+summary appended -> live_runs/eval_summary.csv

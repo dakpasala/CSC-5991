@@ -1,0 +1,101 @@
+[window   0 |     0-   10s] youtube_quic  1.00 ✗ |    988 pkts, udp 0.93 | video 48:55, NOT playing, 854x480
+      connections in window 0: udp/443 0.9MB youtube_quic 1.00
+[window   1 |    10-   20s] youtube_quic  1.00 ✗ |   1759 pkts, udp 0.98 | host rx 1.9 MB | video 49:05, playing, 854x480 | running 0/1 playing windows correct
+      connections in window 1: udp/443 2.0MB youtube_quic 1.00
+[window   2 |    20-   30s] youtube_quic  1.00 ✗ |   1120 pkts, udp 0.98 | host rx 1.4 MB | video 49:15, playing, 854x480 | running 0/2 playing windows correct
+      connections in window 2: udp/443 1.3MB youtube_quic 1.00
+[window   3 |    30-   40s] youtube_quic  1.00 ✗ |   1005 pkts, udp 0.93 | host rx 1.4 MB | video 49:25, playing, 854x480 | running 0/3 playing windows correct
+      connections in window 3: udp/443 1.1MB youtube_quic 1.00
+[window   4 |    40-   50s] youtube_quic  1.00 ✗ |   2079 pkts, udp 0.99 | host rx 1.5 MB | video 49:35, playing, 854x480 | running 0/4 playing windows correct
+    ▶ PRIORITY ON  [youtube_quic] udp flow 7aa5e8a2 (server port 443), 2.4 MB in window 4, confidence 1.00
+      connections in window 4: udp/443 2.4MB youtube_quic 1.00
+[window   5 |    50-   60s] youtube_quic  0.98 ✗ |   1105 pkts, udp 0.98 | host rx 1.6 MB | video 49:45, playing, 854x480 | running 0/5 playing windows correct
+      connections in window 5: udp/443 1.2MB youtube_quic 1.00
+[window   6 |    60-   70s] youtube_quic  0.35 ✗ | 422469 pkts, udp 0.00 | host rx 4.7 MB | video 49:55, playing, 854x480 | running 0/6 playing windows correct
+      connections in window 6: tcp/8080 2.8MB netflix 0.59 | tcp/8080 2.8MB youtube_tcp 0.50 | tcp/8080 2.7MB youtube_tcp 0.58 | tcp/8080 2.6MB youtube_tcp 0.89 | tcp/8080 2.6MB youtube_tcp 0.62 | tcp/8080 2.6MB youtube_tcp 0.57 (+332 more)
+[window   7 |    70-   80s] youtube_tcp   0.43 ✓ | 536530 pkts, udp 0.00 | host rx 618.7 MB | video 50:06, playing, 854x480 | running 1/7 playing windows correct
+      connections in window 7: tcp/8080 3.5MB netflix 0.91 | tcp/8080 3.4MB netflix 0.91 | tcp/8080 3.1MB netflix 0.93 | tcp/8080 3.0MB netflix 0.84 | tcp/8080 3.0MB netflix 0.93 | tcp/8080 3.0MB netflix 0.88 (+345 more)
+[window   8 |    80-   90s] youtube_quic  0.59 ✗ | 531722 pkts, udp 0.00 | host rx 345.6 MB | video 50:12, playing, 854x480 | running 1/8 playing windows correct
+[window   9 |    90-  100s] netflix       0.96 ✗ | 515953 pkts, udp 0.00 | host rx 597.2 MB | video 50:22, playing, 854x480 | running 1/9 playing windows correct
+[window  10 |   100-  110s] netflix       0.94 ✗ | 519120 pkts, udp 0.00 | host rx 21937.2 MB | video 56:50, playing, 854x480 | running 1/10 playing windows correct
+[window  11 |   110-  120s] netflix       0.88 ✗ | 526205 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  12 |   120-  130s] twitch        0.61 ✗ | 507662 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  13 |   130-  140s] netflix       0.93 ✗ | 515113 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  14 |   140-  150s] netflix       0.96 ✗ | 516239 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  15 |   150-  160s] netflix       0.86 ✗ | 505993 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  16 |   160-  170s] netflix       0.96 ✗ | 517325 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  17 |   170-  180s] netflix       0.93 ✗ | 517649 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  18 |   180-  190s] netflix       0.83 ✗ | 511862 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  19 |   190-  200s] netflix       0.94 ✗ | 514016 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  20 |   200-  210s] netflix       0.87 ✗ | 501219 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  21 |   210-  220s] netflix       0.92 ✗ | 516362 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  22 |   220-  230s] netflix       0.92 ✗ | 515633 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  23 |   230-  240s] netflix       0.96 ✗ | 508760 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  24 |   240-  250s] netflix       0.93 ✗ | 507264 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  25 |   250-  260s] netflix       0.98 ✗ | 513622 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  26 |   260-  270s] netflix       0.96 ✗ | 510634 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  27 |   270-  280s] netflix       0.94 ✗ | 512753 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  28 |   280-  290s] netflix       0.88 ✗ | 516440 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  29 |   290-  300s] netflix       0.97 ✗ | 515990 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  30 |   300-  310s] netflix       0.93 ✗ | 505964 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  31 |   310-  320s] netflix       0.96 ✗ | 513942 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  32 |   320-  330s] netflix       0.92 ✗ | 515702 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  33 |   330-  340s] netflix       0.93 ✗ | 515451 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  34 |   340-  350s] netflix       0.74 ✗ | 515571 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  35 |   350-  360s] netflix       0.95 ✗ | 514385 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  36 |   360-  370s] netflix       0.81 ✗ | 513810 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  37 |   370-  380s] netflix       0.97 ✗ | 516014 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  38 |   380-  390s] netflix       0.96 ✗ | 519333 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  39 |   390-  400s] netflix       0.77 ✗ | 509947 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  40 |   400-  410s] netflix       0.94 ✗ | 516915 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  41 |   410-  420s] netflix       0.89 ✗ | 512477 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  42 |   420-  430s] netflix       0.70 ✗ | 513076 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  43 |   430-  440s] netflix       0.94 ✗ | 512495 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  44 |   440-  450s] netflix       0.83 ✗ | 516130 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  45 |   450-  460s] netflix       0.81 ✗ | 513774 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  46 |   460-  470s] netflix       0.85 ✗ | 510747 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+    ▶ PRIORITY ON  [youtube_quic] udp flow 62561329 (server port 443), 0.5 MB in window 23, confidence 1.00
+    ■ PRIORITY OFF [youtube_quic] udp flow 7aa5e8a2 (server port 443): idle 125s
+      connections in window 8: tcp/8080 3.4MB youtube_tcp 0.92 | tcp/8080 3.2MB youtube_tcp 0.52 | tcp/8080 3.0MB netflix 0.92 | tcp/8080 2.9MB netflix 0.83 | tcp/8080 2.9MB netflix 0.95 | tcp/8080 2.9MB netflix 0.76 (+455 more)
+      connections in window 9: tcp/8080 3.1MB netflix 0.98 | tcp/8080 2.9MB netflix 0.80 | tcp/8080 2.8MB netflix 0.57 | tcp/8080 2.8MB netflix 0.72 | tcp/8080 2.8MB netflix 0.61 | tcp/8080 2.8MB netflix 0.89 (+427 more)
+      connections in window 10: tcp/8080 3.1MB netflix 0.96 | tcp/8080 3.0MB netflix 0.98 | tcp/8080 2.8MB netflix 0.97 | tcp/8080 2.8MB netflix 0.98 | tcp/8080 2.8MB netflix 0.98 | tcp/8080 2.8MB youtube_tcp 0.58 (+379 more)
+      connections in window 11: tcp/8080 3.7MB netflix 0.81 | tcp/8080 3.0MB netflix 0.96 | tcp/8080 3.0MB netflix 0.96 | tcp/8080 2.9MB netflix 0.93 | tcp/8080 2.8MB netflix 0.96 | tcp/8080 2.7MB netflix 0.71 (+455 more)
+      connections in window 12: tcp/8080 2.6MB netflix 0.66 | tcp/8080 2.4MB netflix 0.78 | tcp/8080 2.4MB netflix 0.97 | tcp/8080 2.4MB netflix 0.63 | tcp/8080 2.3MB netflix 0.78 | tcp/8080 2.2MB youtube_tcp 0.65 (+392 more)
+      connections in window 13: tcp/8080 2.4MB youtube_tcp 0.73 | tcp/8080 2.2MB youtube_tcp 0.68 | tcp/8080 2.2MB youtube_tcp 0.86 | tcp/8080 2.2MB youtube_tcp 0.94 | tcp/8080 2.2MB youtube_tcp 0.93 | tcp/8080 2.2MB youtube_tcp 0.94 (+397 more)
+      connections in window 14: tcp/8080 2.6MB netflix 0.64 | tcp/8080 2.5MB netflix 0.93 | tcp/8080 2.2MB youtube_tcp 0.98 | tcp/8080 2.2MB youtube_tcp 0.78 | tcp/8080 2.1MB youtube_tcp 0.98 | tcp/8080 2.1MB netflix 0.70 (+459 more)
+      connections in window 15: tcp/8080 2.3MB netflix 0.69 | tcp/8080 2.2MB youtube_tcp 0.87 | tcp/8080 2.2MB youtube_tcp 0.80 | tcp/8080 2.2MB youtube_tcp 0.73 | tcp/8080 2.2MB youtube_tcp 0.85 | tcp/8080 2.2MB youtube_tcp 0.72 (+406 more)
+      connections in window 16: tcp/8080 2.6MB netflix 0.96 | tcp/8080 2.5MB netflix 0.92 | tcp/8080 2.5MB netflix 0.94 | tcp/8080 2.4MB netflix 0.91 | tcp/8080 2.4MB netflix 0.95 | tcp/8080 2.4MB twitch 0.50 (+404 more)
+      connections in window 17: tcp/8080 2.8MB netflix 0.97 | tcp/8080 2.8MB netflix 0.55 | tcp/8080 2.7MB netflix 0.95 | tcp/8080 2.6MB youtube_tcp 0.82 | tcp/8080 2.6MB netflix 0.95 | tcp/8080 2.5MB netflix 0.94 (+430 more)
+      connections in window 18: tcp/8080 2.5MB netflix 0.68 | tcp/8080 2.5MB netflix 0.92 | tcp/8080 2.4MB netflix 0.95 | tcp/8080 2.3MB youtube_tcp 0.52 | tcp/8080 2.3MB youtube_tcp 0.65 | tcp/8080 2.3MB youtube_tcp 0.58 (+398 more)
+      connections in window 19: tcp/8080 2.8MB netflix 0.98 | tcp/8080 2.5MB netflix 0.94 | tcp/8080 2.5MB netflix 0.93 | tcp/8080 2.5MB netflix 0.92 | tcp/8080 2.4MB netflix 0.96 | tcp/8080 2.4MB netflix 0.96 (+430 more)
+      connections in window 20: tcp/8080 2.5MB netflix 0.75 | tcp/8080 2.5MB netflix 0.97 | tcp/8080 2.5MB youtube_tcp 0.79 | tcp/8080 2.4MB netflix 0.97 | tcp/8080 2.4MB netflix 0.98 | tcp/8080 2.3MB netflix 0.81 (+409 more)
+      connections in window 21: tcp/8080 2.7MB netflix 0.98 | tcp/8080 2.5MB netflix 0.94 | tcp/8080 2.5MB netflix 0.71 | tcp/8080 2.4MB netflix 0.98 | tcp/8080 2.3MB youtube_tcp 0.51 | tcp/8080 2.3MB netflix 0.85 (+397 more)
+      connections in window 22: tcp/8080 2.9MB netflix 0.90 | tcp/8080 2.5MB netflix 0.96 | tcp/8080 2.4MB twitch 0.66 | tcp/8080 2.3MB netflix 0.65 | tcp/8080 2.3MB youtube_tcp 0.84 | tcp/8080 2.3MB youtube_tcp 0.94 (+435 more)
+      connections in window 23: tcp/8080 2.6MB netflix 0.64 | tcp/8080 2.5MB netflix 0.98 | tcp/8080 2.5MB netflix 0.97 | tcp/8080 2.5MB netflix 0.69 | tcp/8080 2.5MB netflix 0.92 | tcp/8080 2.4MB netflix 0.94 (+419 more)
+      connections in window 24: tcp/8080 2.6MB netflix 0.89 | tcp/8080 2.5MB netflix 0.96 | tcp/8080 2.5MB netflix 0.73 | tcp/8080 2.4MB netflix 0.95 | tcp/8080 2.4MB netflix 0.96 | tcp/8080 2.3MB youtube_tcp 0.54 (+406 more)
+      connections in window 25: tcp/8080 2.6MB netflix 0.97 | tcp/8080 2.5MB netflix 0.98 | tcp/8080 2.5MB netflix 0.95 | tcp/8080 2.4MB netflix 0.99 | tcp/8080 2.4MB netflix 0.99 | tcp/8080 2.4MB netflix 0.68 (+431 more)
+      connections in window 26: tcp/8080 2.8MB youtube_tcp 0.72 | tcp/8080 2.8MB netflix 0.99 | tcp/8080 2.7MB netflix 0.80 | tcp/8080 2.6MB netflix 0.91 | tcp/8080 2.5MB netflix 0.98 | tcp/8080 2.5MB netflix 0.98 (+403 more)
+      connections in window 27: tcp/8080 2.7MB netflix 0.98 | tcp/8080 2.6MB netflix 0.54 | tcp/8080 2.5MB netflix 0.75 | tcp/8080 2.5MB netflix 0.89 | tcp/8080 2.4MB netflix 0.98 | tcp/8080 2.4MB youtube_tcp 0.51 (+414 more)
+      connections in window 28: tcp/8080 2.7MB youtube_tcp 0.51 | tcp/8080 2.6MB netflix 0.98 | tcp/8080 2.6MB netflix 0.60 | tcp/8080 2.6MB netflix 0.97 | tcp/8080 2.5MB netflix 0.55 | tcp/8080 2.5MB netflix 0.96 (+422 more)
+      connections in window 29: tcp/8080 3.2MB netflix 0.98 | tcp/8080 2.7MB netflix 0.97 | tcp/8080 2.6MB netflix 0.98 | tcp/8080 2.6MB netflix 0.94 | tcp/8080 2.5MB netflix 0.97 | tcp/8080 2.5MB netflix 0.97 (+418 more)
+      connections in window 30: tcp/8080 2.6MB netflix 0.88 | tcp/8080 2.5MB netflix 0.95 | tcp/8080 2.4MB netflix 0.61 | tcp/8080 2.4MB netflix 0.95 | tcp/8080 2.4MB netflix 0.61 | tcp/8080 2.3MB netflix 0.60 (+412 more)
+      connections in window 31: tcp/8080 2.8MB netflix 0.50 | tcp/8080 2.7MB netflix 0.97 | tcp/8080 2.7MB netflix 0.98 | tcp/8080 2.7MB netflix 0.98 | tcp/8080 2.7MB netflix 0.85 | tcp/8080 2.7MB netflix 0.56 (+406 more)
+      connections in window 32: tcp/8080 2.9MB netflix 0.97 | tcp/8080 2.9MB netflix 0.97 | tcp/8080 2.9MB netflix 0.97 | tcp/8080 2.9MB netflix 0.97 | tcp/8080 2.9MB netflix 0.97 | tcp/8080 2.8MB netflix 0.97 (+408 more)
+      connections in window 33: tcp/8080 3.1MB netflix 0.85 | tcp/8080 2.5MB netflix 0.97 | tcp/8080 2.5MB netflix 0.96 | tcp/8080 2.5MB netflix 0.93 | tcp/8080 2.4MB netflix 0.63 | tcp/8080 2.4MB netflix 0.94 (+407 more)
+      connections in window 34: tcp/8080 2.8MB netflix 0.97 | tcp/8080 2.8MB netflix 0.98 | tcp/8080 2.7MB netflix 0.97 | tcp/8080 2.7MB netflix 0.99 | tcp/8080 2.6MB netflix 0.94 | tcp/8080 2.6MB youtube_tcp 0.67 (+403 more)
+      connections in window 35: tcp/8080 3.1MB youtube_tcp 0.77 | tcp/8080 3.0MB netflix 0.98 | tcp/8080 2.8MB netflix 0.99 | tcp/8080 2.7MB netflix 0.98 | tcp/8080 2.7MB netflix 0.98 | tcp/8080 2.7MB netflix 0.98 (+418 more)
+      connections in window 36: tcp/8080 3.2MB netflix 0.98 | tcp/8080 3.1MB netflix 0.99 | tcp/8080 3.1MB netflix 0.98 | tcp/8080 2.9MB netflix 0.98 | tcp/8080 2.8MB netflix 0.98 | tcp/8080 2.7MB netflix 0.64 (+416 more)
+      connections in window 37: tcp/8080 3.1MB netflix 0.98 | tcp/8080 2.8MB netflix 0.72 | tcp/8080 2.7MB netflix 0.63 | tcp/8080 2.7MB netflix 0.98 | tcp/8080 2.6MB netflix 0.98 | tcp/8080 2.5MB netflix 0.96 (+401 more)
+      connections in window 38: tcp/8080 3.2MB netflix 0.75 | tcp/8080 3.2MB netflix 0.92 | tcp/8080 3.1MB netflix 0.60 | tcp/8080 3.1MB netflix 0.69 | tcp/8080 3.1MB netflix 0.99 | tcp/8080 3.0MB netflix 0.97 (+422 more)
+      connections in window 39: tcp/8080 3.1MB netflix 0.98 | tcp/8080 3.0MB netflix 0.98 | tcp/8080 3.0MB netflix 0.98 | tcp/8080 2.8MB netflix 0.99 | tcp/8080 2.7MB netflix 0.98 | tcp/8080 2.7MB netflix 0.98 (+409 more)
+      connections in window 40: tcp/8080 3.4MB netflix 0.97 | tcp/8080 3.2MB netflix 0.98 | tcp/8080 3.1MB netflix 0.97 | tcp/8080 3.1MB netflix 0.59 | tcp/8080 2.9MB netflix 0.97 | tcp/8080 2.9MB netflix 0.97 (+421 more)
+      connections in window 41: tcp/8080 3.2MB netflix 0.91 | tcp/8080 3.1MB netflix 0.99 | tcp/8080 3.1MB netflix 0.99 | tcp/8080 2.8MB netflix 0.57 | tcp/8080 2.7MB netflix 0.99 | tcp/8080 2.6MB netflix 0.98 (+425 more)
+      connections in window 42: tcp/8080 3.0MB netflix 0.98 | tcp/8080 2.8MB netflix 0.98 | tcp/8080 2.8MB netflix 0.99 | tcp/8080 2.7MB youtube_tcp 0.76 | tcp/8080 2.6MB netflix 0.98 | tcp/8080 2.5MB netflix 0.58 (+405 more)
+      connections in window 43: tcp/8080 2.8MB netflix 0.99 | tcp/8080 2.8MB netflix 0.97 | tcp/8080 2.7MB netflix 0.99 | tcp/8080 2.7MB netflix 0.93 | tcp/8080 2.6MB netflix 0.99 | tcp/8080 2.6MB netflix 0.50 (+414 more)
+      connections in window 44: tcp/8080 3.0MB netflix 0.83 | tcp/8080 2.9MB netflix 0.99 | tcp/8080 2.8MB netflix 0.65 | tcp/8080 2.7MB netflix 0.81 | tcp/8080 2.7MB netflix 0.97 | tcp/8080 2.6MB netflix 0.96 (+416 more)
+      connections in window 45: tcp/8080 3.3MB netflix 0.80 | tcp/8080 3.1MB netflix 0.99 | tcp/8080 3.0MB netflix 0.98 | tcp/8080 2.9MB netflix 0.97 | tcp/8080 2.8MB netflix 0.97 | tcp/8080 2.8MB netflix 0.80 (+413 more)
+      connections in window 46: tcp/8080 3.3MB netflix 0.63 | tcp/8080 2.8MB netflix 0.72 | tcp/8080 2.8MB netflix 0.78 | tcp/8080 2.7MB netflix 0.97 | tcp/8080 2.7MB netflix 0.99 | tcp/8080 2.7MB netflix 0.98 (+421 more)
+[window  47 |   470-  480s] netflix       0.94 ✗ | 508686 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+[window  48 |   480-  490s] netflix       0.68 ✗ | 174268 pkts, udp 0.00 | video not loaded | running 1/10 playing windows correct
+      connections in window 47: tcp/8080 2.8MB netflix 0.98 | tcp/8080 2.7MB netflix 0.78 | tcp/8080 2.6MB netflix 0.98 | tcp/8080 2.6MB netflix 0.99 | tcp/8080 2.6MB youtube_tcp 0.86 | tcp/8080 2.4MB netflix 0.94 (+408 more)
+      connections in window 48: tcp/8080 1.3MB youtube_tcp 0.99 | tcp/8080 1.2MB youtube_tcp 0.98 | tcp/8080 1.2MB youtube_tcp 0.96 | tcp/8080 1.1MB youtube_tcp 0.97 | tcp/8080 1.1MB youtube_tcp 1.00 | tcp/8080 1.1MB youtube_tcp 0.93 (+332 more)

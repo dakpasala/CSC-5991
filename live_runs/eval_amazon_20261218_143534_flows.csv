@@ -1,0 +1,4 @@
+window_index,flow_id,protocol,server_port,packets,bytes,predicted_label,confidence
+0,1b2f0e07,tcp,443,3863,4798675,youtube_tcp,0.9832
+0,41034033,udp,443,518,667353,youtube_tcp,0.5787
+0,e1086b0d,tcp,443,126,105614,netflix,0.6310

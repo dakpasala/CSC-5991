@@ -1,0 +1,84 @@
+[window   0 |     0-   10s] netflix       1.00 ✓ |  31024 pkts, udp 0.00 | video 126:59, NOT playing, 1920x1080
+      connections in window 0: tcp/443 8.4MB twitch 0.88 | tcp/443 8.0MB youtube_tcp 0.39 | tcp/443 7.8MB twitch 0.48 | tcp/443 7.2MB twitch 0.66 | tcp/443 6.5MB netflix 0.73 | tcp/443 0.2MB youtube_tcp 0.94 (+1 more)
+[window   1 |    10-   20s] twitch        0.79 ✗ |    624 pkts, udp 0.00 | host rx 0.0 MB | video 127:09, playing, 1920x1080 | running 0/1 playing windows correct
+      connections in window 1: tcp/443 0.3MB youtube_tcp 0.99 | tcp/443 0.3MB youtube_tcp 1.00
+[window   2 |    20-   30s] youtube_tcp   0.83 ✗ |    797 pkts, udp 0.01 | host rx 1.2 MB | video 127:19, playing, 1920x1080 | running 0/2 playing windows correct
+      connections in window 2: tcp/443 1.1MB youtube_tcp 0.88
+[window   3 |    30-   40s] netflix       0.47 ✓ |    811 pkts, udp 0.00 | host rx 0.8 MB | video 127:29, playing, 1920x1080 | running 1/3 playing windows correct
+      connections in window 3: tcp/443 1.0MB twitch 0.75
+[window   4 |    40-   50s] youtube_tcp   0.77 ✗ |    662 pkts, udp 0.00 | host rx 1.4 MB | video 127:39, playing, 1920x1080 | running 1/4 playing windows correct
+      connections in window 4: tcp/443 0.7MB youtube_tcp 1.00
+[window   5 |    50-   60s] twitch        0.61 ✗ |    901 pkts, udp 0.01 | host rx 1.0 MB | video 127:49, playing, 1920x1080 | running 1/5 playing windows correct
+      connections in window 5: tcp/443 1.0MB youtube_tcp 0.94
+[window   6 |    60-   70s] amazon        0.76 ✗ |  11635 pkts, udp 0.01 | host rx 0.4 MB | video 127:59, playing, 1920x1080 | running 1/6 playing windows correct
+      connections in window 6: tcp/443 6.1MB amazon 0.82 | tcp/443 4.7MB youtube_tcp 0.77 | tcp/443 4.1MB youtube_tcp 0.88 | tcp/443 0.9MB twitch 0.78
+[window   7 |    70-   80s] youtube_tcp   0.55 ✗ |  12403 pkts, udp 0.00 | host rx 22.6 MB | video 128:09, playing, 1920x1080 | running 1/7 playing windows correct
+      connections in window 7: tcp/443 5.4MB youtube_tcp 0.98 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.3MB youtube_tcp 1.00 | tcp/443 1.4MB twitch 0.86
+[window   8 |    80-   90s] amazon        0.90 ✗ |  12028 pkts, udp 0.00 | host rx 16.9 MB | video 128:19, playing, 1920x1080 | running 1/8 playing windows correct
+      connections in window 8: tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.4MB youtube_tcp 0.96 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 1.0MB youtube_tcp 0.99
+[window   9 |    90-  100s] twitch        0.94 ✗ |  11981 pkts, udp 0.00 | host rx 9.2 MB | video 128:24, playing, 1920x1080 | running 1/9 playing windows correct
+      connections in window 9: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.4MB youtube_tcp 0.96 | tcp/443 0.9MB twitch 0.66
+[window  10 |   100-  110s] amazon        0.65 ✗ |  12172 pkts, udp 0.00 | host rx 17.2 MB | video 128:34, playing, 1920x1080 | running 1/10 playing windows correct
+      connections in window 10: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 1.2MB twitch 0.73
+[window  11 |   110-  120s] youtube_tcp   1.00 ✗ |  12322 pkts, udp 0.00 | host rx 17.4 MB | video 128:44, playing, 1920x1080 | running 1/11 playing windows correct
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow eca52689 (server port 443), 5.4 MB in window 11, confidence 1.00
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow faa85045 (server port 443), 5.4 MB in window 11, confidence 0.99
+      connections in window 11: tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.3MB youtube_tcp 0.91 | tcp/443 1.4MB twitch 0.83
+[window  12 |   120-  130s] twitch        0.85 ✗ |  11997 pkts, udp 0.00 | host rx 17.1 MB | video 128:54, playing, 1920x1080 | running 1/12 playing windows correct
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow df621aaa (server port 443), 5.4 MB in window 12, confidence 0.99
+      connections in window 12: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.3MB youtube_tcp 0.99 | tcp/443 0.9MB youtube_tcp 0.98
+[window  13 |   130-  140s] youtube_tcp   0.64 ✗ |  11944 pkts, udp 0.00 | host rx 17.8 MB | video 129:05, playing, 1920x1080 | running 1/13 playing windows correct
+      connections in window 13: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.4MB youtube_tcp 0.95 | tcp/443 0.8MB youtube_tcp 0.98
+[window  14 |   140-  150s] amazon        1.00 ✗ |  12244 pkts, udp 0.00 | host rx 17.0 MB | video 129:15, playing, 1920x1080 | running 1/14 playing windows correct
+      connections in window 14: tcp/443 5.4MB youtube_tcp 0.98 | tcp/443 5.3MB youtube_tcp 0.99 | tcp/443 5.3MB youtube_tcp 1.00 | tcp/443 1.4MB twitch 0.66
+[window  15 |   150-  160s] amazon        0.94 ✗ |  12270 pkts, udp 0.00 | host rx 17.7 MB | video 129:25, playing, 1920x1080 | running 1/15 playing windows correct
+      connections in window 15: tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 1.3MB twitch 0.92
+[window  16 |   160-  170s] twitch        0.87 ✗ |  12163 pkts, udp 0.00 | host rx 17.5 MB | video 129:35, playing, 1920x1080 | running 1/16 playing windows correct
+      connections in window 16: tcp/443 5.4MB youtube_tcp 0.97 | tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.4MB youtube_tcp 0.97 | tcp/443 0.8MB youtube_tcp 0.96 | tcp/443 0.4MB netflix 0.82
+[window  17 |   170-  180s] amazon        0.85 ✗ |  12497 pkts, udp 0.00 | host rx 17.5 MB | video 129:45, playing, 1920x1080 | running 1/17 playing windows correct
+      connections in window 17: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.3MB youtube_tcp 0.98 | tcp/443 5.3MB youtube_tcp 1.00 | tcp/443 0.5MB youtube_tcp 1.00 | tcp/443 0.5MB youtube_tcp 1.00 | tcp/443 0.4MB netflix 0.77 (+1 more)
+[window  18 |   180-  190s] amazon        0.94 ✗ |  12099 pkts, udp 0.00 | host rx 17.8 MB | video 129:55, playing, 1920x1080 | running 1/18 playing windows correct
+      connections in window 18: tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.4MB youtube_tcp 0.98 | tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 0.7MB youtube_tcp 1.00 | tcp/443 0.3MB youtube_tcp 1.00
+[window  19 |   190-  200s] twitch        0.86 ✗ |  12946 pkts, udp 0.00 | host rx 17.3 MB | video 130:05, playing, 1920x1080 | running 1/19 playing windows correct
+      connections in window 19: tcp/443 5.4MB youtube_tcp 0.98 | tcp/443 5.4MB youtube_tcp 0.96 | tcp/443 5.3MB youtube_tcp 1.00 | tcp/443 1.3MB youtube_tcp 0.95 | tcp/443 0.8MB youtube_tcp 0.93
+[window  20 |   200-  210s] amazon        0.99 ✗ |  11795 pkts, udp 0.00 | host rx 18.4 MB | video 130:15, playing, 1920x1080 | running 1/20 playing windows correct
+      connections in window 20: tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 0.97 | tcp/443 0.7MB youtube_tcp 0.98
+[window  21 |   210-  220s] amazon        0.89 ✗ |  12094 pkts, udp 0.00 | host rx 16.9 MB | video 130:25, playing, 1920x1080 | running 1/21 playing windows correct
+      connections in window 21: tcp/443 5.4MB youtube_tcp 0.97 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 0.8MB youtube_tcp 0.83 | tcp/443 0.2MB youtube_tcp 1.00
+[window  22 |   220-  230s] twitch        0.64 ✗ |  12622 pkts, udp 0.00 | host rx 17.3 MB | video 130:35, playing, 1920x1080 | running 1/22 playing windows correct
+      connections in window 22: tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 0.96 | tcp/443 1.0MB twitch 0.70 | tcp/443 0.7MB youtube_tcp 1.00
+[window  23 |   230-  240s] youtube_tcp   0.92 ✗ |  11579 pkts, udp 0.00 | host rx 18.0 MB | video 130:45, playing, 1920x1080 | running 1/23 playing windows correct
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow a398908b (server port 443), 0.4 MB in window 23, confidence 0.99
+      connections in window 23: tcp/443 5.4MB youtube_tcp 0.98 | tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.3MB youtube_tcp 0.97 | tcp/443 0.4MB youtube_tcp 0.99
+[window  24 |   240-  250s] twitch        0.90 ✗ |  12173 pkts, udp 0.00 | host rx 16.7 MB | video 130:56, playing, 1920x1080 | running 1/24 playing windows correct
+      connections in window 24: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.3MB youtube_tcp 0.99 | tcp/443 5.3MB youtube_tcp 1.00 | tcp/443 1.1MB twitch 0.60 | tcp/443 0.1MB youtube_tcp 0.98
+[window  25 |   250-  260s] twitch        0.91 ✗ |  12503 pkts, udp 0.00 | host rx 17.5 MB | video 131:06, playing, 1920x1080 | running 1/25 playing windows correct
+      connections in window 25: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.3MB youtube_tcp 0.97 | tcp/443 0.9MB youtube_tcp 1.00 | tcp/443 0.4MB youtube_tcp 1.00 | tcp/443 0.2MB youtube_tcp 1.00
+[window  26 |   260-  270s] twitch        0.50 ✗ |  12159 pkts, udp 0.00 | host rx 17.8 MB | video 131:16, playing, 1920x1080 | running 1/26 playing windows correct
+      connections in window 26: tcp/443 5.4MB youtube_tcp 0.97 | tcp/443 5.4MB youtube_tcp 0.97 | tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 0.6MB youtube_tcp 0.99 | tcp/443 0.3MB youtube_tcp 1.00 | tcp/443 0.1MB youtube_tcp 1.00
+[window  27 |   270-  280s] amazon        0.81 ✗ |  13425 pkts, udp 0.00 | host rx 17.3 MB | video 131:26, playing, 1920x1080 | running 1/27 playing windows correct
+      connections in window 27: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 0.9MB youtube_tcp 1.00 | tcp/443 0.9MB youtube_tcp 0.99 | tcp/443 0.8MB youtube_tcp 0.92 (+1 more)
+[window  28 |   280-  290s] amazon        0.52 ✗ |  12542 pkts, udp 0.00 | host rx 18.9 MB | video 131:36, playing, 1920x1080 | running 1/28 playing windows correct
+      connections in window 28: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 1.6MB youtube_tcp 0.99
+[window  29 |   290-  300s] youtube_tcp   0.67 ✗ |  11384 pkts, udp 0.00 | host rx 17.9 MB | video 131:46, playing, 1920x1080 | running 1/29 playing windows correct
+      connections in window 29: tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.4MB youtube_tcp 0.97 | tcp/443 5.3MB youtube_tcp 0.99 | tcp/443 0.2MB youtube_tcp 1.00
+[window  30 |   300-  310s] amazon        0.78 ✗ |  13637 pkts, udp 0.00 | host rx 16.4 MB | video 131:56, playing, 1920x1080 | running 1/30 playing windows correct
+      connections in window 30: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 0.98 | tcp/443 5.3MB youtube_tcp 1.00 | tcp/443 1.5MB youtube_tcp 1.00 | tcp/443 1.5MB youtube_tcp 1.00
+[window  31 |   310-  320s] twitch        0.80 ✗ |  12565 pkts, udp 0.00 | host rx 19.4 MB | video 132:06, playing, 1920x1080 | running 1/31 playing windows correct
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow 56ab0218 (server port 443), 1.4 MB in window 31, confidence 1.00
+      connections in window 31: tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.4MB youtube_tcp 0.97 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 1.4MB youtube_tcp 1.00
+[window  32 |   320-  330s] amazon        0.99 ✗ |  12452 pkts, udp 0.00 | host rx 17.6 MB | video 132:16, playing, 1920x1080 | running 1/32 playing windows correct
+      connections in window 32: tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.3MB youtube_tcp 0.99 | tcp/443 1.4MB youtube_tcp 1.00
+[window  33 |   330-  340s] twitch        0.97 ✗ |  12239 pkts, udp 0.00 | host rx 17.7 MB | video 132:26, playing, 1920x1080 | running 1/33 playing windows correct
+    ■ PRIORITY OFF [youtube_tcp] tcp flow a398908b (server port 443): connection closed
+      connections in window 33: tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.4MB youtube_tcp 0.97 | tcp/443 5.3MB youtube_tcp 1.00 | tcp/443 1.3MB youtube_tcp 0.82
+[window  34 |   340-  350s] amazon        0.84 ✗ |  12141 pkts, udp 0.00 | host rx 17.7 MB | video 132:36, playing, 1920x1080 | running 1/34 playing windows correct
+      connections in window 34: tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.4MB youtube_tcp 1.00 | tcp/443 5.4MB youtube_tcp 0.98 | tcp/443 1.1MB twitch 0.49
+[window  35 |   350-  360s] amazon        0.78 ✗ |  11855 pkts, udp 0.00 | host rx 17.4 MB | video 132:46, playing, 1920x1080 | running 1/35 playing windows correct
+[window  36 |   360-  370s] twitch        0.81 ✗ |   7421 pkts, udp 0.00 | host rx 17.1 MB | video 132:57, playing, 1920x1080 | running 1/36 playing windows correct
+    ▶ PRIORITY ON  [youtube_tcp] tcp flow 579501c4 (server port 443), 0.8 MB in window 35, confidence 1.00
+    ■ PRIORITY OFF [youtube_tcp] tcp flow eca52689 (server port 443): connection closed
+    ■ PRIORITY OFF [youtube_tcp] tcp flow faa85045 (server port 443): connection closed
+    ■ PRIORITY OFF [youtube_tcp] tcp flow df621aaa (server port 443): connection closed
+      connections in window 35: tcp/443 5.4MB youtube_tcp 0.97 | tcp/443 5.4MB youtube_tcp 0.99 | tcp/443 5.3MB youtube_tcp 1.00 | tcp/443 0.8MB youtube_tcp 1.00
+      connections in window 36: tcp/443 3.4MB youtube_tcp 1.00 | tcp/443 3.4MB youtube_tcp 1.00 | tcp/443 3.3MB youtube_tcp 1.00 | tcp/443 0.3MB youtube_tcp 1.00

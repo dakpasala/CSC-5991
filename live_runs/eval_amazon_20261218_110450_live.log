@@ -1,0 +1,4 @@
+[window   0 |     0-   10s] youtube_quic  0.99 ✗ |   2913 pkts, udp 0.88 | video not loaded
+[window   1 |    10-   20s] netflix       0.85 ✗ |    103 pkts, udp 0.31 | video not loaded
+[window   2 |    20-   30s] twitch        0.52 ✗ |     67 pkts, udp 0.04 | video not loaded
+      connections in window 0: udp/443 2.2MB youtube_quic 1.00 | udp/443 0.5MB youtube_quic 1.00

@@ -1,0 +1,65 @@
+[window   0 |     0-   10s] youtube_quic  1.00 ✗ |   9413 pkts, udp 1.00 | video not loaded
+      connections in window 0: udp/443 3.9MB youtube_quic 1.00 | udp/443 2.8MB youtube_quic 1.00 | udp/443 2.6MB youtube_quic 1.00 | udp/443 0.7MB youtube_quic 1.00 | udp/443 0.4MB youtube_quic 1.00
+[window   1 |    10-   20s] youtube_quic  0.99 ✗ |   1227 pkts, udp 0.98 | video 91:32, NOT playing, 854x480
+      connections in window 1: udp/443 1.4MB youtube_quic 1.00
+[window   2 |    20-   30s] youtube_quic  0.97 ✗ |   1307 pkts, udp 0.96 | host rx 1.4 MB | video 91:43, playing, 854x480 | running 0/1 playing windows correct
+      connections in window 2: udp/443 1.5MB youtube_quic 1.00
+[window   3 |    30-   40s] youtube_quic  1.00 ✗ |   1330 pkts, udp 0.93 | host rx 1.5 MB | video 91:50, playing, 854x480 | running 0/2 playing windows correct
+      connections in window 3: udp/443 1.4MB youtube_quic 1.00
+[window   4 |    40-   50s] youtube_quic  1.00 ✗ |   1041 pkts, udp 0.96 | host rx 1.4 MB | video 92:02, playing, 854x480 | running 0/3 playing windows correct
+    ▶ PRIORITY ON  [youtube_quic] udp flow b3efdce6 (server port 443), 1.2 MB in window 4, confidence 1.00
+      connections in window 4: udp/443 1.2MB youtube_quic 1.00
+      connections in window 5: udp/443 1.9MB youtube_quic 1.00
+[window   5 |    50-   60s] youtube_quic  0.98 ✗ |   1697 pkts, udp 0.96 | host rx 2.2 MB | video 92:13, playing, 854x480 | running 0/4 playing windows correct
+[window   6 |    60-   70s] youtube_quic  0.99 ✗ |   1703 pkts, udp 0.97 | host rx 0.9 MB | video 92:18, playing, 854x480 | running 0/5 playing windows correct
+      connections in window 6: udp/443 1.9MB youtube_quic 1.00
+[window   7 |    70-   80s] youtube_quic  1.00 ✗ |   1058 pkts, udp 0.97 | host rx 1.9 MB | video 92:30, playing, 854x480 | running 0/6 playing windows correct
+      connections in window 7: udp/443 1.2MB youtube_quic 1.00
+[window   8 |    80-   90s] youtube_quic  0.94 ✗ |   1555 pkts, udp 0.98 | host rx 2.1 MB | video 92:42, playing, 854x480 | running 0/7 playing windows correct
+      connections in window 8: udp/443 1.8MB youtube_quic 1.00
+[window   9 |    90-  100s] youtube_quic  1.00 ✗ |   1011 pkts, udp 0.92 | host rx 1.9 MB | video 92:54, playing, 854x480 | running 0/8 playing windows correct
+      connections in window 9: udp/443 1.1MB youtube_quic 1.00
+[window  10 |   100-  110s] youtube_quic  1.00 ✗ |   2078 pkts, udp 0.98 | host rx 0.0 MB | video 93:00, playing, 854x480 | running 0/9 playing windows correct
+      connections in window 10: udp/443 2.4MB youtube_quic 1.00
+[window  11 |   110-  120s] youtube_quic  1.00 ✗ |    790 pkts, udp 0.92 | host rx 2.3 MB | video 93:12, playing, 854x480 | running 0/10 playing windows correct
+      connections in window 11: udp/443 0.8MB youtube_quic 1.00
+      connections in window 12: udp/443 0.6MB youtube_quic 1.00
+[window  12 |   120-  130s] youtube_quic  0.76 ✗ |    612 pkts, udp 0.88 | host rx 0.8 MB | video 93:24, playing, 854x480 | running 0/11 playing windows correct
+[window  13 |   130-  140s] youtube_quic  0.98 ✗ |   1252 pkts, udp 0.87 | host rx 0.6 MB | video 93:29, playing, 854x480 | running 0/12 playing windows correct
+      connections in window 13: udp/443 1.2MB youtube_quic 1.00
+[window  14 |   140-  150s] youtube_quic  0.92 ✗ |    802 pkts, udp 0.79 | host rx 1.2 MB | video 93:40, playing, 854x480 | running 0/13 playing windows correct
+      connections in window 14: udp/443 0.7MB youtube_quic 1.00
+[window  15 |   150-  160s] youtube_quic  0.89 ✗ |    956 pkts, udp 0.76 | host rx 1.1 MB | video 93:52, playing, 854x480 | running 0/14 playing windows correct
+      connections in window 15: udp/443 0.8MB youtube_quic 1.00
+[window  16 |   160-  170s] netflix       0.77 ✗ |   1196 pkts, udp 0.43 | host rx 0.6 MB | video 94:04, playing, 854x480 | running 0/15 playing windows correct
+      connections in window 16: tcp/443 0.6MB youtube_tcp 1.00 | udp/443 0.6MB youtube_quic 1.00
+[window  17 |   170-  180s] youtube_quic  0.93 ✗ |    837 pkts, udp 0.81 | host rx 1.4 MB | video 94:10, playing, 854x480 | running 0/16 playing windows correct
+      connections in window 17: udp/443 0.8MB youtube_quic 1.00
+[window  18 |   180-  190s] youtube_quic  0.75 ✗ |    585 pkts, udp 0.74 | host rx 0.6 MB | video 94:22, playing, 854x480 | running 0/17 playing windows correct
+      connections in window 18: udp/443 0.5MB youtube_quic 1.00
+      connections in window 19: udp/443 1.0MB youtube_quic 1.00
+[window  19 |   190-  200s] youtube_quic  0.94 ✗ |   1054 pkts, udp 0.82 | host rx 0.9 MB | video 94:34, playing, 854x480 | running 0/18 playing windows correct
+[window  20 |   200-  210s] youtube_quic  0.96 ✗ |    941 pkts, udp 0.85 | host rx 0.6 MB | video 94:39, playing, 854x480 | running 0/19 playing windows correct
+      connections in window 20: udp/443 0.9MB youtube_quic 1.00
+[window  21 |   210-  220s] youtube_quic  0.91 ✗ |   1036 pkts, udp 0.84 | host rx 0.9 MB | video 94:50, playing, 854x480 | running 0/20 playing windows correct
+      connections in window 21: udp/443 1.0MB youtube_quic 1.00
+[window  22 |   220-  230s] youtube_quic  0.94 ✗ |   1117 pkts, udp 0.81 | host rx 1.0 MB | video 95:02, playing, 854x480 | running 0/21 playing windows correct
+      connections in window 22: udp/443 1.0MB youtube_quic 1.00
+[window  23 |   230-  240s] youtube_quic  0.59 ✗ |    744 pkts, udp 0.77 | host rx 1.1 MB | video 95:14, playing, 854x480 | running 0/22 playing windows correct
+      connections in window 23: udp/443 0.6MB youtube_quic 1.00
+[window  24 |   240-  250s] youtube_quic  0.98 ✗ |   1075 pkts, udp 0.87 | host rx 0.7 MB | video 95:20, playing, 854x480 | running 0/23 playing windows correct
+      connections in window 24: udp/443 1.1MB youtube_quic 1.00
+[window  25 |   250-  260s] youtube_quic  0.98 ✗ |    949 pkts, udp 0.83 | host rx 1.1 MB | video 95:32, playing, 854x480 | running 0/24 playing windows correct
+      connections in window 25: udp/443 0.9MB youtube_quic 1.00
+      connections in window 26: udp/443 0.7MB youtube_quic 1.00
+[window  26 |   260-  270s] youtube_quic  0.94 ✗ |    753 pkts, udp 0.81 | host rx 0.9 MB | video 95:44, playing, 854x480 | running 0/25 playing windows correct
+[window  27 |   270-  280s] youtube_quic  0.96 ✗ |    783 pkts, udp 0.83 | host rx 0.4 MB | video 95:49, playing, 854x480 | running 0/26 playing windows correct
+      connections in window 27: udp/443 0.7MB youtube_quic 1.00
+[window  28 |   280-  290s] youtube_quic  0.54 ✗ |    781 pkts, udp 0.72 | host rx 1.1 MB | video 96:00, playing, 854x480 | running 0/27 playing windows correct
+      connections in window 28: udp/443 0.6MB youtube_quic 1.00
+[window  29 |   290-  300s] youtube_quic  0.97 ✗ |   1196 pkts, udp 0.87 | host rx 1.0 MB | video 96:12, playing, 854x480 | running 0/28 playing windows correct
+      connections in window 29: udp/443 1.2MB youtube_quic 1.00
+[window  30 |   300-  310s] youtube_quic  0.82 ✗ |    631 pkts, udp 0.75 | host rx 0.9 MB | video 96:24, playing, 854x480 | running 0/29 playing windows correct
+[window  31 |   310-  320s] youtube_quic  0.73 ✗ |    397 pkts, udp 0.82 | host rx 0.5 MB | video 96:30, playing, 854x480 | running 0/30 playing windows correct
+      connections in window 30: udp/443 0.5MB youtube_quic 1.00
+      connections in window 31: udp/443 0.3MB youtube_quic 1.00
