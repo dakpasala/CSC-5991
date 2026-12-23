@@ -33,7 +33,7 @@ ATTACH=127.0.0.1:9222
 # Prime Video refuses automated playback (2026-12-22: stalled in every run), so it is dropped.
 # 2026-12-23: rerun of experiments 1-4 with the Group B model (delivery-pattern features).
 SERVICES=${SERVICES:-"netflix youtube youtube_tcp"}
-MODEL=${MODEL:-model/final_shape_streaming_delivery_capped.json}
+MODEL=${MODEL:-model/final_shape_streaming_delivery.json}
 export MODEL   # read by run_load_sweep.sh, run_rate_limited_downloads.sh, run_network_impairment.sh
 # Header-only packet recording (stream_and_check.py --record-pcap) on every run
 # except the load sweep (512 downloads would be gigabytes of headers).
