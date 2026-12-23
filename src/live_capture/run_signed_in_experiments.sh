@@ -31,7 +31,13 @@ ATTACH=127.0.0.1:9222
 # (the first link was a non-US version) and YouTube over TCP (the QUIC block had
 # failed), then experiment 4.
 # Prime Video refuses automated playback (2026-12-22: stalled in every run), so it is dropped.
-SERVICES=${SERVICES:-"youtube_tcp"}
+# 2026-12-23: rerun of experiments 1-4 with the Group B model (delivery-pattern features).
+SERVICES=${SERVICES:-"netflix youtube youtube_tcp"}
+MODEL=${MODEL:-model/final_shape_streaming_delivery.json}
+export MODEL   # read by run_load_sweep.sh, run_rate_limited_downloads.sh, run_network_impairment.sh
+# Header-only packet recording (stream_and_check.py --record-pcap) on every run
+# except the load sweep (512 downloads would be gigabytes of headers).
+RECORD=${RECORD:---record-pcap}
 OPEN_WORLD=${OPEN_WORLD:-1}   # experiment 4: unseen free video services (0 = skip)
 # Long titles, so a run never reaches the end of the video.
 # Defaults: originals (always in the US catalog). The Irishman, 3 h 29 min; The Tomorrow War, 2 h 18 min.
@@ -80,8 +86,8 @@ for svc in $SERVICES; do
   played=
   for candidate in $url; do   # several candidates only for amazon
     status "$svc: checking that it plays (2 min): $candidate"
-    python src/live_capture/stream_and_check.py --service $service --url "$candidate" $args --minutes 2 \
-      --router $ROUTER --model model/final_shape_streaming.json > "live_runs/check_$svc.log" 2>&1
+    python src/live_capture/stream_and_check.py --service $service --url "$candidate" $args $RECORD --minutes 2 \
+      --router $ROUTER --model "$MODEL" > "live_runs/check_$svc.log" 2>&1
     if grep -q "^playing at" "live_runs/check_$svc.log"; then played=$candidate; break; fi
   done
   if [ -z "$played" ]; then status "$svc: did not play (see live_runs/check_$svc.log), skipped"; continue; fi
@@ -95,10 +101,10 @@ for svc in $SERVICES; do
   status "$svc: experiment 1 (load sweep, ~2.3 h)"
   SERVICE=$service VIDEO_URL=$url EVAL_ARGS="$args" LOG=load_sweep_$svc bash src/live_capture/run_load_sweep.sh
   status "$svc: experiment 2 (rate-limited downloads, ~15 min)"
-  SERVICE=$service VIDEO_URL=$url EVAL_ARGS="$args" RATES="" LOG=rate_limited_downloads_$svc \
+  SERVICE=$service VIDEO_URL=$url EVAL_ARGS="$args $RECORD" RATES="" LOG=rate_limited_downloads_$svc \
     bash src/live_capture/run_rate_limited_downloads.sh
   status "$svc: experiment 3 (delay and loss, ~45 min)"
-  SERVICE=$service VIDEO_URL=$url EVAL_ARGS="$args" LOG=network_impairment_$svc bash src/live_capture/run_network_impairment.sh
+  SERVICE=$service VIDEO_URL=$url EVAL_ARGS="$args $RECORD" LOG=network_impairment_$svc bash src/live_capture/run_network_impairment.sh
   status "$svc: done"
 done
 
@@ -133,13 +139,13 @@ if [ "$OPEN_WORLD" = 1 ]; then
     for candidate in ${entry#*|}; do
       status "experiment 4: $name: checking $candidate"
       python src/live_capture/stream_and_check.py --service other --url "$candidate" --attach $ATTACH --minutes 1 \
-        --router $ROUTER --model model/final_shape_streaming.json > "live_runs/check_open_$name.log" 2>&1
+        --router $ROUTER --model "$MODEL" > "live_runs/check_open_$name.log" 2>&1
       if grep -q "^playing at" "live_runs/check_open_$name.log"; then played=$candidate; break; fi
     done
     if [ -z "$played" ]; then status "experiment 4: $name: did not play, skipped"; continue; fi
     status "experiment 4: $name: 10-minute run"
-    python src/live_capture/stream_and_check.py --service other --url "$played" --attach $ATTACH --minutes 10 \
-      --router $ROUTER --model model/final_shape_streaming.json 2>&1 | tee -a live_runs/open_world_signed_in.log
+    python src/live_capture/stream_and_check.py --service other --url "$played" --attach $ATTACH $RECORD --minutes 10 \
+      --router $ROUTER --model "$MODEL" 2>&1 | tee -a live_runs/open_world_signed_in.log
     tag=$(ls -t live_runs/eval_other_*_stats.csv | head -1 | sed 's|.*/eval_||; s|_stats.csv||')
     echo "$tag $name $played" >> live_runs/open_world_runs.txt
   done

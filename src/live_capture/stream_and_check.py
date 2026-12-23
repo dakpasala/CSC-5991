@@ -138,6 +138,8 @@ def start_live_router(target, model, interface, remote_predictions, max_seconds,
         priority_flags += f"-flow-log {shlex.quote(remote_predictions.replace('.csv', '_flows.csv'))} "
     if priority and enforce:
         priority_flags += "-priority-enforce "
+    if RECORD_PCAP:
+        priority_flags += f"-pcap-output {shlex.quote(remote_predictions.replace('.csv', '_headers.pcap'))} "
     # nohup if BusyBox has it; stdin from /dev/null so ssh returns at once.
     # Go re-enables SIGINT even though a background job starts with it
     # ignored (os/signal.Notify), so stop_live_router's kill -INT still gets
@@ -191,6 +193,11 @@ def stop_live_router(target, pid):
 # microphone (a moving test pattern and a tone) and allows them without asking,
 # so two browsers can hold a real video call (e.g. a Jitsi room).
 FAKE_MEDIA = False
+# --record-pcap: live-router also records the classified packets, headers
+# only, to <run>_headers.pcap (copied back, then removed from the router), so
+# later models can be tested on this traffic offline.
+RECORD_PCAP = False
+
 # --attach HOST:PORT: drive an already-running, signed-in Google Chrome
 # (started by src/live_capture/signed_in_chrome.sh with remote debugging)
 # instead of launching headless Chromium. Netflix and Prime Video need it
@@ -670,6 +677,14 @@ def collect_router_files(target, remote_predictions, priority):
         with open(name, "w") as f:
             f.write(out)
         print(f"{'copied' if out else 'MISSING on router:'} {name}")
+    if RECORD_PCAP:  # binary: scp, not the text cat above
+        pcap = remote_predictions.replace(".csv", "_headers.pcap")
+        r = subprocess.run(["scp", "-q", f"{target}:{REMOTE_DIR}/{pcap}", pcap], capture_output=True, text=True)
+        if r.returncode == 0:
+            ssh(target, f"rm -f {REMOTE_DIR}/{pcap}", check=False)
+            print(f"copied {pcap} ({os.path.getsize(pcap) / 1e6:.1f} MB)")
+        else:
+            print(f"MISSING on router: {pcap} ({r.stderr.strip()[:100]})")
 
 
 # Small, everyday requests for --light-traffic: web pages and 100-300 KB
@@ -1069,6 +1084,9 @@ def main():
     parser.add_argument("--light-traffic", type=int, default=0, metavar="N",
                         help="N background loops of small requests (web pages, 100-300 KB), each pausing 1-5 s "
                              "between requests; starts --competing-after seconds into playback")
+    parser.add_argument("--record-pcap", action="store_true",
+                        help="live-router also records the classified packets, headers only (96 bytes each), to "
+                             "<run>_headers.pcap, for testing later models offline")
     parser.add_argument("--attach", metavar="HOST:PORT",
                         help="drive an already-running signed-in Google Chrome (remote debugging, e.g. 127.0.0.1:9222, "
                              "started by signed_in_chrome.sh) instead of headless Chromium; needed for netflix/amazon. "
@@ -1099,8 +1117,9 @@ def main():
     import resource
     soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
     resource.setrlimit(resource.RLIMIT_NOFILE, (hard, hard))
-    global FAKE_MEDIA, ATTACH
+    global FAKE_MEDIA, ATTACH, RECORD_PCAP
     FAKE_MEDIA = args.fake_media
+    RECORD_PCAP = args.record_pcap
     ATTACH = args.attach
     if args.service in ("netflix", "amazon") and not ATTACH:
         parser.error(f"--service {args.service} needs --attach (a signed-in Google Chrome; Chromium has no DRM)")

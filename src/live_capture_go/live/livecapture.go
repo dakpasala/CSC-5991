@@ -98,6 +98,8 @@ func main() {
 	prioBy := flag.String("priority-by", "flow", `-priority: "flow" tags connections by their own label (each connection scored on its own packets); "window" tags the heaviest connections of a window by the window's label`)
 	flowLog := flag.String("flow-log", "", "-priority-by flow: also write every scored connection's own label per window to this CSV (no IP addresses)")
 	prioLog := flag.String("priority-log", "", "-priority: also write on/off events to this CSV (no IP addresses: flow hash, protocol, server port)")
+	pcapOut := flag.String("pcap-output", "", "also record the classified packets (after -exclude-own-traffic) to this pcap, headers only (see -pcap-snaplen), for testing later models offline")
+	pcapSnap := flag.Int("pcap-snaplen", 96, "-pcap-output: bytes kept per packet (Ethernet+IP+TCP/UDP headers fit in 96; payload content is cut)")
 	maxDuration := flag.Duration("max-duration", 0, "stop by itself after this long (e.g. 10m), exactly as on Ctrl+C; 0 = run until stopped. A safety net for unattended runs: the router has no swap, and the accumulator's flow history only grows")
 	flag.Parse()
 
@@ -227,8 +229,19 @@ func main() {
 		fmt.Fprintf(os.Stderr, "excluding this machine's own traffic (%d local addresses)\n", len(own))
 	}
 
+	var rec *pcapRecorder
+	if *pcapOut != "" {
+		rec, err = newPcapRecorder(*pcapOut, *pcapSnap)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "error opening -pcap-output:", err)
+			os.Exit(1)
+		}
+		defer rec.close() // every shutdown path returns from main
+		fmt.Fprintf(os.Stderr, "recording packet headers (first %d bytes) to %s\n", *pcapSnap, *pcapOut)
+	}
+
 	pktChan := make(chan *core.Packet, 1024)
-	go captureLoop(handle, pktChan, own)
+	go captureLoop(handle, pktChan, own, rec)
 
 	sigChan := make(chan os.Signal, 1)
 	signal.Notify(sigChan, os.Interrupt, syscall.SIGTERM)
@@ -326,7 +339,7 @@ func (s *sinks) describe() string {
 // -- this goroutine never blocks on window computation, matching the
 // Python version's "tcpdump never pauses" guarantee, just without needing
 // an external process to get it.
-func captureLoop(handle captureHandle, out chan<- *core.Packet, own map[string]bool) {
+func captureLoop(handle captureHandle, out chan<- *core.Packet, own map[string]bool, rec *pcapRecorder) {
 	for {
 		data, ci, err := handle.ReadPacketData()
 		if err != nil {
@@ -338,6 +351,7 @@ func captureLoop(handle captureHandle, out chan<- *core.Packet, own map[string]b
 		if p == nil || own[p.SrcIP] || own[p.DstIP] {
 			continue
 		}
+		rec.write(data, ci)
 		out <- p
 	}
 }
