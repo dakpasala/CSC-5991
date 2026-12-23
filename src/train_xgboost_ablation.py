@@ -194,11 +194,20 @@ def split_sessions(session_labels, frac, seed):
         return train_test_split(session_labels.index, test_size=frac, random_state=seed)
 
 
-def load_splits(csv_path, variant, test_frac, val_frac, seed):
+def load_splits(csv_path, variant, test_frac, val_frac, seed, extra_csv=None):
     df = pd.read_csv(csv_path, dtype={"session_id": str})
     if variant == "no_applayer":
         df = df.drop(columns=[c for c in APPLICATION_LAYER_COLUMNS if c in df.columns])
     print(f"{csv_path}: {len(df)} rows, {df['session_id'].nunique()} sessions")
+    if extra_csv:
+        # extra per-window features computed from the same sessions (e.g. Group B,
+        # src/scripts/delivery_features.py), joined on (session_id, window_index)
+        extra = pd.read_csv(extra_csv, dtype={"session_id": str})
+        n = len(df)
+        df = df.merge(extra, on=["session_id", "window_index"], how="left")
+        assert len(df) == n, "extra CSV has duplicate (session_id, window_index) rows"
+        new = [c for c in extra.columns if c not in ("session_id", "window_index")]
+        print(f"  + {len(new)} columns from {extra_csv}; rows without them: {int(df[new[0]].isna().sum())}")
 
     labels = df.groupby("session_id")[LABEL_COLUMN].first()
     train_sessions, test_sessions = split_sessions(labels, test_frac, seed)
@@ -420,6 +429,7 @@ def main():
     parser.add_argument("--window-seconds", type=int, default=10)
     parser.add_argument("--variant", choices=["full", "no_applayer"], default="no_applayer")
     parser.add_argument("--csv", default=None, help="override the input CSV (default: session_statistics_<N>_second_window[_no_applayer].csv)")
+    parser.add_argument("--extra-csv", default=None, help="extra per-window feature columns joined on (session_id, window_index)")
     parser.add_argument("--experiments", default="all,no_total,shape_only,infra_only,rfe", help="comma-separated subset of: " + ",".join((*FIXED_EXPERIMENTS, "rfe")))
     parser.add_argument("--rfe-start", choices=FIXED_EXPERIMENTS, default="all", help="rfe: feature set to start eliminating from")
     parser.add_argument("--rfe-unit", choices=["feature", "family"], default="feature", help="rfe: eliminate single columns, or whole distribution families")
@@ -458,7 +468,7 @@ def main():
     if os.path.isfile(results_path):
         print(f"note: appending to existing {results_path}")
 
-    splits = load_splits(csv_path, args.variant, args.test_frac, args.val_frac, args.seed)
+    splits = load_splits(csv_path, args.variant, args.test_frac, args.val_frac, args.seed, args.extra_csv)
     classes = sorted(pd.concat([y for _, y in splits.values()]).unique())
     with open(os.path.join(model_dir, "classes.json"), "w") as f:
         json.dump(classes, f)  # class index -> label, needed to decode predictions from the saved JSON models
